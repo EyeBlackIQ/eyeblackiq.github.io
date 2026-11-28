@@ -1,6 +1,6 @@
 {
   "pod_day": "POD-20261128",
-  "generated_at": "2026-11-28T00:38:51.124831+00:00",
+  "generated_at": "2026-11-28T19:02:27.528422+00:00",
   "source": "lean_site_publish",
   "not_live_kalshi": true,
   "slip_ne_log": true,
@@ -2690,13 +2690,13 @@
       "ABL"
     ],
     "slip_summary": {
-      "correct": 43,
-      "wrong": 37,
+      "correct": 42,
+      "wrong": 38,
       "push": 1,
       "n": 81,
-      "hr": 0.5375,
-      "pnl_u": -0.3821,
-      "roi": -0.0048
+      "hr": 0.525,
+      "pnl_u": -2.2912,
+      "roi": -0.0286
     },
     "by_league": [
       {
@@ -2713,13 +2713,13 @@
       {
         "league": "LBPRC",
         "region": "INTL",
-        "wins": 2,
-        "losses": 0,
+        "wins": 1,
+        "losses": 1,
         "pushes": 0,
         "n": 2,
-        "hr": 1.0,
-        "pnl_u": 1.7424,
-        "record": "2-0"
+        "hr": 0.5,
+        "pnl_u": -0.1667,
+        "record": "1-1"
       },
       {
         "league": "LIDOM",
@@ -2756,10 +2756,10 @@
       }
     ],
     "by_league_sum": {
-      "wins": 43,
-      "losses": 37,
+      "wins": 42,
+      "losses": 38,
       "pushes": 1,
-      "pnl_u": -0.3821
+      "pnl_u": -2.2912
     },
     "l50": [
       {
@@ -2772,12 +2772,12 @@
         "odds": "-120",
         "result": "correct",
         "pnl_u": 0.8333,
-        "actual": "6-5",
-        "note": "Final 6-5 \u00b7 combined 11 \u00b7 vs 9.5 (+1.5) \u00b7 cleared over",
+        "actual": "17-3",
+        "note": "Final 17-3 \u00b7 combined 20 \u00b7 vs 9.5 (+10.5) \u00b7 cleared over",
         "outcome_tag": null,
         "close_loss": false,
         "close_win": false,
-        "cover_margin_runs": 1.5,
+        "cover_margin_runs": 10.5,
         "unit": "flat",
         "pnl_flat_u": 0.8333,
         "stake_flat_u": 1.0,
@@ -2796,16 +2796,16 @@
         "bet": "Over 9.5",
         "game": "Cangrejeros de Santurce @ Senadores de San Juan",
         "odds": "-110",
-        "result": "correct",
-        "pnl_u": 0.9091,
-        "actual": "3-7",
-        "note": "Final 3-7 \u00b7 combined 10 \u00b7 vs 9.5 (+0.5) \u00b7 cleared over \u00b7 CLOSE WIN \u2014 cashed on the number",
-        "outcome_tag": "CLOSE WIN",
-        "close_loss": false,
-        "close_win": true,
-        "cover_margin_runs": 0.5,
+        "result": "wrong",
+        "pnl_u": -1.0,
+        "actual": "3-6",
+        "note": "Final 3-6 \u00b7 combined 9 \u00b7 vs 9.5 (-0.5) \u00b7 died under \u00b7 CLOSE LOSS \u2014 half-run miss; still a strong total read",
+        "outcome_tag": "CLOSE LOSS",
+        "close_loss": true,
+        "close_win": false,
+        "cover_margin_runs": -0.5,
         "unit": "flat",
-        "pnl_flat_u": 0.9091,
+        "pnl_flat_u": -1.0,
         "stake_flat_u": 1.0,
         "book": "Bovada",
         "first_pitch": "19:00 AST",
@@ -4877,14 +4877,14 @@
       "NPB"
     ],
     "slip_summary": {
-      "correct": 51,
-      "wrong": 46,
+      "correct": 50,
+      "wrong": 47,
       "push": 1,
       "n": 98,
-      "hr": 0.5258,
-      "pnl_u": 0.4879,
-      "roi": 0.005,
-      "record": "51-46-1",
+      "hr": 0.5155,
+      "pnl_u": -1.4212,
+      "roi": -0.0147,
+      "record": "50-47-1",
       "note": "Global = sum of league/book records"
     },
     "by_league": [
@@ -4913,13 +4913,13 @@
       {
         "league": "LBPRC",
         "region": "INTL",
-        "wins": 2,
-        "losses": 0,
+        "wins": 1,
+        "losses": 1,
         "pushes": 0,
         "n": 2,
-        "hr": 1.0,
-        "pnl_u": 1.7424,
-        "record": "2-0"
+        "hr": 0.5,
+        "pnl_u": -0.1667,
+        "record": "1-1"
       },
       {
         "league": "LIDOM",
@@ -4967,10 +4967,10 @@
       }
     ],
     "by_league_sum": {
-      "wins": 51,
-      "losses": 46,
+      "wins": 50,
+      "losses": 47,
       "pushes": 1,
-      "pnl_u": 0.4879
+      "pnl_u": -1.4212
     },
     "l50": [
       {
@@ -4983,12 +4983,12 @@
         "odds": "-120",
         "result": "correct",
         "pnl_u": 0.8333,
-        "actual": "6-5",
-        "note": "Final 6-5 \u00b7 combined 11 \u00b7 vs 9.5 (+1.5) \u00b7 cleared over",
+        "actual": "17-3",
+        "note": "Final 17-3 \u00b7 combined 20 \u00b7 vs 9.5 (+10.5) \u00b7 cleared over",
         "outcome_tag": null,
         "close_loss": false,
         "close_win": false,
-        "cover_margin_runs": 1.5,
+        "cover_margin_runs": 10.5,
         "unit": "flat",
         "pnl_flat_u": 0.8333,
         "stake_flat_u": 1.0,
@@ -5007,16 +5007,16 @@
         "bet": "Over 9.5",
         "game": "Cangrejeros de Santurce @ Senadores de San Juan",
         "odds": "-110",
-        "result": "correct",
-        "pnl_u": 0.9091,
-        "actual": "3-7",
-        "note": "Final 3-7 \u00b7 combined 10 \u00b7 vs 9.5 (+0.5) \u00b7 cleared over \u00b7 CLOSE WIN \u2014 cashed on the number",
-        "outcome_tag": "CLOSE WIN",
-        "close_loss": false,
-        "close_win": true,
-        "cover_margin_runs": 0.5,
+        "result": "wrong",
+        "pnl_u": -1.0,
+        "actual": "3-6",
+        "note": "Final 3-6 \u00b7 combined 9 \u00b7 vs 9.5 (-0.5) \u00b7 died under \u00b7 CLOSE LOSS \u2014 half-run miss; still a strong total read",
+        "outcome_tag": "CLOSE LOSS",
+        "close_loss": true,
+        "close_win": false,
+        "cover_margin_runs": -0.5,
         "unit": "flat",
-        "pnl_flat_u": 0.9091,
+        "pnl_flat_u": -1.0,
         "stake_flat_u": 1.0,
         "book": "Bovada",
         "first_pitch": "19:00 AST",
@@ -6276,13 +6276,13 @@
     ],
     "books": {
       "winter": {
-        "correct": 43,
-        "wrong": 37,
+        "correct": 42,
+        "wrong": 38,
         "push": 1,
         "n": 81,
-        "hr": 0.5375,
-        "pnl_u": -0.3821,
-        "roi": -0.0048
+        "hr": 0.525,
+        "pnl_u": -2.2912,
+        "roi": -0.0286
       },
       "asia": {
         "correct": 8,
@@ -7702,14 +7702,14 @@
     "status": "LIVE",
     "note": "Global = INTL + Domestic (all-inclusive)",
     "slip_summary": {
-      "correct": 298,
-      "wrong": 226,
+      "correct": 297,
+      "wrong": 227,
       "push": 5,
       "n": 541,
-      "hr": 0.5687,
-      "pnl_u": 45.2503,
-      "roi": 0.0864,
-      "record": "298-226-5",
+      "hr": 0.5668,
+      "pnl_u": 43.3412,
+      "roi": 0.0827,
+      "record": "297-227-5",
       "note": "Global = sum of league/book records"
     },
     "by_league": [
@@ -7771,13 +7771,13 @@
       {
         "league": "LBPRC",
         "region": "INTL",
-        "wins": 2,
-        "losses": 0,
+        "wins": 1,
+        "losses": 1,
         "pushes": 0,
         "n": 2,
-        "hr": 1.0,
-        "pnl_u": 1.7424,
-        "record": "2-0"
+        "hr": 0.5,
+        "pnl_u": -0.1667,
+        "record": "1-1"
       },
       {
         "league": "LIDOM",
@@ -7825,21 +7825,21 @@
       }
     ],
     "by_league_sum": {
-      "wins": 298,
-      "losses": 226,
+      "wins": 297,
+      "losses": 227,
       "pushes": 5,
-      "pnl_u": 45.2503
+      "pnl_u": 43.3412
     },
     "by_region": {
       "INTL": {
-        "correct": 51,
-        "wrong": 46,
+        "correct": 50,
+        "wrong": 47,
         "push": 1,
         "n": 98,
-        "hr": 0.5258,
-        "pnl_u": 0.4879,
-        "roi": 0.005,
-        "record": "51-46-1",
+        "hr": 0.5155,
+        "pnl_u": -1.4212,
+        "roi": -0.0147,
+        "record": "50-47-1",
         "note": "Global = sum of league/book records"
       },
       "DOMESTIC": {
@@ -7867,12 +7867,12 @@
         "odds": "-120",
         "result": "correct",
         "pnl_u": 0.8333,
-        "actual": "6-5",
-        "note": "Final 6-5 \u00b7 combined 11 \u00b7 vs 9.5 (+1.5) \u00b7 cleared over",
+        "actual": "17-3",
+        "note": "Final 17-3 \u00b7 combined 20 \u00b7 vs 9.5 (+10.5) \u00b7 cleared over",
         "outcome_tag": null,
         "close_loss": false,
         "close_win": false,
-        "cover_margin_runs": 1.5,
+        "cover_margin_runs": 10.5,
         "unit": "flat",
         "pnl_flat_u": 0.8333,
         "stake_flat_u": 1.0,
@@ -7891,16 +7891,16 @@
         "bet": "Over 9.5",
         "game": "Cangrejeros de Santurce @ Senadores de San Juan",
         "odds": "-110",
-        "result": "correct",
-        "pnl_u": 0.9091,
-        "actual": "3-7",
-        "note": "Final 3-7 \u00b7 combined 10 \u00b7 vs 9.5 (+0.5) \u00b7 cleared over \u00b7 CLOSE WIN \u2014 cashed on the number",
-        "outcome_tag": "CLOSE WIN",
-        "close_loss": false,
-        "close_win": true,
-        "cover_margin_runs": 0.5,
+        "result": "wrong",
+        "pnl_u": -1.0,
+        "actual": "3-6",
+        "note": "Final 3-6 \u00b7 combined 9 \u00b7 vs 9.5 (-0.5) \u00b7 died under \u00b7 CLOSE LOSS \u2014 half-run miss; still a strong total read",
+        "outcome_tag": "CLOSE LOSS",
+        "close_loss": true,
+        "close_win": false,
+        "cover_margin_runs": -0.5,
         "unit": "flat",
-        "pnl_flat_u": 0.9091,
+        "pnl_flat_u": -1.0,
         "stake_flat_u": 1.0,
         "book": "Bovada",
         "first_pitch": "19:00 AST",
@@ -9575,9 +9575,9 @@
       {
         "date": "2026-11-27",
         "league": "LBPRC",
-        "pnl_u": 0.9091,
-        "cum_u": -2.603,
-        "result": "correct"
+        "pnl_u": -1.0,
+        "cum_u": -4.5121,
+        "result": "wrong"
       }
     ],
     "meta": {
@@ -9595,12 +9595,12 @@
       "odds": "-120",
       "result": "correct",
       "pnl_u": 0.8333,
-      "actual": "6-5",
-      "note": "Final 6-5 \u00b7 combined 11 \u00b7 vs 9.5 (+1.5) \u00b7 cleared over",
+      "actual": "17-3",
+      "note": "Final 17-3 \u00b7 combined 20 \u00b7 vs 9.5 (+10.5) \u00b7 cleared over",
       "outcome_tag": null,
       "close_loss": false,
       "close_win": false,
-      "cover_margin_runs": 1.5,
+      "cover_margin_runs": 10.5,
       "unit": "flat",
       "pnl_flat_u": 0.8333,
       "stake_flat_u": 1.0,
@@ -9619,16 +9619,16 @@
       "bet": "Over 9.5",
       "game": "Cangrejeros de Santurce @ Senadores de San Juan",
       "odds": "-110",
-      "result": "correct",
-      "pnl_u": 0.9091,
-      "actual": "3-7",
-      "note": "Final 3-7 \u00b7 combined 10 \u00b7 vs 9.5 (+0.5) \u00b7 cleared over \u00b7 CLOSE WIN \u2014 cashed on the number",
-      "outcome_tag": "CLOSE WIN",
-      "close_loss": false,
-      "close_win": true,
-      "cover_margin_runs": 0.5,
+      "result": "wrong",
+      "pnl_u": -1.0,
+      "actual": "3-6",
+      "note": "Final 3-6 \u00b7 combined 9 \u00b7 vs 9.5 (-0.5) \u00b7 died under \u00b7 CLOSE LOSS \u2014 half-run miss; still a strong total read",
+      "outcome_tag": "CLOSE LOSS",
+      "close_loss": true,
+      "close_win": false,
+      "cover_margin_runs": -0.5,
       "unit": "flat",
-      "pnl_flat_u": 0.9091,
+      "pnl_flat_u": -1.0,
       "stake_flat_u": 1.0,
       "book": "Bovada",
       "first_pitch": "19:00 AST",
@@ -10891,12 +10891,12 @@
     "bars": [
       {
         "label": "Global",
-        "pnl_u": 45.2503,
+        "pnl_u": 43.3412,
         "n": 541
       },
       {
         "label": "INTL",
-        "pnl_u": 0.4879,
+        "pnl_u": -1.4212,
         "n": 98
       },
       {
@@ -10916,7 +10916,7 @@
       },
       {
         "label": "Winter",
-        "pnl_u": -0.3821,
+        "pnl_u": -2.2912,
         "n": 81
       },
       {
@@ -10967,9 +10967,9 @@
       {
         "label": "LBPRC",
         "region": "INTL",
-        "pnl_u": 1.7424,
+        "pnl_u": -0.1667,
         "n": 2,
-        "record": "2-0"
+        "record": "1-1"
       },
       {
         "label": "LIDOM",
@@ -11006,12 +11006,12 @@
     "bars": [
       {
         "label": "Global",
-        "hr": 0.5687,
+        "hr": 0.5668,
         "n": 541
       },
       {
         "label": "INTL",
-        "hr": 0.5258,
+        "hr": 0.5155,
         "n": 98
       },
       {
@@ -11031,7 +11031,7 @@
       },
       {
         "label": "Winter",
-        "hr": 0.5375,
+        "hr": 0.525,
         "n": 81
       },
       {

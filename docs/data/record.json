@@ -1,19 +1,19 @@
 {
-  "wins": 43,
-  "losses": 37,
+  "wins": 42,
+  "losses": 38,
   "pushes": 1,
-  "net_units": -0.38,
-  "roi": -0.48,
+  "net_units": -2.29,
+  "roi": -2.86,
   "clv_pct": 0.0,
   "clv_n": 0,
   "clv_note": "CLV ledger armed \u2014 awaiting closing lines",
   "pod_wins": 0,
   "pod_losses": 0,
-  "streak": "W3",
+  "streak": "W1",
   "pod_streak": "-",
   "day_streak": "-",
   "sport_streaks": {
-    "INTL": "W3"
+    "INTL": "W1"
   },
   "type_streaks": {},
   "by_league": [
@@ -31,13 +31,13 @@
     {
       "league": "LBPRC",
       "region": "INTL",
-      "wins": 2,
-      "losses": 0,
+      "wins": 1,
+      "losses": 1,
       "pushes": 0,
       "n": 2,
-      "hr": 1.0,
-      "pnl_u": 1.7424,
-      "record": "2-0"
+      "hr": 0.5,
+      "pnl_u": -0.1667,
+      "record": "1-1"
     },
     {
       "league": "LIDOM",
