@@ -1,19 +1,19 @@
 {
-  "wins": 42,
+  "wins": 43,
   "losses": 38,
   "pushes": 1,
-  "net_units": -2.29,
-  "roi": -2.86,
+  "net_units": -1.49,
+  "roi": -1.84,
   "clv_pct": 0.0,
   "clv_n": 0,
   "clv_note": "CLV ledger armed \u2014 awaiting closing lines",
   "pod_wins": 0,
   "pod_losses": 0,
-  "streak": "W1",
+  "streak": "W2",
   "pod_streak": "-",
   "day_streak": "-",
   "sport_streaks": {
-    "INTL": "W1"
+    "INTL": "W2"
   },
   "type_streaks": {},
   "by_league": [
@@ -53,13 +53,13 @@
     {
       "league": "LMP",
       "region": "INTL",
-      "wins": 31,
+      "wins": 32,
       "losses": 25,
       "pushes": 0,
-      "n": 56,
-      "hr": 0.5536,
-      "pnl_u": 0.2655,
-      "record": "31-25"
+      "n": 57,
+      "hr": 0.5614,
+      "pnl_u": 1.0655,
+      "record": "32-25"
     },
     {
       "league": "LVBP",
@@ -75,7 +75,7 @@
   ],
   "region": "INTL_WINTER",
   "intl_equals_sum_leagues": true,
-  "last_updated": "2026-11-28",
+  "last_updated": "2026-11-29",
   "source": "winter CORE only (LMP/LIDOM/LVBP/LBPRC/CUBA/ABL)",
   "units_policy": "flat $10 = 1u",
   "note": "Header = winter CORE. Asia/KBO/NPB off bar. Results Global adds Domestic."
