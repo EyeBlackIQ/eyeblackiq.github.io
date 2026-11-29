@@ -1,6 +1,6 @@
 {
   "date": "2026-11-29",
-  "generated": "2026-11-29T18:56:54.086752+00:00",
+  "generated": "2026-11-29T21:59:42.315399+00:00",
   "empty": true,
   "empty_message": "No Picks Today",
   "pod_empty_message": "No POD today — see Plays and Watchlist.",
@@ -44,26 +44,44 @@
   "pod": [],
   "teaser": [
     {
-      "game_time": "19:00",
-      "league": "LMP",
-      "proj_home": 5.8,
-      "fair_am": -165,
-      "_reason": "ml_public_off,conf_90_95",
       "game_time_utc": "2026-11-29T00:00:00Z",
-      "model_wp_pct": 62.5,
-      "side": "Charros Jalisco ML",
-      "public_tier": "Watchlist",
+      "league": "LMP",
+      "price_source": "book",
+      "blurb": "Mazatlan at Jalisco: backing Charros Jalisco with a 4.8–5.8 projection (62% win probability). Starters: Zoe Carrillo vs Luis Payan; Price -135 (model fair -165).",
       "sp_away": "Zoe Carrillo",
-      "game": "Venados Mazatlan @ Charros Jalisco",
-      "kalshi_implied_pct": 100.0,
+      "is_pod": 0,
+      "signal_date": "2026-11-29",
       "sp_away_micro": {
         "era": 5.1,
         "ip": 30.0
       },
+      "sp_home": "Luis Payan",
       "first_pitch_tz": "ET",
+      "model_wp_pct": 62.5,
+      "sp_home_micro": {
+        "era": 3.51,
+        "fip": 5.66,
+        "ip": 33.3,
+        "k9": 4.0,
+        "bb9": 5.1,
+        "hr9": 1.08,
+        "whip": 1.5
+      },
+      "book_am": -135,
+      "proj_home": 5.8,
       "market": "ML",
-      "blurb": "Mazatlan at Jalisco: backing Charros Jalisco with a 4.8–5.8 projection (62% win probability). Starters: Zoe Carrillo vs Luis Payan; Price -135 (model fair -165).",
-      "signal_date": "2026-11-29",
+      "bet_type": "ML",
+      "kalshi_implied_pct": 100.0,
+      "game_time": "19:00",
+      "proj_total": 10.6,
+      "side": "Charros Jalisco ML",
+      "confidence": "lower",
+      "public_tier": "Watchlist",
+      "fair_pct": 62.5,
+      "live_pct": 57.4,
+      "_reason": "ml_public_off,conf_90_95",
+      "game": "Venados Mazatlan @ Charros Jalisco",
+      "live_am": -135,
       "facts": [
         "Park: Charros Jalisco",
         "Home SP ERA<<FIP (lucky — expect more runs)",
@@ -77,27 +95,9 @@
         "H ERA 3.51 · FIP 5.66 · 33.3 IP · K9 4.0 · BB9 5.1 · HR9 1.08 · WHIP 1.5",
         "Watch · ml_public_off,conf_90_95"
       ],
-      "proj_total": 10.6,
-      "is_pod": 0,
-      "first_pitch": "19:00",
-      "bet_type": "ML",
-      "live_am": -135,
-      "sp_home": "Luis Payan",
-      "sp_home_micro": {
-        "era": 3.51,
-        "fip": 5.66,
-        "ip": 33.3,
-        "k9": 4.0,
-        "bb9": 5.1,
-        "hr9": 1.08,
-        "whip": 1.5
-      },
-      "book_am": -135,
-      "price_source": "book",
+      "fair_am": -165,
       "proj_away": 4.8,
-      "live_pct": 57.4,
-      "confidence": "lower",
-      "fair_pct": 62.5
+      "first_pitch": "19:00"
     }
   ],
   "teaser_label": "Watchlist",
@@ -128,5 +128,5 @@
     }
   ],
   "market_odds_note": "Markets = Kalshi / Polymarket-style exchanges only. Live = exchange mid; Fair = model WP. Unparsed games (no Away @ Home, no Live, or no Fair) are omitted. Sportsbook juice stays on Plays — not Markets.",
-  "offsite_tracked_n": 2
+  "offsite_tracked_n": 3
 }

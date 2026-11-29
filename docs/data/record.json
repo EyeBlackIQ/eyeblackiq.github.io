@@ -1,19 +1,19 @@
 {
   "wins": 43,
-  "losses": 38,
+  "losses": 39,
   "pushes": 1,
-  "net_units": -1.49,
-  "roi": -1.84,
+  "net_units": -2.49,
+  "roi": -3.04,
   "clv_pct": 0.0,
   "clv_n": 0,
   "clv_note": "CLV ledger armed \u2014 awaiting closing lines",
   "pod_wins": 0,
   "pod_losses": 0,
-  "streak": "W2",
+  "streak": "W1",
   "pod_streak": "-",
   "day_streak": "-",
   "sport_streaks": {
-    "INTL": "W2"
+    "INTL": "W1"
   },
   "type_streaks": {},
   "by_league": [
@@ -54,12 +54,12 @@
       "league": "LMP",
       "region": "INTL",
       "wins": 32,
-      "losses": 25,
+      "losses": 26,
       "pushes": 0,
-      "n": 57,
-      "hr": 0.5614,
-      "pnl_u": 1.0655,
-      "record": "32-25"
+      "n": 58,
+      "hr": 0.5517,
+      "pnl_u": 0.0655,
+      "record": "32-26"
     },
     {
       "league": "LVBP",

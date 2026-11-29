@@ -1,6 +1,6 @@
 {
   "pod_day": "POD-20261129",
-  "generated_at": "2026-11-29T18:56:54.105946+00:00",
+  "generated_at": "2026-11-29T21:59:42.332901+00:00",
   "source": "lean_site_publish",
   "not_live_kalshi": true,
   "slip_ne_log": true,
@@ -2691,12 +2691,12 @@
     ],
     "slip_summary": {
       "correct": 43,
-      "wrong": 38,
+      "wrong": 39,
       "push": 1,
-      "n": 82,
-      "hr": 0.5309,
-      "pnl_u": -1.4912,
-      "roi": -0.0184
+      "n": 83,
+      "hr": 0.5244,
+      "pnl_u": -2.4912,
+      "roi": -0.0304
     },
     "by_league": [
       {
@@ -2736,12 +2736,12 @@
         "league": "LMP",
         "region": "INTL",
         "wins": 32,
-        "losses": 25,
+        "losses": 26,
         "pushes": 0,
-        "n": 57,
-        "hr": 0.5614,
-        "pnl_u": 1.0655,
-        "record": "32-25"
+        "n": 58,
+        "hr": 0.5517,
+        "pnl_u": 0.0655,
+        "record": "32-26"
       },
       {
         "league": "LVBP",
@@ -2757,9 +2757,9 @@
     ],
     "by_league_sum": {
       "wins": 43,
-      "losses": 38,
+      "losses": 39,
       "pushes": 1,
-      "pnl_u": -1.4912
+      "pnl_u": -2.4912
     },
     "l50": [
       {
@@ -2785,6 +2785,32 @@
         "first_pitch": "18:00 MST",
         "first_pitch_tz": "",
         "game_time": "18:00 MST",
+        "game_time_utc": "",
+        "signal_date": "2026-11-29"
+      },
+      {
+        "date": "2026-11-29",
+        "league": "LMP",
+        "tier": "CORE",
+        "market": "ML",
+        "bet": "Charros Jalisco ML",
+        "game": "Venados Mazatlan @ Charros Jalisco",
+        "odds": "-135",
+        "result": "wrong",
+        "pnl_u": -1.0,
+        "actual": "6-4",
+        "note": "Final 6-4 \u00b7 away by 2 \u00b7 missed ML",
+        "outcome_tag": null,
+        "close_loss": false,
+        "close_win": false,
+        "cover_margin_runs": null,
+        "unit": "flat",
+        "pnl_flat_u": -1.0,
+        "stake_flat_u": 1.0,
+        "book": "BET365",
+        "first_pitch": "",
+        "first_pitch_tz": "",
+        "game_time": "",
         "game_time_utc": "",
         "signal_date": "2026-11-29"
       },
@@ -4033,32 +4059,6 @@
         "first_pitch": "",
         "first_pitch_tz": "",
         "game_time": "",
-        "game_time_utc": "",
-        "signal_date": "2026-11-14"
-      },
-      {
-        "date": "2026-11-14",
-        "league": "LIDOM",
-        "tier": "CORE",
-        "market": "SPREAD",
-        "bet": "Leones del Escogido +1.5",
-        "game": "Estrellas Orientales @ Leones del Escogido",
-        "odds": "+270",
-        "result": "wrong",
-        "pnl_u": -1.0,
-        "actual": "4-2",
-        "note": "Final 4-2 \u00b7 margin +2 \u00b7 line +1.5 \u00b7 cover -0.5 \u00b7 failed cover \u00b7 CLOSE LOSS \u2014 half-run miss; run-line dog was one run from cashing (still a strong signal type)",
-        "outcome_tag": "CLOSE LOSS",
-        "close_loss": true,
-        "close_win": false,
-        "cover_margin_runs": -0.5,
-        "unit": "flat",
-        "pnl_flat_u": -1.0,
-        "stake_flat_u": 1.0,
-        "book": "BET365",
-        "first_pitch": "21:00 AST",
-        "first_pitch_tz": "",
-        "game_time": "21:00 AST",
         "game_time_utc": "",
         "signal_date": "2026-11-14"
       }
@@ -4878,13 +4878,13 @@
     ],
     "slip_summary": {
       "correct": 51,
-      "wrong": 47,
+      "wrong": 48,
       "push": 1,
-      "n": 99,
-      "hr": 0.5204,
-      "pnl_u": -0.6212,
-      "roi": -0.0063,
-      "record": "51-47-1",
+      "n": 100,
+      "hr": 0.5152,
+      "pnl_u": -1.6212,
+      "roi": -0.0164,
+      "record": "51-48-1",
       "note": "Global = sum of league/book records"
     },
     "by_league": [
@@ -4936,12 +4936,12 @@
         "league": "LMP",
         "region": "INTL",
         "wins": 32,
-        "losses": 25,
+        "losses": 26,
         "pushes": 0,
-        "n": 57,
-        "hr": 0.5614,
-        "pnl_u": 1.0655,
-        "record": "32-25"
+        "n": 58,
+        "hr": 0.5517,
+        "pnl_u": 0.0655,
+        "record": "32-26"
       },
       {
         "league": "LVBP",
@@ -4968,9 +4968,9 @@
     ],
     "by_league_sum": {
       "wins": 51,
-      "losses": 47,
+      "losses": 48,
       "pushes": 1,
-      "pnl_u": -0.6212
+      "pnl_u": -1.6212
     },
     "l50": [
       {
@@ -4996,6 +4996,32 @@
         "first_pitch": "18:00 MST",
         "first_pitch_tz": "",
         "game_time": "18:00 MST",
+        "game_time_utc": "",
+        "signal_date": "2026-11-29"
+      },
+      {
+        "date": "2026-11-29",
+        "league": "LMP",
+        "tier": "CORE",
+        "market": "ML",
+        "bet": "Charros Jalisco ML",
+        "game": "Venados Mazatlan @ Charros Jalisco",
+        "odds": "-135",
+        "result": "wrong",
+        "pnl_u": -1.0,
+        "actual": "6-4",
+        "note": "Final 6-4 \u00b7 away by 2 \u00b7 missed ML",
+        "outcome_tag": null,
+        "close_loss": false,
+        "close_win": false,
+        "cover_margin_runs": null,
+        "unit": "flat",
+        "pnl_flat_u": -1.0,
+        "stake_flat_u": 1.0,
+        "book": "BET365",
+        "first_pitch": "",
+        "first_pitch_tz": "",
+        "game_time": "",
         "game_time_utc": "",
         "signal_date": "2026-11-29"
       },
@@ -6246,43 +6272,17 @@
         "game_time": "",
         "game_time_utc": "",
         "signal_date": "2026-11-14"
-      },
-      {
-        "date": "2026-11-14",
-        "league": "LIDOM",
-        "tier": "CORE",
-        "market": "SPREAD",
-        "bet": "Leones del Escogido +1.5",
-        "game": "Estrellas Orientales @ Leones del Escogido",
-        "odds": "+270",
-        "result": "wrong",
-        "pnl_u": -1.0,
-        "actual": "4-2",
-        "note": "Final 4-2 \u00b7 margin +2 \u00b7 line +1.5 \u00b7 cover -0.5 \u00b7 failed cover \u00b7 CLOSE LOSS \u2014 half-run miss; run-line dog was one run from cashing (still a strong signal type)",
-        "outcome_tag": "CLOSE LOSS",
-        "close_loss": true,
-        "close_win": false,
-        "cover_margin_runs": -0.5,
-        "unit": "flat",
-        "pnl_flat_u": -1.0,
-        "stake_flat_u": 1.0,
-        "book": "BET365",
-        "first_pitch": "21:00 AST",
-        "first_pitch_tz": "",
-        "game_time": "21:00 AST",
-        "game_time_utc": "",
-        "signal_date": "2026-11-14"
       }
     ],
     "books": {
       "winter": {
         "correct": 43,
-        "wrong": 38,
+        "wrong": 39,
         "push": 1,
-        "n": 82,
-        "hr": 0.5309,
-        "pnl_u": -1.4912,
-        "roi": -0.0184
+        "n": 83,
+        "hr": 0.5244,
+        "pnl_u": -2.4912,
+        "roi": -0.0304
       },
       "asia": {
         "correct": 8,
@@ -7703,13 +7703,13 @@
     "note": "Global = INTL + Domestic (all-inclusive)",
     "slip_summary": {
       "correct": 298,
-      "wrong": 227,
+      "wrong": 228,
       "push": 5,
-      "n": 542,
-      "hr": 0.5676,
-      "pnl_u": 44.1412,
-      "roi": 0.0841,
-      "record": "298-227-5",
+      "n": 543,
+      "hr": 0.5665,
+      "pnl_u": 43.1412,
+      "roi": 0.082,
+      "record": "298-228-5",
       "note": "Global = sum of league/book records"
     },
     "by_league": [
@@ -7794,12 +7794,12 @@
         "league": "LMP",
         "region": "INTL",
         "wins": 32,
-        "losses": 25,
+        "losses": 26,
         "pushes": 0,
-        "n": 57,
-        "hr": 0.5614,
-        "pnl_u": 1.0655,
-        "record": "32-25"
+        "n": 58,
+        "hr": 0.5517,
+        "pnl_u": 0.0655,
+        "record": "32-26"
       },
       {
         "league": "LVBP",
@@ -7826,20 +7826,20 @@
     ],
     "by_league_sum": {
       "wins": 298,
-      "losses": 227,
+      "losses": 228,
       "pushes": 5,
-      "pnl_u": 44.1412
+      "pnl_u": 43.1412
     },
     "by_region": {
       "INTL": {
         "correct": 51,
-        "wrong": 47,
+        "wrong": 48,
         "push": 1,
-        "n": 99,
-        "hr": 0.5204,
-        "pnl_u": -0.6212,
-        "roi": -0.0063,
-        "record": "51-47-1",
+        "n": 100,
+        "hr": 0.5152,
+        "pnl_u": -1.6212,
+        "roi": -0.0164,
+        "record": "51-48-1",
         "note": "Global = sum of league/book records"
       },
       "DOMESTIC": {
@@ -7880,6 +7880,32 @@
         "first_pitch": "18:00 MST",
         "first_pitch_tz": "",
         "game_time": "18:00 MST",
+        "game_time_utc": "",
+        "signal_date": "2026-11-29"
+      },
+      {
+        "date": "2026-11-29",
+        "league": "LMP",
+        "tier": "CORE",
+        "market": "ML",
+        "bet": "Charros Jalisco ML",
+        "game": "Venados Mazatlan @ Charros Jalisco",
+        "odds": "-135",
+        "result": "wrong",
+        "pnl_u": -1.0,
+        "actual": "6-4",
+        "note": "Final 6-4 \u00b7 away by 2 \u00b7 missed ML",
+        "outcome_tag": null,
+        "close_loss": false,
+        "close_win": false,
+        "cover_margin_runs": null,
+        "unit": "flat",
+        "pnl_flat_u": -1.0,
+        "stake_flat_u": 1.0,
+        "book": "BET365",
+        "first_pitch": "",
+        "first_pitch_tz": "",
+        "game_time": "",
         "game_time_utc": "",
         "signal_date": "2026-11-29"
       },
@@ -9130,454 +9156,428 @@
         "game_time": "",
         "game_time_utc": "",
         "signal_date": "2026-11-14"
-      },
-      {
-        "date": "2026-11-14",
-        "league": "LIDOM",
-        "tier": "CORE",
-        "market": "SPREAD",
-        "bet": "Leones del Escogido +1.5",
-        "game": "Estrellas Orientales @ Leones del Escogido",
-        "odds": "+270",
-        "result": "wrong",
-        "pnl_u": -1.0,
-        "actual": "4-2",
-        "note": "Final 4-2 \u00b7 margin +2 \u00b7 line +1.5 \u00b7 cover -0.5 \u00b7 failed cover \u00b7 CLOSE LOSS \u2014 half-run miss; run-line dog was one run from cashing (still a strong signal type)",
-        "outcome_tag": "CLOSE LOSS",
-        "close_loss": true,
-        "close_win": false,
-        "cover_margin_runs": -0.5,
-        "unit": "flat",
-        "pnl_flat_u": -1.0,
-        "stake_flat_u": 1.0,
-        "book": "BET365",
-        "first_pitch": "21:00 AST",
-        "first_pitch_tz": "",
-        "game_time": "21:00 AST",
-        "game_time_utc": "",
-        "signal_date": "2026-11-14"
       }
     ],
     "equity_curve": [
       {
         "date": "2026-11-11",
         "league": "LMP",
-        "pnl_u": 0.8333,
-        "cum_u": 0.8333,
-        "result": "correct"
-      },
-      {
-        "date": "2026-11-11",
-        "league": "LMP",
         "pnl_u": -1.0,
-        "cum_u": -0.1667,
+        "cum_u": -1.0,
         "result": "wrong"
       },
       {
         "date": "2026-11-11",
         "league": "LMP",
         "pnl_u": 0.6667,
-        "cum_u": 0.5,
+        "cum_u": -0.3333,
         "result": "correct"
       },
       {
         "date": "2026-11-11",
         "league": "LMP",
         "pnl_u": -1.0,
-        "cum_u": -0.5,
+        "cum_u": -1.3333,
         "result": "wrong"
       },
       {
         "date": "2026-11-12",
         "league": "LMP",
         "pnl_u": 0.893,
-        "cum_u": 0.393,
+        "cum_u": -0.4403,
         "result": "correct"
       },
       {
         "date": "2026-11-12",
         "league": "LMP",
         "pnl_u": -1.0,
-        "cum_u": -0.607,
+        "cum_u": -1.4403,
         "result": "wrong"
       },
       {
         "date": "2026-11-13",
         "league": "LMP",
         "pnl_u": -1.0,
-        "cum_u": -1.607,
+        "cum_u": -2.4403,
         "result": "wrong"
       },
       {
         "date": "2026-11-13",
         "league": "LMP",
         "pnl_u": -1.0,
-        "cum_u": -2.607,
+        "cum_u": -3.4403,
         "result": "wrong"
       },
       {
         "date": "2026-11-14",
         "league": "LMP",
         "pnl_u": -1.0,
-        "cum_u": -3.607,
+        "cum_u": -4.4403,
         "result": "wrong"
       },
       {
         "date": "2026-11-14",
         "league": "LMP",
         "pnl_u": 0.82,
-        "cum_u": -2.787,
+        "cum_u": -3.6203,
         "result": "correct"
       },
       {
         "date": "2026-11-14",
         "league": "LMP",
         "pnl_u": 0.9524,
-        "cum_u": -1.8346,
+        "cum_u": -2.6679,
         "result": "correct"
       },
       {
         "date": "2026-11-14",
         "league": "LIDOM",
         "pnl_u": -1.0,
-        "cum_u": -2.8346,
+        "cum_u": -3.6679,
         "result": "wrong"
       },
       {
         "date": "2026-11-14",
         "league": "LMP",
         "pnl_u": 0.8696,
-        "cum_u": -1.965,
+        "cum_u": -2.7983,
         "result": "correct"
       },
       {
         "date": "2026-11-14",
         "league": "LMP",
         "pnl_u": -1.0,
-        "cum_u": -2.965,
+        "cum_u": -3.7983,
         "result": "wrong"
       },
       {
         "date": "2026-11-15",
         "league": "LMP",
         "pnl_u": -1.0,
-        "cum_u": -3.965,
+        "cum_u": -4.7983,
         "result": "wrong"
       },
       {
         "date": "2026-11-15",
         "league": "LIDOM",
         "pnl_u": 0.8333,
-        "cum_u": -3.1317,
+        "cum_u": -3.965,
         "result": "correct"
       },
       {
         "date": "2026-11-15",
         "league": "LMP",
         "pnl_u": -1.0,
-        "cum_u": -4.1317,
+        "cum_u": -4.965,
         "result": "wrong"
       },
       {
         "date": "2026-11-15",
         "league": "LMP",
         "pnl_u": -1.0,
-        "cum_u": -5.1317,
+        "cum_u": -5.965,
         "result": "wrong"
       },
       {
         "date": "2026-11-15",
         "league": "LVBP",
         "pnl_u": -1.0,
-        "cum_u": -6.1317,
+        "cum_u": -6.965,
         "result": "wrong"
       },
       {
         "date": "2026-11-15",
         "league": "LMP",
         "pnl_u": 0.7143,
-        "cum_u": -5.4174,
+        "cum_u": -6.2507,
         "result": "correct"
       },
       {
         "date": "2026-11-15",
         "league": "LIDOM",
         "pnl_u": -1.0,
-        "cum_u": -6.4174,
+        "cum_u": -7.2507,
         "result": "wrong"
       },
       {
         "date": "2026-11-15",
         "league": "LMP",
         "pnl_u": -1.0,
-        "cum_u": -7.4174,
+        "cum_u": -8.2507,
         "result": "wrong"
       },
       {
         "date": "2026-11-16",
         "league": "LMP",
         "pnl_u": 0.73,
-        "cum_u": -6.6874,
+        "cum_u": -7.5207,
         "result": "correct"
       },
       {
         "date": "2026-11-16",
         "league": "LMP",
         "pnl_u": 0.943,
-        "cum_u": -5.7444,
+        "cum_u": -6.5777,
         "result": "correct"
       },
       {
         "date": "2026-11-17",
         "league": "LVBP",
         "pnl_u": 0.87,
-        "cum_u": -4.8744,
+        "cum_u": -5.7077,
         "result": "correct"
       },
       {
         "date": "2026-11-17",
         "league": "LVBP",
         "pnl_u": -1.0,
-        "cum_u": -5.8744,
+        "cum_u": -6.7077,
         "result": "wrong"
       },
       {
         "date": "2026-11-18",
         "league": "LVBP",
         "pnl_u": 0.0,
-        "cum_u": -5.8744,
+        "cum_u": -6.7077,
         "result": "push"
       },
       {
         "date": "2026-11-18",
         "league": "LMP",
         "pnl_u": 0.935,
-        "cum_u": -4.9394,
+        "cum_u": -5.7727,
         "result": "correct"
       },
       {
         "date": "2026-11-19",
         "league": "LMP",
         "pnl_u": -1.0,
-        "cum_u": -5.9394,
+        "cum_u": -6.7727,
         "result": "wrong"
       },
       {
         "date": "2026-11-19",
         "league": "LVBP",
         "pnl_u": -1.0,
-        "cum_u": -6.9394,
+        "cum_u": -7.7727,
         "result": "wrong"
       },
       {
         "date": "2026-11-19",
         "league": "LVBP",
         "pnl_u": 1.25,
-        "cum_u": -5.6894,
+        "cum_u": -6.5227,
         "result": "correct"
       },
       {
         "date": "2026-11-20",
         "league": "ABL",
         "pnl_u": 0.75,
-        "cum_u": -4.9394,
+        "cum_u": -5.7727,
         "result": "correct"
       },
       {
         "date": "2026-11-20",
         "league": "LMP",
         "pnl_u": -1.0,
-        "cum_u": -5.9394,
+        "cum_u": -6.7727,
         "result": "wrong"
       },
       {
         "date": "2026-11-20",
         "league": "LVBP",
         "pnl_u": -1.0,
-        "cum_u": -6.9394,
+        "cum_u": -7.7727,
         "result": "wrong"
       },
       {
         "date": "2026-11-21",
         "league": "LMP",
         "pnl_u": 0.833,
-        "cum_u": -6.1064,
+        "cum_u": -6.9397,
         "result": "correct"
       },
       {
         "date": "2026-11-21",
         "league": "LVBP",
         "pnl_u": 0.87,
-        "cum_u": -5.2364,
+        "cum_u": -6.0697,
         "result": "correct"
       },
       {
         "date": "2026-11-21",
         "league": "LVBP",
         "pnl_u": -1.0,
-        "cum_u": -6.2364,
+        "cum_u": -7.0697,
         "result": "wrong"
       },
       {
         "date": "2026-11-21",
         "league": "LVBP",
         "pnl_u": -1.0,
-        "cum_u": -7.2364,
+        "cum_u": -8.0697,
         "result": "wrong"
       },
       {
         "date": "2026-11-21",
         "league": "LVBP",
         "pnl_u": 1.1,
-        "cum_u": -6.1364,
+        "cum_u": -6.9697,
         "result": "correct"
       },
       {
         "date": "2026-11-21",
         "league": "LMP",
         "pnl_u": 0.775,
-        "cum_u": -5.3614,
+        "cum_u": -6.1947,
         "result": "correct"
       },
       {
         "date": "2026-11-22",
         "league": "LMP",
         "pnl_u": 0.87,
-        "cum_u": -4.4914,
+        "cum_u": -5.3247,
         "result": "correct"
       },
       {
         "date": "2026-11-22",
         "league": "LMP",
         "pnl_u": 0.87,
-        "cum_u": -3.6214,
+        "cum_u": -4.4547,
         "result": "correct"
       },
       {
         "date": "2026-11-22",
         "league": "LMP",
         "pnl_u": -1.0,
-        "cum_u": -4.6214,
+        "cum_u": -5.4547,
         "result": "wrong"
       },
       {
         "date": "2026-11-22",
         "league": "ABL",
         "pnl_u": 1.15,
-        "cum_u": -3.4714,
+        "cum_u": -4.3047,
         "result": "correct"
       },
       {
         "date": "2026-11-22",
         "league": "LVBP",
         "pnl_u": -1.0,
-        "cum_u": -4.4714,
+        "cum_u": -5.3047,
         "result": "wrong"
       },
       {
         "date": "2026-11-23",
         "league": "LVBP",
         "pnl_u": 0.6667,
-        "cum_u": -3.8047,
+        "cum_u": -4.638,
         "result": "correct"
       },
       {
         "date": "2026-11-23",
         "league": "LMP",
         "pnl_u": 0.87,
-        "cum_u": -2.9347,
+        "cum_u": -3.768,
         "result": "correct"
       },
       {
         "date": "2026-11-23",
         "league": "LMP",
         "pnl_u": -1.0,
-        "cum_u": -3.9347,
+        "cum_u": -4.768,
         "result": "wrong"
       },
       {
         "date": "2026-11-25",
         "league": "LMP",
         "pnl_u": -1.0,
-        "cum_u": -4.9347,
+        "cum_u": -5.768,
         "result": "wrong"
       },
       {
         "date": "2026-11-25",
         "league": "LIDOM",
         "pnl_u": -1.0,
-        "cum_u": -5.9347,
+        "cum_u": -6.768,
         "result": "wrong"
       },
       {
         "date": "2026-11-25",
         "league": "LMP",
         "pnl_u": -1.0,
-        "cum_u": -6.9347,
+        "cum_u": -7.768,
         "result": "wrong"
       },
       {
         "date": "2026-11-25",
         "league": "LMP",
         "pnl_u": 0.71,
-        "cum_u": -6.2247,
+        "cum_u": -7.058,
         "result": "correct"
       },
       {
         "date": "2026-11-26",
         "league": "LMP",
         "pnl_u": 0.926,
-        "cum_u": -5.2987,
+        "cum_u": -6.132,
         "result": "correct"
       },
       {
         "date": "2026-11-26",
         "league": "ABL",
         "pnl_u": -1.0,
-        "cum_u": -6.2987,
+        "cum_u": -7.132,
         "result": "wrong"
       },
       {
         "date": "2026-11-26",
         "league": "ABL",
         "pnl_u": -1.0,
-        "cum_u": -7.2987,
+        "cum_u": -8.132,
         "result": "wrong"
       },
       {
         "date": "2026-11-26",
         "league": "ABL",
         "pnl_u": 1.25,
-        "cum_u": -6.0487,
+        "cum_u": -6.882,
         "result": "correct"
       },
       {
         "date": "2026-11-26",
         "league": "ABL",
         "pnl_u": 0.87,
-        "cum_u": -5.1787,
+        "cum_u": -6.012,
         "result": "correct"
       },
       {
         "date": "2026-11-27",
         "league": "LBPRC",
         "pnl_u": 0.8333,
-        "cum_u": -4.3454,
+        "cum_u": -5.1787,
         "result": "correct"
       },
       {
         "date": "2026-11-27",
         "league": "LBPRC",
         "pnl_u": -1.0,
-        "cum_u": -5.3454,
+        "cum_u": -6.1787,
         "result": "wrong"
       },
       {
         "date": "2026-11-29",
         "league": "LMP",
         "pnl_u": 0.8,
-        "cum_u": -4.5454,
+        "cum_u": -5.3787,
         "result": "correct"
+      },
+      {
+        "date": "2026-11-29",
+        "league": "LMP",
+        "pnl_u": -1.0,
+        "cum_u": -6.3787,
+        "result": "wrong"
       }
     ],
     "meta": {
@@ -9608,6 +9608,32 @@
       "first_pitch": "18:00 MST",
       "first_pitch_tz": "",
       "game_time": "18:00 MST",
+      "game_time_utc": "",
+      "signal_date": "2026-11-29"
+    },
+    {
+      "date": "2026-11-29",
+      "league": "LMP",
+      "tier": "CORE",
+      "market": "ML",
+      "bet": "Charros Jalisco ML",
+      "game": "Venados Mazatlan @ Charros Jalisco",
+      "odds": "-135",
+      "result": "wrong",
+      "pnl_u": -1.0,
+      "actual": "6-4",
+      "note": "Final 6-4 \u00b7 away by 2 \u00b7 missed ML",
+      "outcome_tag": null,
+      "close_loss": false,
+      "close_win": false,
+      "cover_margin_runs": null,
+      "unit": "flat",
+      "pnl_flat_u": -1.0,
+      "stake_flat_u": 1.0,
+      "book": "BET365",
+      "first_pitch": "",
+      "first_pitch_tz": "",
+      "game_time": "",
       "game_time_utc": "",
       "signal_date": "2026-11-29"
     },
@@ -10858,32 +10884,6 @@
       "game_time": "",
       "game_time_utc": "",
       "signal_date": "2026-11-14"
-    },
-    {
-      "date": "2026-11-14",
-      "league": "LIDOM",
-      "tier": "CORE",
-      "market": "SPREAD",
-      "bet": "Leones del Escogido +1.5",
-      "game": "Estrellas Orientales @ Leones del Escogido",
-      "odds": "+270",
-      "result": "wrong",
-      "pnl_u": -1.0,
-      "actual": "4-2",
-      "note": "Final 4-2 \u00b7 margin +2 \u00b7 line +1.5 \u00b7 cover -0.5 \u00b7 failed cover \u00b7 CLOSE LOSS \u2014 half-run miss; run-line dog was one run from cashing (still a strong signal type)",
-      "outcome_tag": "CLOSE LOSS",
-      "close_loss": true,
-      "close_win": false,
-      "cover_margin_runs": -0.5,
-      "unit": "flat",
-      "pnl_flat_u": -1.0,
-      "stake_flat_u": 1.0,
-      "book": "BET365",
-      "first_pitch": "21:00 AST",
-      "first_pitch_tz": "",
-      "game_time": "21:00 AST",
-      "game_time_utc": "",
-      "signal_date": "2026-11-14"
     }
   ],
   "chart": {
@@ -10891,13 +10891,13 @@
     "bars": [
       {
         "label": "Global",
-        "pnl_u": 44.1412,
-        "n": 542
+        "pnl_u": 43.1412,
+        "n": 543
       },
       {
         "label": "INTL",
-        "pnl_u": -0.6212,
-        "n": 99
+        "pnl_u": -1.6212,
+        "n": 100
       },
       {
         "label": "Domestic",
@@ -10916,8 +10916,8 @@
       },
       {
         "label": "Winter",
-        "pnl_u": -1.4912,
-        "n": 82
+        "pnl_u": -2.4912,
+        "n": 83
       },
       {
         "label": "Asia",
@@ -10981,9 +10981,9 @@
       {
         "label": "LMP",
         "region": "INTL",
-        "pnl_u": 1.0655,
-        "n": 57,
-        "record": "32-25"
+        "pnl_u": 0.0655,
+        "n": 58,
+        "record": "32-26"
       },
       {
         "label": "LVBP",
@@ -11006,13 +11006,13 @@
     "bars": [
       {
         "label": "Global",
-        "hr": 0.5676,
-        "n": 542
+        "hr": 0.5665,
+        "n": 543
       },
       {
         "label": "INTL",
-        "hr": 0.5204,
-        "n": 99
+        "hr": 0.5152,
+        "n": 100
       },
       {
         "label": "Domestic",
@@ -11031,8 +11031,8 @@
       },
       {
         "label": "Winter",
-        "hr": 0.5309,
-        "n": 82
+        "hr": 0.5244,
+        "n": 83
       },
       {
         "label": "Asia",
