@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://eyeblackiq.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20261201-forecast">
+<link rel="stylesheet" href="style.css?v=20261201-classic">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,6 +76,7 @@
         <span class="count-badge" id="rec-count">0</span>
       </h2>
       <p class="section-note" id="proj-note">Win probability and score projection (run µ) for each matchup. Forecast view only.</p>
+      <div class="chip-row" id="proj-league-tabs" role="group" aria-label="Filter by league"></div>
       <div class="picks-list" id="projections-grid">
         <p class="empty-state">Loading…</p>
       </div>
@@ -524,6 +525,7 @@ function leanListItem(pick, { watch = false, later = false } = {}) {
 function watchListItem(pick, { later = false } = {}) { return leanListItem(pick, { watch: true, later }); }
 
 let slateMode = 'today'; // today | later
+let projLeague = 'ALL';
 function isLaterPick(p, today) {
   // Viewer-local calendar date of first pitch when UTC known; else signal_date
   const vd = pickViewerDate(p);
@@ -661,11 +663,7 @@ function projectionCard(p) {
   </article>`;
 }
 
-function renderPicks() {
-  const host = document.getElementById('projections-grid');
-  const note = document.getElementById('proj-note');
-  const count = document.getElementById('rec-count');
-  if (!host) return;
+function slateProjectionRows() {
   const laterMode = slateMode === 'later';
   const asOf = slipData && slipData.date ? String(slipData.date) : '';
   let rows = (slipData && slipData.projections) || [];
@@ -674,6 +672,34 @@ function renderPicks() {
   } else if (asOf) {
     const same = rows.filter(r => String(r.game_date || '') === asOf);
     rows = same.length ? same : rows;
+  }
+  return rows;
+}
+
+function renderProjLeagueTabs(rows) {
+  const host = document.getElementById('proj-league-tabs');
+  if (!host) return;
+  const leagues = Array.from(new Set(rows.map(r => String(r.league || '').toUpperCase()).filter(Boolean))).sort();
+  if (projLeague !== 'ALL' && !leagues.includes(projLeague)) projLeague = 'ALL';
+  const tabs = ['ALL', ...leagues];
+  host.innerHTML = tabs.map(lg => {
+    const on = projLeague === lg;
+    const n = lg === 'ALL' ? rows.length : rows.filter(r => String(r.league || '').toUpperCase() === lg).length;
+    const label = lg === 'ALL' ? `All · ${n}` : `${lg} · ${n}`;
+    return `<button type="button" class="chip ${on ? 'active' : ''}" data-proj-league="${lg}" aria-pressed="${on ? 'true' : 'false'}">${label}</button>`;
+  }).join('');
+}
+
+function renderPicks() {
+  const host = document.getElementById('projections-grid');
+  const note = document.getElementById('proj-note');
+  const count = document.getElementById('rec-count');
+  if (!host) return;
+  const slateRows = slateProjectionRows();
+  renderProjLeagueTabs(slateRows);
+  let rows = slateRows;
+  if (projLeague && projLeague !== 'ALL') {
+    rows = rows.filter(r => String(r.league || '').toUpperCase() === projLeague);
   }
   if (count) count.textContent = String(rows.length);
   if (note) {
@@ -1571,6 +1597,13 @@ document.getElementById('results-league-standings')?.addEventListener('click', e
 document.getElementById('results-regions')?.addEventListener('click', e => {
   const btn = e.target.closest('[data-rsport]');
   if (btn) selectResultsSport(btn);
+});
+
+document.getElementById('proj-league-tabs')?.addEventListener('click', e => {
+  const btn = e.target.closest('[data-proj-league]');
+  if (!btn) return;
+  projLeague = String(btn.dataset.projLeague || 'ALL').toUpperCase();
+  renderPicks();
 });
 
 document.querySelectorAll('.slate-chip[data-slate]').forEach(btn => {
