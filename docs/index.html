@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://eyeblackiq.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20261201-snap-proj2">
+<link rel="stylesheet" href="style.css?v=20261201-fluent">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,7 +75,7 @@
         Model projections
         <span class="count-badge" id="rec-count">0</span>
       </h2>
-      <p class="section-note" id="proj-note">Win probability and projected runs for each matchup. No market lines.</p>
+      <p class="section-note" id="proj-note">Win probability, run µ, and O/U model projection for each matchup. No market lines.</p>
       <div class="picks-list" id="projections-grid">
         <p class="empty-state">Loading…</p>
       </div>
@@ -166,7 +166,7 @@
       <div class="res-sheet" id="results-league-standings" aria-label="League statsheet"></div>
     </div>
 
-    <div class="results-chart-wrap" id="results-equity-wrap" aria-label="Equity curve">
+    <div class="results-chart-wrap" id="results-equity-wrap" aria-label="Equity curve" hidden>
       <div class="results-chart-title" id="results-equity-title">Cumulative signed score</div>
       <div class="equity-chart" id="results-equity-chart"></div>
     </div>
@@ -174,7 +174,7 @@
       <div class="results-chart-title" id="results-hr-title">Accuracy by book</div>
       <div class="results-chart" id="results-hr-chart"></div>
     </div>
-    <details class="results-chart-wrap results-chart-wrap--pnl" id="results-chart-wrap">
+    <details class="results-chart-wrap results-chart-wrap--pnl" id="results-chart-wrap" hidden>
       <summary class="results-chart-title" id="results-chart-title">Season signed score by book</summary>
       <div class="results-chart" id="results-chart"></div>
     </details>
@@ -580,13 +580,41 @@ function resultsListItem(r, key) {
   </li>`;
 }
 
+function formatTipClock(raw) {
+  if (raw == null || raw === '') return '';
+  let s = String(raw).trim().replace(/\s*(AM|PM)\s*$/i, '');
+  const m = s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+  if (!m) return String(raw).trim();
+  let h = Number(m[1]), mi = m[2];
+  if (h > 23 || Number(mi) > 59) return String(raw).trim();
+  const ap = h >= 12 ? 'PM' : 'AM';
+  let h12 = h % 12;
+  if (h12 === 0) h12 = 12;
+  return `${h12}:${mi} ${ap}`;
+}
+
+function formatMatchupTip(p) {
+  const clock = formatTipClock(p.first_pitch);
+  const tz = (p.first_pitch_tz || '').trim();
+  if (clock && tz) return `${clock} ${tz}`;
+  if (clock) return clock;
+  return '';
+}
+
+function formatSpName(name) {
+  const s = String(name || '').trim();
+  if (!s || /^tbd$/i.test(s) || /^n\/?a$/i.test(s)) return null;
+  return s;
+}
+
 function projectionCard(p) {
   const away = esc(p.away || '');
   const home = esc(p.home || '');
   const lg = esc(p.league || '');
-  const tip = [p.first_pitch, p.first_pitch_tz].filter(Boolean).join(' ');
-  const spa = esc(p.sp_away || 'TBD');
-  const sph = esc(p.sp_home || 'TBD');
+  const tip = formatMatchupTip(p);
+  const spa = formatSpName(p.sp_away);
+  const sph = formatSpName(p.sp_home);
+  const spConfirmed = p.sp_confirmed === true;
   const waN = p.wp_away_pct != null ? Number(p.wp_away_pct) : null;
   const whN = p.wp_home_pct != null ? Number(p.wp_home_pct) : null;
   const wa = waN != null ? waN.toFixed(1) : '—';
@@ -595,33 +623,69 @@ function projectionCard(p) {
   const ph = p.proj_home != null ? Number(p.proj_home).toFixed(1) : '—';
   const tot = p.proj_total != null ? Number(p.proj_total).toFixed(1) : '—';
   const conf = p.confidence != null ? Number(p.confidence).toFixed(0) : null;
+  const ouSide = p.ou_side || (p.ou_dir && p.ou_line != null ? `${p.ou_dir} ${p.ou_line}` : null);
+  const ouPct = p.ou_model_pct != null ? Number(p.ou_model_pct).toFixed(1) : null;
+  const ouDir = String(p.ou_dir || (ouSide || '')).toUpperCase();
+  const ouTone = ouDir.startsWith('UNDER') ? 'under' : (ouDir.startsWith('OVER') ? 'over' : '');
+
   let fav = 'EVEN';
   let favCls = 'proj-fav--even';
+  let leanHome = true;
   if (waN != null && whN != null) {
-    if (whN > waN + 0.05) { fav = home + ' ' + wh + '%'; favCls = 'proj-fav--home'; }
-    else if (waN > whN + 0.05) { fav = away + ' ' + wa + '%'; favCls = 'proj-fav--away'; }
+    if (whN > waN + 0.05) { fav = `${p.home} ${wh}%`; favCls = 'proj-fav--home'; leanHome = true; }
+    else if (waN > whN + 0.05) { fav = `${p.away} ${wa}%`; favCls = 'proj-fav--away'; leanHome = false; }
   }
   const barHome = (waN != null && whN != null && (waN + whN) > 0)
     ? Math.max(0, Math.min(100, (whN / (waN + whN)) * 100))
     : 50;
+  const barAway = 100 - barHome;
   const confHtml = conf != null ? `<span class="proj-conf">Conf ${conf}</span>` : '';
+  const tipHtml = tip
+    ? `<span class="pick-time">${esc(tip)}</span>`
+    : `<span class="pick-time pick-time--missing">Tip TBD</span>`;
+
+  let spHtml;
+  if (spa || sph) {
+    const badge = spConfirmed ? '<span class="sp-badge">Confirmed</span>' : '<span class="sp-badge sp-badge--proj">Listed</span>';
+    spHtml = `<div class="proj-sp">
+      <div class="proj-sp-col"><span class="proj-sp-k">Away SP</span><span class="proj-sp-v">${esc(spa || 'Pending')}</span></div>
+      <div class="proj-sp-col"><span class="proj-sp-k">Home SP</span><span class="proj-sp-v">${esc(sph || 'Pending')}</span></div>
+      ${badge}
+    </div>`;
+  } else {
+    spHtml = `<div class="proj-sp proj-sp--pending"><span class="proj-sp-k">Starting pitchers</span><span class="proj-sp-v">Pending</span></div>`;
+  }
+
+  const ouMain = ouSide ? esc(String(ouSide).toUpperCase()) : '—';
+  const ouSub = [
+    tot !== '—' ? `µ ${tot}` : null,
+    ouPct != null ? `${ouPct}%` : null,
+  ].filter(Boolean).join(' · ') || 'Model total';
+
   return `<article class="pick-card projection-card">
     <div class="pick-head">
       <span class="pick-league">${lg}</span>
-      <span class="pick-time">${esc(tip || p.game_date || '')}</span>
+      ${tipHtml}
     </div>
     <div class="pick-matchup">${away} <span class="proj-at">@</span> ${home}</div>
     <div class="proj-fav-row">
-      <span class="proj-fav ${favCls}">Model lean · ${esc(fav)}</span>
+      <span class="proj-fav ${favCls}">WP lean · ${esc(fav)}</span>
       ${confHtml}
     </div>
-    <div class="proj-wp-bar" aria-hidden="true"><span style="width:${barHome.toFixed(1)}%"></span></div>
+    <div class="proj-wp-bar" aria-hidden="true" title="Away ${wa}% · Home ${wh}%">
+      <span class="proj-wp-away ${!leanHome ? 'is-lean' : ''}" style="width:${barAway.toFixed(1)}%"></span>
+      <span class="proj-wp-home ${leanHome ? 'is-lean' : ''}" style="width:${barHome.toFixed(1)}%"></span>
+    </div>
     <div class="proj-grid">
       <div class="proj-col"><div class="proj-k">WP away</div><div class="proj-v">${wa}%</div><div class="proj-sub">${away}</div></div>
       <div class="proj-col"><div class="proj-k">WP home</div><div class="proj-v">${wh}%</div><div class="proj-sub">${home}</div></div>
-      <div class="proj-col"><div class="proj-k">Projected runs</div><div class="proj-v">${pa}–${ph}</div><div class="proj-sub">Total ${tot}</div></div>
+      <div class="proj-col proj-col--ou ${ouTone ? 'proj-col--' + ouTone : ''}"><div class="proj-k">O/U model</div><div class="proj-v">${ouMain}</div><div class="proj-sub">${esc(ouSub)}</div></div>
     </div>
-    <div class="pick-meta muted">SP ${spa} vs ${sph}</div>
+    <div class="proj-runs-row">
+      <span><strong>Runs</strong> ${pa} – ${ph}</span>
+      <span class="proj-runs-mu">Total µ ${tot}</span>
+    </div>
+    ${spHtml}
   </article>`;
 }
 
@@ -642,7 +706,7 @@ function renderPicks() {
   if (count) count.textContent = String(rows.length);
   if (note) {
     note.textContent = (slipData && slipData.projections_note)
-      || 'Win probability and projected runs for each matchup. No market lines.';
+      || 'Win probability, run µ, and O/U model projection for each matchup. No market lines.';
   }
   if (!rows.length) {
     host.innerHTML = '<div class="empty-panel"><strong>No projections</strong><span>Model slate will appear when matchups are scored.</span></div>';
@@ -889,11 +953,11 @@ function renderBoardAndTiles(d, sport, leagueFilter, unitKey) {
     if (leagueFilter) {
       const lg = leagues.find(x => String(x.league).toUpperCase() === String(leagueFilter).toUpperCase());
       boardGlobal.textContent = lg
-        ? `${lg.league} ${lg.record || ((lg.wins||0)+'-'+(lg.losses||0))} · ${fmtU(lg.pnl_u)}`
+        ? `${lg.league} ${lg.record || ((lg.wins||0)+'-'+(lg.losses||0))} · ${lg.hr!=null?(Number(lg.hr)*100).toFixed(1)+'%':''}`
         : String(leagueFilter);
     } else if (season) {
       const rec = `${season.correct || 0}-${season.wrong || 0}` + ((season.push || 0) ? `-${season.push}` : '');
-      boardGlobal.innerHTML = `<span>${esc(rec)}</span> <span class="${(season.pnl_u||0)>=0?'pos':'neg'}">${fmtU(season.pnl_u)}</span>`;
+      boardGlobal.innerHTML = `<span>${esc(rec)}</span> <span class="${(season.hr!=null && season.hr>=0.5)?'pos':'neg'}">${season.hr!=null?(Number(season.hr)*100).toFixed(1)+'%':''}</span>`;
     } else boardGlobal.textContent = '—';
   }
   if (regionsHost && d.global && d.global.by_region) {
@@ -903,12 +967,12 @@ function renderBoardAndTiles(d, sport, leagueFilter, unitKey) {
       <button type="button" class="res-region ${sport==='intl'?'active':''}" data-rsport="intl">
         <div class="lab">INTL</div>
         <div class="wl">${esc((intl.record) || ((intl.correct||0)+'-'+(intl.wrong||0)))}</div>
-        <div class="${(intl.pnl_u||0)>=0?'pos':'neg'}">${fmtU(intl.pnl_u)}</div>
+        <div class="${(intl.hr!=null && intl.hr>=0.5)?'pos':'neg'}">${intl.hr!=null?(Number(intl.hr)*100).toFixed(1)+'%':'—'}</div>
       </button>
       <button type="button" class="res-region ${sport==='domestic'?'active':''}" data-rsport="domestic">
         <div class="lab">Domestic</div>
         <div class="wl">${esc((dom.record) || ((dom.correct||0)+'-'+(dom.wrong||0)))}</div>
-        <div class="${(dom.pnl_u||0)>=0?'pos':'neg'}">${fmtU(dom.pnl_u)}</div>
+        <div class="${(dom.hr!=null && dom.hr>=0.5)?'pos':'neg'}">${dom.hr!=null?(Number(dom.hr)*100).toFixed(1)+'%':'—'}</div>
       </button>`;
   } else if (regionsHost) regionsHost.innerHTML = '';
   if (tilesHost) {
@@ -917,11 +981,12 @@ function renderBoardAndTiles(d, sport, leagueFilter, unitKey) {
       tilesHost.innerHTML = leagues.map(r => {
         const lg = String(r.league || '');
         const on = leagueFilter && String(leagueFilter).toUpperCase() === lg.toUpperCase();
-        const cls = Number(r.pnl_u || 0) >= 0 ? 'pos' : 'neg';
+        const hrPct = r.hr != null ? (Number(r.hr) * 100) : null;
+        const cls = hrPct != null && hrPct >= 50 ? 'pos' : 'neg';
         return `<button type="button" class="res-tile ${on?'active':''}" data-league="${esc(lg)}" aria-pressed="${on?'true':'false'}">
           <div class="lg">${esc(lg)}</div>
           <div class="wl">${esc(r.record || ((r.wins||0)+'-'+(r.losses||0)))}</div>
-          <div class="${cls}">${fmtU(r.pnl_u)}</div>
+          <div class="${cls}">${hrPct!=null?hrPct.toFixed(1)+'%':'—'}</div>
         </button>`;
       }).join('');
     }
@@ -930,8 +995,9 @@ function renderBoardAndTiles(d, sport, leagueFilter, unitKey) {
   if (boardCheck && leagues.length) {
     const sw = leagues.reduce((a, r) => a + Number(r.wins || 0), 0);
     const sl = leagues.reduce((a, r) => a + Number(r.losses || 0), 0);
-    const su = leagues.reduce((a, r) => a + Number(r.pnl_u || 0), 0);
-    boardCheck.textContent = `sum ${sw}-${sl} · ${fmtU(su)}`;
+    const den = leagues.reduce((a, r) => a + Number(r.wins || 0) + Number(r.losses || 0), 0);
+    const acc = den ? (100 * sw / den) : null;
+    boardCheck.textContent = acc != null ? `sum ${sw}-${sl} · ${acc.toFixed(1)}%` : `sum ${sw}-${sl}`;
   } else if (boardCheck) boardCheck.textContent = '—';
 }
 
@@ -950,21 +1016,23 @@ function renderLeagueStandings(d, sport, leagueFilter) {
   const sumP = rows.reduce((a, r) => a + Number(r.pushes || 0), 0);
   const sumU = rows.reduce((a, r) => a + Number(r.pnl_u || 0), 0);
   host.innerHTML =
-    `<div class="lg-head">${head} <span class="lg-sum">${sumW}-${sumL}${sumP ? '-' + sumP : ''} · ${fmtU(sumU)}</span></div>` +
-    `<div class="lg-row lg-row--head"><span>League</span><span>Region</span><span>W-L</span><span>Accuracy</span><span>Δacc</span></div>` +
+    `<div class="lg-head">${head} <span class="lg-sum">${sumW}-${sumL}${sumP ? '-' + sumP : ''} · ${((sumW+sumL)?(100*sumW/(sumW+sumL)).toFixed(1)+'%':'')}</span></div>` +
+    `<div class="lg-row lg-row--head"><span>League</span><span>Region</span><span>W-L</span><span>Accuracy</span><span>n</span></div>` +
     rows.map(r => {
-      const hr = r.hr != null ? (Number(r.hr) * 100).toFixed(0) + '%' : '—';
-      const cls = Number(r.pnl_u || 0) >= 0 ? 'pos' : 'neg';
+      const hrN = r.hr != null ? (Number(r.hr) * 100) : null;
+      const hr = hrN != null ? hrN.toFixed(0) + '%' : '—';
+      const n = Number(r.n || ((r.wins||0)+(r.losses||0)+(r.pushes||0)) || 0);
+      const cls = hrN != null && hrN >= 50 ? 'pos' : 'neg';
       const on = leagueFilter && String(leagueFilter).toUpperCase() === String(r.league || '').toUpperCase();
       return `<button type="button" class="lg-row lg-row--btn ${on?'active':''}" data-league="${esc(r.league || '')}">
         <span class="lg-name">${esc(r.league || '')}</span>
         <span class="muted">${esc(r.region || '')}</span>
         <span>${esc(r.record || ((r.wins||0)+'-'+(r.losses||0)))}</span>
-        <span>${hr}</span>
-        <span class="${cls}">${fmtU(r.pnl_u)}</span>
+        <span class="${cls}">${hr}</span>
+        <span>${n || '—'}</span>
       </button>`;
     }).join('') +
-    `<div class="lg-row lg-row--total"><span>TOTAL</span><span></span><span>${sumW}-${sumL}${sumP?'-'+sumP:''}</span><span></span><span class="${sumU>=0?'pos':'neg'}">${fmtU(sumU)}</span></div>`;
+    `<div class="lg-row lg-row--total"><span>TOTAL</span><span></span><span>${sumW}-${sumL}${sumP?'-'+sumP:''}</span><span>${((sumW+sumL)?(100*sumW/(sumW+sumL)).toFixed(0)+'%':'')}</span><span>${sumW+sumL+sumP}</span></div>`;
 }
 
 function renderEquityCurve(curve) {
@@ -1087,7 +1155,7 @@ function renderTopline(show, recent, scopeLabel) {
   const l10 = recent.l10;
   set('rc-recent-l10', l10.record || '—');
   const d7 = recent.d7;
-  set('rc-recent-7d', d7.n ? (d7.record + ' · ' + fmtU(d7.pnl_u)) : '—');
+  set('rc-recent-7d', d7.n ? (d7.record + (d7.hr!=null?(' · '+(Number(d7.hr)*100).toFixed(1)+'%'):'')) : '—');
   set('rc-recent-streak', recent.streak || '—');
   set('rc-recent-hr', show.hr != null ? ((show.hr) * 100).toFixed(1) + '%' : '—');
   const boardTitle = document.querySelector('#results-board .res-board-title');
@@ -1187,7 +1255,7 @@ function renderResults() {
   set('rc-pnl', show.hr != null ? (Number(show.hr) * 100).toFixed(1) + '%' : '—');
   set('rc-l50n', String(rows.length));
   const pnlEl = document.getElementById('rc-pnl');
-  if (pnlEl) pnlEl.className = 'rv ' + ((show.pnl_u || 0) >= 0 ? 'positive' : 'negative');
+  if (pnlEl) pnlEl.className = 'rv ' + ((show.hr != null && show.hr >= 0.5) ? 'positive' : 'negative');
   const pnlLab = document.getElementById('rc-pnl-label');
   if (pnlLab) pnlLab.textContent = scopeLabel + ' accuracy';
 
@@ -1200,7 +1268,7 @@ function renderResults() {
       : (resultsSport === 'intl' ? 'INTL=non-American'
         : (resultsSport === 'domestic' ? 'Domestic=MLB+NCAA+MiLB' : ''));
     const filt = resultsLeague ? `league=${resultsLeague}` : '';
-    note.textContent = [d.units_policy, d.sp_policy, floor ? `floor ${floor}` : '', graded ? `graded→${graded}` : '', align, filt, arch, fresh, 'slip≠LOG'].filter(Boolean).join(' · ');
+    note.textContent = [d.sp_policy, graded ? `graded→${graded}` : '', align, filt, arch, fresh, 'probability scores'].filter(Boolean).join(' · ');
   }
   if (!list) return;
   if (!rows.length) {
@@ -1410,7 +1478,10 @@ function showTab(tab, { fromUser = false } = {}) {
   const slate = document.querySelector('.slate-bar');
   if (!fromUser) cleanLandingUrl();
   else if (location.hash || new URL(location.href).searchParams.has('tab')) cleanLandingUrl();
-  if (slate) slate.hidden = activeTab !== 'PICKS';
+  if (slate) {
+    slate.hidden = activeTab !== 'PICKS';
+    slate.setAttribute('aria-hidden', activeTab !== 'PICKS' ? 'true' : 'false');
+  }
   if (activeTab === 'RESULTS') {
     if (picks) picks.hidden = true;
     if (markets) markets.hidden = true;
