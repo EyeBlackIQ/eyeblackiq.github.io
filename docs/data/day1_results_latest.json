@@ -1,6 +1,6 @@
 {
-  "pod_day": "POD-20261129",
-  "generated_at": "2026-11-29T21:59:42.332901+00:00",
+  "pod_day": "POD-20261201",
+  "generated_at": "2026-12-01T01:50:44.534467+00:00",
   "source": "lean_site_publish",
   "not_live_kalshi": true,
   "slip_ne_log": true,
@@ -2690,13 +2690,13 @@
       "ABL"
     ],
     "slip_summary": {
-      "correct": 43,
-      "wrong": 39,
+      "correct": 44,
+      "wrong": 38,
       "push": 1,
       "n": 83,
-      "hr": 0.5244,
-      "pnl_u": -2.4912,
-      "roi": -0.0304
+      "hr": 0.5366,
+      "pnl_u": -0.7512,
+      "roi": -0.0092
     },
     "by_league": [
       {
@@ -2735,13 +2735,13 @@
       {
         "league": "LMP",
         "region": "INTL",
-        "wins": 32,
-        "losses": 26,
+        "wins": 33,
+        "losses": 25,
         "pushes": 0,
         "n": 58,
-        "hr": 0.5517,
-        "pnl_u": 0.0655,
-        "record": "32-26"
+        "hr": 0.569,
+        "pnl_u": 1.8055,
+        "record": "33-25"
       },
       {
         "league": "LVBP",
@@ -2756,10 +2756,10 @@
       }
     ],
     "by_league_sum": {
-      "wins": 43,
-      "losses": 39,
+      "wins": 44,
+      "losses": 38,
       "pushes": 1,
-      "pnl_u": -2.4912
+      "pnl_u": -0.7512
     },
     "l50": [
       {
@@ -2796,16 +2796,16 @@
         "bet": "Charros Jalisco ML",
         "game": "Venados Mazatlan @ Charros Jalisco",
         "odds": "-135",
-        "result": "wrong",
-        "pnl_u": -1.0,
-        "actual": "6-4",
-        "note": "Final 6-4 \u00b7 away by 2 \u00b7 missed ML",
-        "outcome_tag": null,
+        "result": "correct",
+        "pnl_u": 0.74,
+        "actual": "5-6",
+        "note": "Final 5-6 \u00b7 home by 1 \u00b7 covered ML \u00b7 ONE-RUN WIN",
+        "outcome_tag": "ONE-RUN WIN",
         "close_loss": false,
-        "close_win": false,
+        "close_win": true,
         "cover_margin_runs": null,
         "unit": "flat",
-        "pnl_flat_u": -1.0,
+        "pnl_flat_u": 0.74,
         "stake_flat_u": 1.0,
         "book": "BET365",
         "first_pitch": "",
@@ -4877,14 +4877,14 @@
       "NPB"
     ],
     "slip_summary": {
-      "correct": 51,
-      "wrong": 48,
+      "correct": 52,
+      "wrong": 47,
       "push": 1,
       "n": 100,
-      "hr": 0.5152,
-      "pnl_u": -1.6212,
-      "roi": -0.0164,
-      "record": "51-48-1",
+      "hr": 0.5253,
+      "pnl_u": 0.1188,
+      "roi": 0.0012,
+      "record": "52-47-1",
       "note": "Global = sum of league/book records"
     },
     "by_league": [
@@ -4935,13 +4935,13 @@
       {
         "league": "LMP",
         "region": "INTL",
-        "wins": 32,
-        "losses": 26,
+        "wins": 33,
+        "losses": 25,
         "pushes": 0,
         "n": 58,
-        "hr": 0.5517,
-        "pnl_u": 0.0655,
-        "record": "32-26"
+        "hr": 0.569,
+        "pnl_u": 1.8055,
+        "record": "33-25"
       },
       {
         "league": "LVBP",
@@ -4967,10 +4967,10 @@
       }
     ],
     "by_league_sum": {
-      "wins": 51,
-      "losses": 48,
+      "wins": 52,
+      "losses": 47,
       "pushes": 1,
-      "pnl_u": -1.6212
+      "pnl_u": 0.1188
     },
     "l50": [
       {
@@ -5007,16 +5007,16 @@
         "bet": "Charros Jalisco ML",
         "game": "Venados Mazatlan @ Charros Jalisco",
         "odds": "-135",
-        "result": "wrong",
-        "pnl_u": -1.0,
-        "actual": "6-4",
-        "note": "Final 6-4 \u00b7 away by 2 \u00b7 missed ML",
-        "outcome_tag": null,
+        "result": "correct",
+        "pnl_u": 0.74,
+        "actual": "5-6",
+        "note": "Final 5-6 \u00b7 home by 1 \u00b7 covered ML \u00b7 ONE-RUN WIN",
+        "outcome_tag": "ONE-RUN WIN",
         "close_loss": false,
-        "close_win": false,
+        "close_win": true,
         "cover_margin_runs": null,
         "unit": "flat",
-        "pnl_flat_u": -1.0,
+        "pnl_flat_u": 0.74,
         "stake_flat_u": 1.0,
         "book": "BET365",
         "first_pitch": "",
@@ -6276,13 +6276,13 @@
     ],
     "books": {
       "winter": {
-        "correct": 43,
-        "wrong": 39,
+        "correct": 44,
+        "wrong": 38,
         "push": 1,
         "n": 83,
-        "hr": 0.5244,
-        "pnl_u": -2.4912,
-        "roi": -0.0304
+        "hr": 0.5366,
+        "pnl_u": -0.7512,
+        "roi": -0.0092
       },
       "asia": {
         "correct": 8,
@@ -7702,14 +7702,14 @@
     "status": "LIVE",
     "note": "Global = INTL + Domestic (all-inclusive)",
     "slip_summary": {
-      "correct": 298,
-      "wrong": 228,
+      "correct": 299,
+      "wrong": 227,
       "push": 5,
       "n": 543,
-      "hr": 0.5665,
-      "pnl_u": 43.1412,
-      "roi": 0.082,
-      "record": "298-228-5",
+      "hr": 0.5684,
+      "pnl_u": 44.8812,
+      "roi": 0.0853,
+      "record": "299-227-5",
       "note": "Global = sum of league/book records"
     },
     "by_league": [
@@ -7793,13 +7793,13 @@
       {
         "league": "LMP",
         "region": "INTL",
-        "wins": 32,
-        "losses": 26,
+        "wins": 33,
+        "losses": 25,
         "pushes": 0,
         "n": 58,
-        "hr": 0.5517,
-        "pnl_u": 0.0655,
-        "record": "32-26"
+        "hr": 0.569,
+        "pnl_u": 1.8055,
+        "record": "33-25"
       },
       {
         "league": "LVBP",
@@ -7825,21 +7825,21 @@
       }
     ],
     "by_league_sum": {
-      "wins": 298,
-      "losses": 228,
+      "wins": 299,
+      "losses": 227,
       "pushes": 5,
-      "pnl_u": 43.1412
+      "pnl_u": 44.8812
     },
     "by_region": {
       "INTL": {
-        "correct": 51,
-        "wrong": 48,
+        "correct": 52,
+        "wrong": 47,
         "push": 1,
         "n": 100,
-        "hr": 0.5152,
-        "pnl_u": -1.6212,
-        "roi": -0.0164,
-        "record": "51-48-1",
+        "hr": 0.5253,
+        "pnl_u": 0.1188,
+        "roi": 0.0012,
+        "record": "52-47-1",
         "note": "Global = sum of league/book records"
       },
       "DOMESTIC": {
@@ -7891,16 +7891,16 @@
         "bet": "Charros Jalisco ML",
         "game": "Venados Mazatlan @ Charros Jalisco",
         "odds": "-135",
-        "result": "wrong",
-        "pnl_u": -1.0,
-        "actual": "6-4",
-        "note": "Final 6-4 \u00b7 away by 2 \u00b7 missed ML",
-        "outcome_tag": null,
+        "result": "correct",
+        "pnl_u": 0.74,
+        "actual": "5-6",
+        "note": "Final 5-6 \u00b7 home by 1 \u00b7 covered ML \u00b7 ONE-RUN WIN",
+        "outcome_tag": "ONE-RUN WIN",
         "close_loss": false,
-        "close_win": false,
+        "close_win": true,
         "cover_margin_runs": null,
         "unit": "flat",
-        "pnl_flat_u": -1.0,
+        "pnl_flat_u": 0.74,
         "stake_flat_u": 1.0,
         "book": "BET365",
         "first_pitch": "",
@@ -9575,9 +9575,9 @@
       {
         "date": "2026-11-29",
         "league": "LMP",
-        "pnl_u": -1.0,
-        "cum_u": -6.3787,
-        "result": "wrong"
+        "pnl_u": 0.74,
+        "cum_u": -4.6387,
+        "result": "correct"
       }
     ],
     "meta": {
@@ -9619,16 +9619,16 @@
       "bet": "Charros Jalisco ML",
       "game": "Venados Mazatlan @ Charros Jalisco",
       "odds": "-135",
-      "result": "wrong",
-      "pnl_u": -1.0,
-      "actual": "6-4",
-      "note": "Final 6-4 \u00b7 away by 2 \u00b7 missed ML",
-      "outcome_tag": null,
+      "result": "correct",
+      "pnl_u": 0.74,
+      "actual": "5-6",
+      "note": "Final 5-6 \u00b7 home by 1 \u00b7 covered ML \u00b7 ONE-RUN WIN",
+      "outcome_tag": "ONE-RUN WIN",
       "close_loss": false,
-      "close_win": false,
+      "close_win": true,
       "cover_margin_runs": null,
       "unit": "flat",
-      "pnl_flat_u": -1.0,
+      "pnl_flat_u": 0.74,
       "stake_flat_u": 1.0,
       "book": "BET365",
       "first_pitch": "",
@@ -10891,12 +10891,12 @@
     "bars": [
       {
         "label": "Global",
-        "pnl_u": 43.1412,
+        "pnl_u": 44.8812,
         "n": 543
       },
       {
         "label": "INTL",
-        "pnl_u": -1.6212,
+        "pnl_u": 0.1188,
         "n": 100
       },
       {
@@ -10916,7 +10916,7 @@
       },
       {
         "label": "Winter",
-        "pnl_u": -2.4912,
+        "pnl_u": -0.7512,
         "n": 83
       },
       {
@@ -10981,9 +10981,9 @@
       {
         "label": "LMP",
         "region": "INTL",
-        "pnl_u": 0.0655,
+        "pnl_u": 1.8055,
         "n": 58,
-        "record": "32-26"
+        "record": "33-25"
       },
       {
         "label": "LVBP",
@@ -11006,12 +11006,12 @@
     "bars": [
       {
         "label": "Global",
-        "hr": 0.5665,
+        "hr": 0.5684,
         "n": 543
       },
       {
         "label": "INTL",
-        "hr": 0.5152,
+        "hr": 0.5253,
         "n": 100
       },
       {
@@ -11031,7 +11031,7 @@
       },
       {
         "label": "Winter",
-        "hr": 0.5244,
+        "hr": 0.5366,
         "n": 83
       },
       {

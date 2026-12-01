@@ -1,9 +1,9 @@
 {
-  "date": "2026-11-29",
-  "generated": "2026-11-29T21:59:42.315399+00:00",
+  "date": "2026-11-30",
+  "generated": "2026-12-01T01:50:44.510220+00:00",
   "empty": true,
   "empty_message": "No Picks Today",
-  "pod_empty_message": "No POD today — see Plays and Watchlist.",
+  "pod_empty_message": "No POD today",
   "policy": {
     "picks": "PLAY_ONLY",
     "watchlist": "PLUS_tracked",
@@ -42,91 +42,9 @@
   },
   "recommended": [],
   "pod": [],
-  "teaser": [
-    {
-      "game_time_utc": "2026-11-29T00:00:00Z",
-      "league": "LMP",
-      "price_source": "book",
-      "blurb": "Mazatlan at Jalisco: backing Charros Jalisco with a 4.8–5.8 projection (62% win probability). Starters: Zoe Carrillo vs Luis Payan; Price -135 (model fair -165).",
-      "sp_away": "Zoe Carrillo",
-      "is_pod": 0,
-      "signal_date": "2026-11-29",
-      "sp_away_micro": {
-        "era": 5.1,
-        "ip": 30.0
-      },
-      "sp_home": "Luis Payan",
-      "first_pitch_tz": "ET",
-      "model_wp_pct": 62.5,
-      "sp_home_micro": {
-        "era": 3.51,
-        "fip": 5.66,
-        "ip": 33.3,
-        "k9": 4.0,
-        "bb9": 5.1,
-        "hr9": 1.08,
-        "whip": 1.5
-      },
-      "book_am": -135,
-      "proj_home": 5.8,
-      "market": "ML",
-      "bet_type": "ML",
-      "kalshi_implied_pct": 100.0,
-      "game_time": "19:00",
-      "proj_total": 10.6,
-      "side": "Charros Jalisco ML",
-      "confidence": "lower",
-      "public_tier": "Watchlist",
-      "fair_pct": 62.5,
-      "live_pct": 57.4,
-      "_reason": "ml_public_off,conf_90_95",
-      "game": "Venados Mazatlan @ Charros Jalisco",
-      "live_am": -135,
-      "facts": [
-        "Park: Charros Jalisco",
-        "Home SP ERA<<FIP (lucky — expect more runs)",
-        "SP ERA↔FIP regression",
-        "Barrel heat",
-        "Both SPs confirmed",
-        "Pythag lean",
-        "Standings/metrics",
-        "Staff -",
-        "A ERA 5.1 · 30.0 IP",
-        "H ERA 3.51 · FIP 5.66 · 33.3 IP · K9 4.0 · BB9 5.1 · HR9 1.08 · WHIP 1.5",
-        "Watch · ml_public_off,conf_90_95"
-      ],
-      "fair_am": -165,
-      "proj_away": 4.8,
-      "first_pitch": "19:00"
-    }
-  ],
-  "teaser_label": "Watchlist",
-  "market_odds": [
-    {
-      "league": "LMP",
-      "game": "Venados Mazatlan @ Charros Jalisco",
-      "market": "ML",
-      "side": "Charros Jalisco ML",
-      "signal_date": "2026-11-29",
-      "model_fair_pct": 62.5,
-      "fair_pct": 62.5,
-      "fair_am": -165,
-      "book_implied_pct": null,
-      "book_am": null,
-      "live_am": null,
-      "live_pct": 100.0,
-      "kalshi_implied_pct": 100.0,
-      "kalshi_am": null,
-      "kalshi_ticker": "KXLMPGAME-26NOV281900MAZCDJ-CDJ",
-      "kalshi_note": "Live = Kalshi mid",
-      "live_fair_gap_pp": -37.5,
-      "price_source": "kalshi_ml",
-      "exchange": "kalshi",
-      "game_time_utc": "2026-11-29T00:00:00Z",
-      "first_pitch": "19:00",
-      "first_pitch_tz": "ET"
-    }
-  ],
+  "teaser": [],
+  "teaser_label": null,
+  "market_odds": [],
   "market_odds_note": "Markets = Kalshi / Polymarket-style exchanges only. Live = exchange mid; Fair = model WP. Unparsed games (no Away @ Home, no Live, or no Fair) are omitted. Sportsbook juice stays on Plays — not Markets.",
-  "offsite_tracked_n": 3
+  "offsite_tracked_n": 0
 }
