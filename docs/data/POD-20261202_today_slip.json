@@ -1,6 +1,6 @@
 {
   "date": "2026-12-02",
-  "generated": "2026-12-01T22:30:53.969602+00:00",
+  "generated": "2026-12-01T23:15:26.414796+00:00",
   "empty": true,
   "empty_message": "No Picks Today",
   "pod_empty_message": "No POD today — see Plays and Watchlist.",
@@ -232,6 +232,7 @@
       "first_pitch": "20:05",
       "first_pitch_tz": "MST",
       "confidence": 89.7,
+      "game_time_utc": "2026-12-02T03:05:00Z",
       "venue": "Estadio Juan Ley Fong",
       "game": "Yaquis Obregon @ Tomateros Culiacan",
       "kind": "model_projection"
@@ -256,6 +257,7 @@
       "first_pitch": "20:30",
       "first_pitch_tz": "MST",
       "confidence": 100.0,
+      "game_time_utc": "2026-12-02T03:30:00Z",
       "venue": "Estadio Manuel 'Ciclón' Echeverría",
       "game": "Algodoneros Guasave @ Mayos Navojoa",
       "kind": "model_projection"
@@ -280,6 +282,7 @@
       "first_pitch": "20:30",
       "first_pitch_tz": "MST",
       "confidence": 86.2,
+      "game_time_utc": "2026-12-02T03:30:00Z",
       "venue": "Chevron Park",
       "game": "Charros Jalisco @ Caneros Los Mochis",
       "kind": "model_projection"
@@ -304,6 +307,7 @@
       "first_pitch": "20:30",
       "first_pitch_tz": "MST",
       "confidence": 78.0,
+      "game_time_utc": "2026-12-02T03:30:00Z",
       "venue": "Estadio Teodoro Mariscal",
       "game": "Naranjeros Hermosillo @ Venados Mazatlan",
       "kind": "model_projection"
@@ -328,6 +332,7 @@
       "first_pitch": "21:30",
       "first_pitch_tz": "MST",
       "confidence": 78.0,
+      "game_time_utc": "2026-12-02T04:30:00Z",
       "venue": "Estadio El Nido de los Águilas",
       "game": "Jaguares Nayarit @ Aguilas Mexicali",
       "kind": "model_projection"
@@ -408,30 +413,6 @@
       "kind": "model_projection"
     },
     {
-      "league": "LIDOM",
-      "game_date": "2026-12-02",
-      "away": "Estrellas Orientales",
-      "home": "Gigantes del Cibao",
-      "wp_away_pct": 71.1,
-      "wp_home_pct": 28.9,
-      "proj_away": 6.16,
-      "proj_home": 4.41,
-      "proj_total": 10.56,
-      "ou_dir": "OVER",
-      "ou_line": 10.5,
-      "ou_model_pct": 50.7,
-      "ou_side": "Over 10.5",
-      "sp_away": "Aaron Sele",
-      "sp_home": "Dave Mlicki",
-      "sp_confirmed": true,
-      "first_pitch": null,
-      "first_pitch_tz": "AST",
-      "confidence": 71.8,
-      "venue": "Estadio Cibao",
-      "game": "Estrellas Orientales @ Gigantes del Cibao",
-      "kind": "model_projection"
-    },
-    {
       "league": "LMP",
       "game_date": "2026-12-02",
       "away": "Yaquis Obregon",
@@ -451,6 +432,7 @@
       "first_pitch": "20:05",
       "first_pitch_tz": "MST",
       "confidence": 89.7,
+      "game_time_utc": "2026-12-03T03:05:00Z",
       "venue": "Estadio Juan Ley Fong",
       "game": "Yaquis Obregon @ Tomateros Culiacan",
       "kind": "model_projection"
@@ -475,6 +457,7 @@
       "first_pitch": "20:30",
       "first_pitch_tz": "MST",
       "confidence": 82.0,
+      "game_time_utc": "2026-12-03T03:30:00Z",
       "venue": "Estadio Manuel 'Ciclón' Echeverría",
       "game": "Algodoneros Guasave @ Mayos Navojoa",
       "kind": "model_projection"
@@ -499,6 +482,7 @@
       "first_pitch": "20:30",
       "first_pitch_tz": "MST",
       "confidence": 80.2,
+      "game_time_utc": "2026-12-03T03:30:00Z",
       "venue": "Chevron Park",
       "game": "Charros Jalisco @ Caneros Los Mochis",
       "kind": "model_projection"
@@ -523,6 +507,7 @@
       "first_pitch": "20:30",
       "first_pitch_tz": "MST",
       "confidence": 78.0,
+      "game_time_utc": "2026-12-03T03:30:00Z",
       "venue": "Estadio Teodoro Mariscal",
       "game": "Naranjeros Hermosillo @ Venados Mazatlan",
       "kind": "model_projection"
@@ -547,6 +532,7 @@
       "first_pitch": "21:30",
       "first_pitch_tz": "MST",
       "confidence": 97.5,
+      "game_time_utc": "2026-12-03T04:30:00Z",
       "venue": "Estadio El Nido de los Águilas",
       "game": "Jaguares Nayarit @ Aguilas Mexicali",
       "kind": "model_projection"
@@ -721,6 +707,7 @@
       "first_pitch": "20:05",
       "first_pitch_tz": "MST",
       "confidence": 89.7,
+      "game_time_utc": "2026-12-04T03:05:00Z",
       "venue": "Estadio Juan Ley Fong",
       "game": "Yaquis Obregon @ Tomateros Culiacan",
       "kind": "model_projection"
@@ -745,6 +732,7 @@
       "first_pitch": "20:30",
       "first_pitch_tz": "MST",
       "confidence": 100.0,
+      "game_time_utc": "2026-12-04T03:30:00Z",
       "venue": "Estadio Manuel 'Ciclón' Echeverría",
       "game": "Algodoneros Guasave @ Mayos Navojoa",
       "kind": "model_projection"
@@ -769,6 +757,7 @@
       "first_pitch": "20:30",
       "first_pitch_tz": "MST",
       "confidence": 88.6,
+      "game_time_utc": "2026-12-04T03:30:00Z",
       "venue": "Chevron Park",
       "game": "Charros Jalisco @ Caneros Los Mochis",
       "kind": "model_projection"
@@ -793,6 +782,7 @@
       "first_pitch": "20:30",
       "first_pitch_tz": "MST",
       "confidence": 96.1,
+      "game_time_utc": "2026-12-04T03:30:00Z",
       "venue": "Estadio Teodoro Mariscal",
       "game": "Naranjeros Hermosillo @ Venados Mazatlan",
       "kind": "model_projection"
@@ -817,6 +807,7 @@
       "first_pitch": "21:30",
       "first_pitch_tz": "MST",
       "confidence": 88.7,
+      "game_time_utc": "2026-12-04T04:30:00Z",
       "venue": "Estadio El Nido de los Águilas",
       "game": "Jaguares Nayarit @ Aguilas Mexicali",
       "kind": "model_projection"
@@ -991,6 +982,7 @@
       "first_pitch": "19:30",
       "first_pitch_tz": "MST",
       "confidence": 54.6,
+      "game_time_utc": "2026-12-05T02:30:00Z",
       "venue": "Estadio Panamericano",
       "game": "Tomateros Culiacan @ Charros Jalisco",
       "kind": "model_projection"
@@ -1015,6 +1007,7 @@
       "first_pitch": "20:10",
       "first_pitch_tz": "MST",
       "confidence": 63.0,
+      "game_time_utc": "2026-12-05T03:10:00Z",
       "venue": "Estadio Yaquis",
       "game": "Algodoneros Guasave @ Yaquis Obregon",
       "kind": "model_projection"
@@ -1039,6 +1032,7 @@
       "first_pitch": "20:30",
       "first_pitch_tz": "MST",
       "confidence": 53.8,
+      "game_time_utc": "2026-12-05T03:30:00Z",
       "venue": "Estadio Fernando Valenzuela",
       "game": "Caneros Los Mochis @ Naranjeros Hermosillo",
       "kind": "model_projection"
@@ -1063,6 +1057,7 @@
       "first_pitch": "20:30",
       "first_pitch_tz": "MST",
       "confidence": 54.1,
+      "game_time_utc": "2026-12-05T03:30:00Z",
       "venue": "Estadio Coloso del Pacífico Don Alejo Peralta",
       "game": "Venados Mazatlan @ Jaguares Nayarit",
       "kind": "model_projection"
@@ -1087,6 +1082,7 @@
       "first_pitch": "21:30",
       "first_pitch_tz": "MST",
       "confidence": 70.6,
+      "game_time_utc": "2026-12-05T04:30:00Z",
       "venue": "Estadio El Nido de los Águilas",
       "game": "Mayos Navojoa @ Aguilas Mexicali",
       "kind": "model_projection"

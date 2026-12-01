@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://eyeblackiq.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20261201-ab">
+<link rel="stylesheet" href="style.css?v=20261201-viewer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -581,11 +581,19 @@ function formatTipClock(raw) {
 }
 
 function formatMatchupTip(p) {
+  // Prefer absolute UTC tip → render in the VIEWER's local timezone.
+  const d = parseUtcDate(p.game_time_utc);
+  if (d) {
+    return d.toLocaleString(undefined, {
+      weekday: 'short', month: 'short', day: 'numeric',
+      hour: 'numeric', minute: '2-digit',
+    });
+  }
+  // Fallback only when UTC unknown: show league-local clock + zone (never invent).
   const clock = formatTipClock(p.first_pitch);
   const tz = (p.first_pitch_tz || '').trim();
-  // first_pitch is league-local clock; label as local + zone for clarity
-  if (clock && tz) return `${clock} local (${tz})`;
-  if (clock) return `${clock} local`;
+  if (clock && tz) return `${clock} ${tz}`;
+  if (clock) return clock;
   return '';
 }
 
