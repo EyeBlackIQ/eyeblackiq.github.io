@@ -1,10 +1,10 @@
 {
   "pod_day": "POD-20261201",
-  "generated_at": "2026-12-01T19:58:18.133145+00:00",
+  "generated_at": "2026-12-01T22:05:41.315921+00:00",
   "source": "lean_site_publish",
   "not_live_kalshi": true,
   "slip_ne_log": true,
-  "units_policy": "flat $10 = 1u (Record SoT \u00b7 no Kelly display)",
+  "metrics_policy": "Brier + log-loss + accuracy \u00b7 no units",
   "sp_policy": "dual-SP TRUE required for CORE; no invent SP",
   "public_tabs": {
     "global": {
@@ -84,7 +84,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-27"
+        "signal_date": "2026-10-27",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-26",
@@ -110,7 +113,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-26"
+        "signal_date": "2026-10-26",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-26",
@@ -136,7 +142,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-26"
+        "signal_date": "2026-10-26",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-26",
@@ -162,7 +171,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-26"
+        "signal_date": "2026-10-26",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-24",
@@ -188,7 +200,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-24"
+        "signal_date": "2026-10-24",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-24",
@@ -214,7 +229,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-24"
+        "signal_date": "2026-10-24",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-24",
@@ -240,7 +258,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-24"
+        "signal_date": "2026-10-24",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-23",
@@ -266,7 +287,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-23"
+        "signal_date": "2026-10-23",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-23",
@@ -292,7 +316,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-23"
+        "signal_date": "2026-10-23",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-23",
@@ -318,7 +345,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-23"
+        "signal_date": "2026-10-23",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-19",
@@ -344,7 +374,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-19"
+        "signal_date": "2026-10-19",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-19",
@@ -370,7 +403,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-19"
+        "signal_date": "2026-10-19",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-19",
@@ -396,7 +432,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-19"
+        "signal_date": "2026-10-19",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-18",
@@ -422,7 +461,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-18"
+        "signal_date": "2026-10-18",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-18",
@@ -448,7 +490,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-18"
+        "signal_date": "2026-10-18",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-17",
@@ -474,7 +519,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-17"
+        "signal_date": "2026-10-17",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-15",
@@ -500,7 +548,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-15"
+        "signal_date": "2026-10-15",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-14",
@@ -526,7 +577,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-14"
+        "signal_date": "2026-10-14",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-14",
@@ -552,7 +606,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-14"
+        "signal_date": "2026-10-14",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-14",
@@ -578,7 +635,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-14"
+        "signal_date": "2026-10-14",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-14",
@@ -604,7 +664,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-14"
+        "signal_date": "2026-10-14",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-14",
@@ -630,7 +693,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-14"
+        "signal_date": "2026-10-14",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-14",
@@ -656,7 +722,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-14"
+        "signal_date": "2026-10-14",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-13",
@@ -682,7 +751,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-13"
+        "signal_date": "2026-10-13",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-13",
@@ -708,7 +780,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-13"
+        "signal_date": "2026-10-13",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-12",
@@ -734,7 +809,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-12"
+        "signal_date": "2026-10-12",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-12",
@@ -760,7 +838,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-12"
+        "signal_date": "2026-10-12",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-12",
@@ -786,7 +867,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-12"
+        "signal_date": "2026-10-12",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-12",
@@ -812,7 +896,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-12"
+        "signal_date": "2026-10-12",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-12",
@@ -838,7 +925,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-12"
+        "signal_date": "2026-10-12",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-11",
@@ -864,7 +954,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-11"
+        "signal_date": "2026-10-11",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-11",
@@ -890,7 +983,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-11"
+        "signal_date": "2026-10-11",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-11",
@@ -916,7 +1012,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-11"
+        "signal_date": "2026-10-11",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-10",
@@ -942,7 +1041,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-10"
+        "signal_date": "2026-10-10",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-10",
@@ -968,7 +1070,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-10"
+        "signal_date": "2026-10-10",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-10",
@@ -994,7 +1099,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-10"
+        "signal_date": "2026-10-10",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-08",
@@ -1020,7 +1128,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-08"
+        "signal_date": "2026-10-08",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-08",
@@ -1046,7 +1157,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-08"
+        "signal_date": "2026-10-08",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-07",
@@ -1072,7 +1186,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-07"
+        "signal_date": "2026-10-07",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-07",
@@ -1098,7 +1215,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-07"
+        "signal_date": "2026-10-07",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-07",
@@ -1124,7 +1244,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-07"
+        "signal_date": "2026-10-07",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-06",
@@ -1150,7 +1273,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-06"
+        "signal_date": "2026-10-06",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-06",
@@ -1176,7 +1302,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-06"
+        "signal_date": "2026-10-06",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-06",
@@ -1202,7 +1331,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-06"
+        "signal_date": "2026-10-06",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-06",
@@ -1228,7 +1360,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-06"
+        "signal_date": "2026-10-06",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-06",
@@ -1254,7 +1389,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-06"
+        "signal_date": "2026-10-06",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-06",
@@ -1280,7 +1418,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-06"
+        "signal_date": "2026-10-06",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-05",
@@ -1306,7 +1447,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-05"
+        "signal_date": "2026-10-05",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-04",
@@ -1332,7 +1476,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-04"
+        "signal_date": "2026-10-04",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-03",
@@ -1358,7 +1505,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-03"
+        "signal_date": "2026-10-03",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       }
     ],
     "rolling": {
@@ -2054,7 +2204,290 @@
       }
     },
     "status": "ARCHIVE",
-    "note": "Domestic \u00b7 Season finished \u2014 archive L50 only"
+    "note": "Domestic \u00b7 Season finished \u2014 archive L50 only",
+    "scores": {
+      "all": {
+        "label": "mlb",
+        "outcomes": "236-186-4",
+        "wins": 236,
+        "losses": 186,
+        "pushes": 4,
+        "n": 422,
+        "n_scored": 422,
+        "n_push": 4,
+        "n_skip": 0,
+        "accuracy": 0.5592,
+        "brier": 0.265,
+        "log_loss": 0.7316,
+        "market_brier": 0.2543,
+        "brier_skill_vs_market": -0.0489,
+        "cohort": "selected_side_model_pct",
+        "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+        "accuracy_pct": 55.9,
+        "direction_accuracy_pct": 55.9,
+        "n_direction": 422
+      },
+      "by_bucket": {
+        "PROP": {
+          "label": "PROP",
+          "outcomes": "121-103",
+          "wins": 121,
+          "losses": 103,
+          "pushes": 0,
+          "n": 224,
+          "n_scored": 224,
+          "n_push": 0,
+          "n_skip": 0,
+          "accuracy": 0.5402,
+          "brier": 0.2789,
+          "log_loss": 0.7635,
+          "market_brier": 0.2616,
+          "brier_skill_vs_market": -0.0709,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 54.0,
+          "direction_accuracy_pct": 54.0,
+          "n_direction": 224
+        },
+        "TOTAL": {
+          "label": "TOTAL",
+          "outcomes": "100-73-3",
+          "wins": 100,
+          "losses": 73,
+          "pushes": 3,
+          "n": 173,
+          "n_scored": 173,
+          "n_push": 3,
+          "n_skip": 0,
+          "accuracy": 0.578,
+          "brier": 0.2506,
+          "log_loss": 0.6989,
+          "market_brier": 0.2452,
+          "brier_skill_vs_market": -0.0271,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 57.8,
+          "direction_accuracy_pct": 57.8,
+          "n_direction": 173
+        },
+        "WP": {
+          "label": "WP",
+          "outcomes": "15-10-1",
+          "wins": 15,
+          "losses": 10,
+          "pushes": 1,
+          "n": 25,
+          "n_scored": 25,
+          "n_push": 1,
+          "n_skip": 0,
+          "accuracy": 0.6,
+          "brier": 0.2407,
+          "log_loss": 0.6726,
+          "market_brier": 0.2485,
+          "brier_skill_vs_market": 0.0392,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 60.0,
+          "direction_accuracy_pct": 60.0,
+          "n_direction": 25
+        }
+      },
+      "by_league": {
+        "MLB": {
+          "label": "MLB",
+          "outcomes": "236-186-4",
+          "wins": 236,
+          "losses": 186,
+          "pushes": 4,
+          "n": 422,
+          "n_scored": 422,
+          "n_push": 4,
+          "n_skip": 0,
+          "accuracy": 0.5592,
+          "brier": 0.265,
+          "log_loss": 0.7316,
+          "market_brier": 0.2543,
+          "brier_skill_vs_market": -0.0489,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 55.9,
+          "direction_accuracy_pct": 55.9,
+          "n_direction": 422
+        }
+      },
+      "by_market": {
+        "F5_ML": {
+          "label": "F5_ML",
+          "outcomes": "6-3-1",
+          "wins": 6,
+          "losses": 3,
+          "pushes": 1,
+          "n": 9,
+          "n_scored": 9,
+          "n_push": 1,
+          "n_skip": 0,
+          "accuracy": 0.6667,
+          "brier": 0.2422,
+          "log_loss": 0.6802,
+          "market_brier": 0.2494,
+          "brier_skill_vs_market": 0.0507,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 66.7,
+          "direction_accuracy_pct": 66.7,
+          "n_direction": 9
+        },
+        "F5_TOTAL": {
+          "label": "F5_TOTAL",
+          "outcomes": "60-46-2",
+          "wins": 60,
+          "losses": 46,
+          "pushes": 2,
+          "n": 106,
+          "n_scored": 106,
+          "n_push": 2,
+          "n_skip": 0,
+          "accuracy": 0.566,
+          "brier": 0.2582,
+          "log_loss": 0.7152,
+          "market_brier": 0.245,
+          "brier_skill_vs_market": -0.0541,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 56.6,
+          "direction_accuracy_pct": 56.6,
+          "n_direction": 106
+        },
+        "F5_TT": {
+          "label": "F5_TT",
+          "outcomes": "3-1",
+          "wins": 3,
+          "losses": 1,
+          "pushes": 0,
+          "n": 4,
+          "n_scored": 4,
+          "n_push": 0,
+          "n_skip": 0,
+          "accuracy": 0.75,
+          "brier": 0.2044,
+          "log_loss": 0.6008,
+          "market_brier": 0.2688,
+          "brier_skill_vs_market": 0.2395,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 75.0,
+          "direction_accuracy_pct": 75.0,
+          "n_direction": 4
+        },
+        "FG_ML": {
+          "label": "FG_ML",
+          "outcomes": "9-7",
+          "wins": 9,
+          "losses": 7,
+          "pushes": 0,
+          "n": 16,
+          "n_scored": 16,
+          "n_push": 0,
+          "n_skip": 0,
+          "accuracy": 0.5625,
+          "brier": 0.2398,
+          "log_loss": 0.6683,
+          "market_brier": 0.2482,
+          "brier_skill_vs_market": 0.0348,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 56.2,
+          "direction_accuracy_pct": 56.2,
+          "n_direction": 16
+        },
+        "FG_TOTAL": {
+          "label": "FG_TOTAL",
+          "outcomes": "33-24-1",
+          "wins": 33,
+          "losses": 24,
+          "pushes": 1,
+          "n": 57,
+          "n_scored": 57,
+          "n_push": 1,
+          "n_skip": 0,
+          "accuracy": 0.5789,
+          "brier": 0.2412,
+          "log_loss": 0.679,
+          "market_brier": 0.244,
+          "brier_skill_vs_market": 0.0006,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 57.9,
+          "direction_accuracy_pct": 57.9,
+          "n_direction": 57
+        },
+        "PROP": {
+          "label": "PROP",
+          "outcomes": "88-70",
+          "wins": 88,
+          "losses": 70,
+          "pushes": 0,
+          "n": 158,
+          "n_scored": 158,
+          "n_push": 0,
+          "n_skip": 0,
+          "accuracy": 0.557,
+          "brier": 0.2556,
+          "log_loss": 0.7144,
+          "market_brier": 0.26,
+          "brier_skill_vs_market": 0.017,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 55.7,
+          "direction_accuracy_pct": 55.7,
+          "n_direction": 158
+        },
+        "RFI": {
+          "label": "RFI",
+          "outcomes": "33-33",
+          "wins": 33,
+          "losses": 33,
+          "pushes": 0,
+          "n": 66,
+          "n_scored": 66,
+          "n_push": 0,
+          "n_skip": 0,
+          "accuracy": 0.5,
+          "brier": 0.3348,
+          "log_loss": 0.8809,
+          "market_brier": 0.2656,
+          "brier_skill_vs_market": -0.2866,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 50.0,
+          "direction_accuracy_pct": 50.0,
+          "n_direction": 66
+        },
+        "TEAM_TOTAL": {
+          "label": "TEAM_TOTAL",
+          "outcomes": "4-2",
+          "wins": 4,
+          "losses": 2,
+          "pushes": 0,
+          "n": 6,
+          "n_scored": 6,
+          "n_push": 0,
+          "n_skip": 0,
+          "accuracy": 0.6667,
+          "brier": 0.2342,
+          "log_loss": 0.6641,
+          "market_brier": 0.2417,
+          "brier_skill_vs_market": 0.0311,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 66.7,
+          "direction_accuracy_pct": 66.7,
+          "n_direction": 6
+        }
+      },
+      "n_rows": 426,
+      "note": "MLB pregame ledger modeled rows (model%); hit/miss vocabulary"
+    }
   },
   "asia": {
     "slip_summary": {
@@ -2257,7 +2690,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-16"
+        "signal_date": "2026-10-16",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "WP"
       },
       {
         "date": "2026-10-16",
@@ -2283,7 +2719,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-16"
+        "signal_date": "2026-10-16",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "WP"
       },
       {
         "date": "2026-10-15",
@@ -2309,7 +2748,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-15"
+        "signal_date": "2026-10-15",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "WP"
       },
       {
         "date": "2026-10-15",
@@ -2335,7 +2777,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-15"
+        "signal_date": "2026-10-15",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "WP"
       },
       {
         "date": "2026-10-15",
@@ -2361,7 +2806,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-15"
+        "signal_date": "2026-10-15",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "WP"
       },
       {
         "date": "2026-10-15",
@@ -2387,7 +2835,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-15"
+        "signal_date": "2026-10-15",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "WP"
       },
       {
         "date": "2026-10-14",
@@ -2413,7 +2864,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-14"
+        "signal_date": "2026-10-14",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "WP"
       },
       {
         "date": "2026-10-14",
@@ -2439,7 +2893,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-14"
+        "signal_date": "2026-10-14",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-14",
@@ -2465,7 +2922,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-14"
+        "signal_date": "2026-10-14",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "WP"
       },
       {
         "date": "2026-10-14",
@@ -2491,7 +2951,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-14"
+        "signal_date": "2026-10-14",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "WP"
       },
       {
         "date": "2026-10-14",
@@ -2517,7 +2980,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-14"
+        "signal_date": "2026-10-14",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "WP"
       },
       {
         "date": "2026-10-14",
@@ -2543,7 +3009,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-14"
+        "signal_date": "2026-10-14",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-12",
@@ -2569,7 +3038,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-12"
+        "signal_date": "2026-10-12",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "WP"
       },
       {
         "date": "2026-10-12",
@@ -2595,7 +3067,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-12"
+        "signal_date": "2026-10-12",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "WP"
       },
       {
         "date": "2026-10-10",
@@ -2621,7 +3096,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-10"
+        "signal_date": "2026-10-10",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "WP"
       },
       {
         "date": "2026-10-10",
@@ -2647,7 +3125,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-10"
+        "signal_date": "2026-10-10",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "WP"
       },
       {
         "date": "2026-10-08",
@@ -2673,7 +3154,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-08"
+        "signal_date": "2026-10-08",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "WP"
       }
     ],
     "status": "ARCHIVE",
@@ -2786,7 +3270,10 @@
         "first_pitch_tz": "",
         "game_time": "18:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-29"
+        "signal_date": "2026-11-29",
+        "model_pct": 73.3,
+        "implied": 55.56,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-29",
@@ -2812,7 +3299,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-29"
+        "signal_date": "2026-11-29",
+        "model_pct": 62.55,
+        "implied": 57.47,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-27",
@@ -2838,7 +3328,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 AST",
         "game_time_utc": "",
-        "signal_date": "2026-11-27"
+        "signal_date": "2026-11-27",
+        "model_pct": 60.4,
+        "implied": 54.55,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-27",
@@ -2864,7 +3357,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 AST",
         "game_time_utc": "",
-        "signal_date": "2026-11-27"
+        "signal_date": "2026-11-27",
+        "model_pct": 67.6,
+        "implied": 52.38,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-26",
@@ -2890,7 +3386,10 @@
         "first_pitch_tz": "",
         "game_time": "20:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-26"
+        "signal_date": "2026-11-26",
+        "model_pct": 63.5,
+        "implied": 51.92,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-26",
@@ -2916,7 +3415,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-26"
+        "signal_date": "2026-11-26",
+        "model_pct": 59.4,
+        "implied": 51.28,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-26",
@@ -2942,7 +3444,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-26"
+        "signal_date": "2026-11-26",
+        "model_pct": 69.4,
+        "implied": 54.05,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-26",
@@ -2968,7 +3473,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-26"
+        "signal_date": "2026-11-26",
+        "model_pct": 51.84,
+        "implied": 44.44,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-26",
@@ -2994,7 +3502,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-26"
+        "signal_date": "2026-11-26",
+        "model_pct": 62.12,
+        "implied": 53.48,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-25",
@@ -3020,7 +3531,10 @@
         "first_pitch_tz": "",
         "game_time": "20:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-25"
+        "signal_date": "2026-11-25",
+        "model_pct": 67.0,
+        "implied": 55.56,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-25",
@@ -3046,7 +3560,10 @@
         "first_pitch_tz": "",
         "game_time": "19:30 AST",
         "game_time_utc": "",
-        "signal_date": "2026-11-25"
+        "signal_date": "2026-11-25",
+        "model_pct": 62.5,
+        "implied": 54.35,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-25",
@@ -3072,7 +3589,10 @@
         "first_pitch_tz": "",
         "game_time": "20:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-25"
+        "signal_date": "2026-11-25",
+        "model_pct": 60.84,
+        "implied": 57.47,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-25",
@@ -3098,7 +3618,10 @@
         "first_pitch_tz": "",
         "game_time": "19:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-25"
+        "signal_date": "2026-11-25",
+        "model_pct": 82.79,
+        "implied": 58.48,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-23",
@@ -3124,7 +3647,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-23"
+        "signal_date": "2026-11-23",
+        "model_pct": 66.8244,
+        "implied": 60.0,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-23",
@@ -3150,7 +3676,10 @@
         "first_pitch_tz": "",
         "game_time": "00:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-23"
+        "signal_date": "2026-11-23",
+        "model_pct": 61.9,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-23",
@@ -3176,7 +3705,10 @@
         "first_pitch_tz": "",
         "game_time": "00:05 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-23"
+        "signal_date": "2026-11-23",
+        "model_pct": 72.4,
+        "implied": 54.35,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-22",
@@ -3202,7 +3734,10 @@
         "first_pitch_tz": "",
         "game_time": "01:05 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-22"
+        "signal_date": "2026-11-22",
+        "model_pct": 72.6,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-22",
@@ -3228,7 +3763,10 @@
         "first_pitch_tz": "",
         "game_time": "01:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-22"
+        "signal_date": "2026-11-22",
+        "model_pct": 58.9,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-22",
@@ -3254,7 +3792,10 @@
         "first_pitch_tz": "",
         "game_time": "01:10 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-22"
+        "signal_date": "2026-11-22",
+        "model_pct": 71.07,
+        "implied": 59.17,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-22",
@@ -3280,7 +3821,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-22"
+        "signal_date": "2026-11-22",
+        "model_pct": 61.65,
+        "implied": 46.51,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-22",
@@ -3306,7 +3850,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-22"
+        "signal_date": "2026-11-22",
+        "model_pct": 58.04,
+        "implied": 48.78,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-21",
@@ -3332,7 +3879,10 @@
         "first_pitch_tz": "",
         "game_time": "02:10 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-21"
+        "signal_date": "2026-11-21",
+        "model_pct": 70.7,
+        "implied": 54.56,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-21",
@@ -3358,7 +3908,10 @@
         "first_pitch_tz": "",
         "game_time": "18:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-21"
+        "signal_date": "2026-11-21",
+        "model_pct": 60.8,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-21",
@@ -3384,7 +3937,10 @@
         "first_pitch_tz": "",
         "game_time": "20:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-21"
+        "signal_date": "2026-11-21",
+        "model_pct": 77.0,
+        "implied": 54.55,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-21",
@@ -3410,7 +3966,10 @@
         "first_pitch_tz": "",
         "game_time": "16:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-21"
+        "signal_date": "2026-11-21",
+        "model_pct": 72.5,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-21",
@@ -3436,7 +3995,10 @@
         "first_pitch_tz": "",
         "game_time": "18:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-21"
+        "signal_date": "2026-11-21",
+        "model_pct": 65.11,
+        "implied": 47.62,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-21",
@@ -3462,7 +4024,10 @@
         "first_pitch_tz": "",
         "game_time": "02:05 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-21"
+        "signal_date": "2026-11-21",
+        "model_pct": 67.85,
+        "implied": 56.34,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-20",
@@ -3488,7 +4053,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-20"
+        "signal_date": "2026-11-20",
+        "model_pct": 84.1,
+        "implied": 57.14,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-20",
@@ -3514,7 +4082,10 @@
         "first_pitch_tz": "",
         "game_time": "03:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-20"
+        "signal_date": "2026-11-20",
+        "model_pct": 58.4,
+        "implied": 53.71,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-20",
@@ -3540,7 +4111,10 @@
         "first_pitch_tz": "",
         "game_time": "23:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-20"
+        "signal_date": "2026-11-20",
+        "model_pct": 62.11,
+        "implied": 58.48,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-19",
@@ -3566,7 +4140,10 @@
         "first_pitch_tz": "",
         "game_time": "02:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-19"
+        "signal_date": "2026-11-19",
+        "model_pct": 71.14,
+        "implied": 62.0,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-19",
@@ -3592,7 +4169,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-19"
+        "signal_date": "2026-11-19",
+        "model_pct": 65.34,
+        "implied": 60.0,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-19",
@@ -3618,7 +4198,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-19"
+        "signal_date": "2026-11-19",
+        "model_pct": 58.53,
+        "implied": 44.44,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-18",
@@ -3644,7 +4227,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-18"
+        "signal_date": "2026-11-18",
+        "model_pct": 60.9,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-18",
@@ -3670,7 +4256,10 @@
         "first_pitch_tz": "",
         "game_time": "03:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-18"
+        "signal_date": "2026-11-18",
+        "model_pct": 60.0,
+        "implied": 51.68,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-17",
@@ -3696,7 +4285,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-17"
+        "signal_date": "2026-11-17",
+        "model_pct": 68.2,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-17",
@@ -3722,7 +4314,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-17"
+        "signal_date": "2026-11-17",
+        "model_pct": 71.09,
+        "implied": 48.78,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-16",
@@ -3748,7 +4343,10 @@
         "first_pitch_tz": "",
         "game_time": "00:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-16"
+        "signal_date": "2026-11-16",
+        "model_pct": 65.9177,
+        "implied": 57.8,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-16",
@@ -3774,7 +4372,10 @@
         "first_pitch_tz": "",
         "game_time": "00:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-16"
+        "signal_date": "2026-11-16",
+        "model_pct": 58.1,
+        "implied": 51.47,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-15",
@@ -3800,7 +4401,10 @@
         "first_pitch_tz": "",
         "game_time": "01:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 58.9,
+        "implied": 51.47,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-15",
@@ -3826,7 +4430,10 @@
         "first_pitch_tz": "",
         "game_time": "22:00 AST",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 67.6,
+        "implied": 54.55,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-15",
@@ -3852,7 +4459,10 @@
         "first_pitch_tz": "",
         "game_time": "01:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 58.3,
+        "implied": 54.56,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-15",
@@ -3878,7 +4488,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 65.0,
+        "implied": 54.55,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-15",
@@ -3904,7 +4517,10 @@
         "first_pitch_tz": "",
         "game_time": "21:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 67.8,
+        "implied": 57.45,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-15",
@@ -3930,7 +4546,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 65.08,
+        "implied": 58.33,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-15",
@@ -3956,7 +4575,10 @@
         "first_pitch_tz": "",
         "game_time": "22:00 AST",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 60.9,
+        "implied": 51.22,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-15",
@@ -3982,7 +4604,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 59.39,
+        "implied": 58.33,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-14",
@@ -4008,7 +4633,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-14"
+        "signal_date": "2026-11-14",
+        "model_pct": 67.0517,
+        "implied": 57.45,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-14",
@@ -4034,7 +4662,10 @@
         "first_pitch_tz": "",
         "game_time": "02:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-14"
+        "signal_date": "2026-11-14",
+        "model_pct": 61.8,
+        "implied": 54.95,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-14",
@@ -4060,7 +4691,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-14"
+        "signal_date": "2026-11-14",
+        "model_pct": 54.9,
+        "implied": 51.22,
+        "bucket": "TOTAL"
       }
     ],
     "meta": {
@@ -4071,6 +4705,246 @@
       "stale": false,
       "stale_note": null,
       "winter_equals_sum_leagues": true
+    },
+    "scores": {
+      "all": {
+        "label": "winter",
+        "outcomes": "44-38-1",
+        "wins": 44,
+        "losses": 38,
+        "pushes": 1,
+        "n": 82,
+        "n_scored": 82,
+        "n_push": 1,
+        "n_skip": 0,
+        "accuracy": 0.5366,
+        "brier": 0.2563,
+        "log_loss": 0.7065,
+        "market_brier": 0.4465,
+        "brier_skill_vs_market": 0.426,
+        "cohort": "selected_side_model_pct",
+        "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+        "accuracy_pct": 53.7,
+        "direction_accuracy_pct": 53.7,
+        "n_direction": 82
+      },
+      "by_bucket": {
+        "TOTAL": {
+          "label": "TOTAL",
+          "outcomes": "24-15-1",
+          "wins": 24,
+          "losses": 15,
+          "pushes": 1,
+          "n": 39,
+          "n_scored": 39,
+          "n_push": 1,
+          "n_skip": 0,
+          "accuracy": 0.6154,
+          "brier": 0.2467,
+          "log_loss": 0.6873,
+          "market_brier": 0.371,
+          "brier_skill_vs_market": 0.3352,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 61.5,
+          "direction_accuracy_pct": 61.5,
+          "n_direction": 39
+        },
+        "WP": {
+          "label": "WP",
+          "outcomes": "20-23",
+          "wins": 20,
+          "losses": 23,
+          "pushes": 0,
+          "n": 43,
+          "n_scored": 43,
+          "n_push": 0,
+          "n_skip": 0,
+          "accuracy": 0.4651,
+          "brier": 0.265,
+          "log_loss": 0.724,
+          "market_brier": 0.5149,
+          "brier_skill_vs_market": 0.4854,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 46.5,
+          "direction_accuracy_pct": 46.5,
+          "n_direction": 43
+        }
+      },
+      "by_league": {
+        "ABL": {
+          "label": "ABL",
+          "outcomes": "4-2",
+          "wins": 4,
+          "losses": 2,
+          "pushes": 0,
+          "n": 6,
+          "n_scored": 6,
+          "n_push": 0,
+          "n_skip": 0,
+          "accuracy": 0.6667,
+          "brier": 0.2304,
+          "log_loss": 0.6459,
+          "market_brier": 0.3213,
+          "brier_skill_vs_market": 0.2829,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 66.7,
+          "direction_accuracy_pct": 66.7,
+          "n_direction": 6
+        },
+        "LBPRC": {
+          "label": "LBPRC",
+          "outcomes": "1-1",
+          "wins": 1,
+          "losses": 1,
+          "pushes": 0,
+          "n": 2,
+          "n_scored": 2,
+          "n_push": 0,
+          "n_skip": 0,
+          "accuracy": 0.5,
+          "brier": 0.3069,
+          "log_loss": 0.8156,
+          "market_brier": 0.4816,
+          "brier_skill_vs_market": 0.3628,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 50.0,
+          "direction_accuracy_pct": 50.0,
+          "n_direction": 2
+        },
+        "LIDOM": {
+          "label": "LIDOM",
+          "outcomes": "1-3",
+          "wins": 1,
+          "losses": 3,
+          "pushes": 0,
+          "n": 4,
+          "n_scored": 4,
+          "n_push": 0,
+          "n_skip": 0,
+          "accuracy": 0.25,
+          "brier": 0.3174,
+          "log_loss": 0.8298,
+          "market_brier": 0.7141,
+          "brier_skill_vs_market": 0.5555,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 25.0,
+          "direction_accuracy_pct": 25.0,
+          "n_direction": 4
+        },
+        "LMP": {
+          "label": "LMP",
+          "outcomes": "33-25",
+          "wins": 33,
+          "losses": 25,
+          "pushes": 0,
+          "n": 58,
+          "n_scored": 58,
+          "n_push": 0,
+          "n_skip": 0,
+          "accuracy": 0.569,
+          "brier": 0.2389,
+          "log_loss": 0.6694,
+          "market_brier": 0.4157,
+          "brier_skill_vs_market": 0.4253,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 56.9,
+          "direction_accuracy_pct": 56.9,
+          "n_direction": 58
+        },
+        "LVBP": {
+          "label": "LVBP",
+          "outcomes": "5-7-1",
+          "wins": 5,
+          "losses": 7,
+          "pushes": 1,
+          "n": 12,
+          "n_scored": 12,
+          "n_push": 1,
+          "n_skip": 0,
+          "accuracy": 0.4167,
+          "brier": 0.3243,
+          "log_loss": 0.8568,
+          "market_brier": 0.5625,
+          "brier_skill_vs_market": 0.4235,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 41.7,
+          "direction_accuracy_pct": 41.7,
+          "n_direction": 12
+        }
+      },
+      "by_market": {
+        "ML": {
+          "label": "ML",
+          "outcomes": "14-19",
+          "wins": 14,
+          "losses": 19,
+          "pushes": 0,
+          "n": 33,
+          "n_scored": 33,
+          "n_push": 0,
+          "n_skip": 0,
+          "accuracy": 0.4242,
+          "brier": 0.2692,
+          "log_loss": 0.7325,
+          "market_brier": 0.5548,
+          "brier_skill_vs_market": 0.5147,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 42.4,
+          "direction_accuracy_pct": 42.4,
+          "n_direction": 33
+        },
+        "SPREAD": {
+          "label": "SPREAD",
+          "outcomes": "6-4",
+          "wins": 6,
+          "losses": 4,
+          "pushes": 0,
+          "n": 10,
+          "n_scored": 10,
+          "n_push": 0,
+          "n_skip": 0,
+          "accuracy": 0.6,
+          "brier": 0.251,
+          "log_loss": 0.6959,
+          "market_brier": 0.3833,
+          "brier_skill_vs_market": 0.3451,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 60.0,
+          "direction_accuracy_pct": 60.0,
+          "n_direction": 10
+        },
+        "TOTAL": {
+          "label": "TOTAL",
+          "outcomes": "24-15-1",
+          "wins": 24,
+          "losses": 15,
+          "pushes": 1,
+          "n": 39,
+          "n_scored": 39,
+          "n_push": 1,
+          "n_skip": 0,
+          "accuracy": 0.6154,
+          "brier": 0.2467,
+          "log_loss": 0.6873,
+          "market_brier": 0.371,
+          "brier_skill_vs_market": 0.3352,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 61.5,
+          "direction_accuracy_pct": 61.5,
+          "n_direction": 39
+        }
+      },
+      "n_rows": 83
     }
   },
   "ncaa": {
@@ -4842,6 +5716,143 @@
       "slip_n": 50,
       "all_final_n": 92,
       "all_final_pnl_u": 11.6396
+    },
+    "scores": {
+      "all": {
+        "label": "ncaa",
+        "outcomes": "63-29",
+        "wins": 63,
+        "losses": 29,
+        "pushes": 0,
+        "n": 26,
+        "n_scored": 26,
+        "n_push": 0,
+        "n_skip": 66,
+        "accuracy": 0.6848,
+        "brier": 0.2439,
+        "log_loss": 0.6912,
+        "market_brier": 0.1986,
+        "brier_skill_vs_market": -0.2283,
+        "cohort": "direction_all_brier_modeled_subset",
+        "note": "Accuracy = direction hit rate on all decided rows; Brier/log-loss on rows with model % only.",
+        "accuracy_pct": 68.5,
+        "direction_accuracy_pct": 68.5,
+        "n_direction": 92
+      },
+      "by_bucket": {
+        "TOTAL": {
+          "label": "TOTAL",
+          "outcomes": "27-9",
+          "wins": 27,
+          "losses": 9,
+          "pushes": 0,
+          "n": 36,
+          "n_push": 0,
+          "n_skip": 36,
+          "accuracy": 0.75,
+          "brier": null,
+          "log_loss": null,
+          "market_brier": null,
+          "brier_skill_vs_market": null,
+          "cohort": "direction_only_no_model_pct",
+          "n_scored": 36,
+          "note": "Direction hit rate only \u2014 model % missing on these rows; Brier withheld.",
+          "accuracy_pct": 75.0,
+          "direction_accuracy_pct": 75.0,
+          "n_direction": 36
+        },
+        "WP": {
+          "label": "WP",
+          "outcomes": "36-20",
+          "wins": 36,
+          "losses": 20,
+          "pushes": 0,
+          "n": 26,
+          "n_scored": 26,
+          "n_push": 0,
+          "n_skip": 30,
+          "accuracy": 0.6429,
+          "brier": 0.2439,
+          "log_loss": 0.6912,
+          "market_brier": 0.1986,
+          "brier_skill_vs_market": -0.2283,
+          "cohort": "direction_all_brier_modeled_subset",
+          "note": "Accuracy = direction hit rate on all decided rows; Brier/log-loss on rows with model % only.",
+          "accuracy_pct": 64.3,
+          "direction_accuracy_pct": 64.3,
+          "n_direction": 56
+        }
+      },
+      "by_league": {
+        "NCAA": {
+          "label": "NCAA",
+          "outcomes": "63-29",
+          "wins": 63,
+          "losses": 29,
+          "pushes": 0,
+          "n": 26,
+          "n_scored": 26,
+          "n_push": 0,
+          "n_skip": 66,
+          "accuracy": 0.6848,
+          "brier": 0.2439,
+          "log_loss": 0.6912,
+          "market_brier": 0.1986,
+          "brier_skill_vs_market": -0.2283,
+          "cohort": "direction_all_brier_modeled_subset",
+          "note": "Accuracy = direction hit rate on all decided rows; Brier/log-loss on rows with model % only.",
+          "accuracy_pct": 68.5,
+          "direction_accuracy_pct": 68.5,
+          "n_direction": 92
+        }
+      },
+      "by_market": {
+        "ML": {
+          "label": "ML",
+          "outcomes": "36-20",
+          "wins": 36,
+          "losses": 20,
+          "pushes": 0,
+          "n": 26,
+          "n_scored": 26,
+          "n_push": 0,
+          "n_skip": 30,
+          "accuracy": 0.6429,
+          "brier": 0.2439,
+          "log_loss": 0.6912,
+          "market_brier": 0.1986,
+          "brier_skill_vs_market": -0.2283,
+          "cohort": "direction_all_brier_modeled_subset",
+          "note": "Accuracy = direction hit rate on all decided rows; Brier/log-loss on rows with model % only.",
+          "accuracy_pct": 64.3,
+          "direction_accuracy_pct": 64.3,
+          "n_direction": 56
+        },
+        "OU": {
+          "label": "OU",
+          "outcomes": "27-9",
+          "wins": 27,
+          "losses": 9,
+          "pushes": 0,
+          "n": 36,
+          "n_push": 0,
+          "n_skip": 36,
+          "accuracy": 0.75,
+          "brier": null,
+          "log_loss": null,
+          "market_brier": null,
+          "brier_skill_vs_market": null,
+          "cohort": "direction_only_no_model_pct",
+          "n_scored": 36,
+          "note": "Direction hit rate only \u2014 model % missing on these rows; Brier withheld.",
+          "accuracy_pct": 75.0,
+          "direction_accuracy_pct": 75.0,
+          "n_direction": 36
+        }
+      },
+      "n_rows": 92,
+      "n_with_model_pct": 26,
+      "note": "NCAA model % parsed from bet text when present; OU often unscored"
     }
   },
   "milb": {
@@ -4997,7 +6008,10 @@
         "first_pitch_tz": "",
         "game_time": "18:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-29"
+        "signal_date": "2026-11-29",
+        "model_pct": 73.3,
+        "implied": 55.56,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-29",
@@ -5023,7 +6037,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-29"
+        "signal_date": "2026-11-29",
+        "model_pct": 62.55,
+        "implied": 57.47,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-27",
@@ -5049,7 +6066,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 AST",
         "game_time_utc": "",
-        "signal_date": "2026-11-27"
+        "signal_date": "2026-11-27",
+        "model_pct": 60.4,
+        "implied": 54.55,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-27",
@@ -5075,7 +6095,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 AST",
         "game_time_utc": "",
-        "signal_date": "2026-11-27"
+        "signal_date": "2026-11-27",
+        "model_pct": 67.6,
+        "implied": 52.38,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-26",
@@ -5101,7 +6124,10 @@
         "first_pitch_tz": "",
         "game_time": "20:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-26"
+        "signal_date": "2026-11-26",
+        "model_pct": 63.5,
+        "implied": 51.92,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-26",
@@ -5127,7 +6153,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-26"
+        "signal_date": "2026-11-26",
+        "model_pct": 59.4,
+        "implied": 51.28,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-26",
@@ -5153,7 +6182,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-26"
+        "signal_date": "2026-11-26",
+        "model_pct": 69.4,
+        "implied": 54.05,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-26",
@@ -5179,7 +6211,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-26"
+        "signal_date": "2026-11-26",
+        "model_pct": 51.84,
+        "implied": 44.44,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-26",
@@ -5205,7 +6240,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-26"
+        "signal_date": "2026-11-26",
+        "model_pct": 62.12,
+        "implied": 53.48,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-25",
@@ -5231,7 +6269,10 @@
         "first_pitch_tz": "",
         "game_time": "20:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-25"
+        "signal_date": "2026-11-25",
+        "model_pct": 67.0,
+        "implied": 55.56,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-25",
@@ -5257,7 +6298,10 @@
         "first_pitch_tz": "",
         "game_time": "19:30 AST",
         "game_time_utc": "",
-        "signal_date": "2026-11-25"
+        "signal_date": "2026-11-25",
+        "model_pct": 62.5,
+        "implied": 54.35,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-25",
@@ -5283,7 +6327,10 @@
         "first_pitch_tz": "",
         "game_time": "20:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-25"
+        "signal_date": "2026-11-25",
+        "model_pct": 60.84,
+        "implied": 57.47,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-25",
@@ -5309,7 +6356,10 @@
         "first_pitch_tz": "",
         "game_time": "19:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-25"
+        "signal_date": "2026-11-25",
+        "model_pct": 82.79,
+        "implied": 58.48,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-23",
@@ -5335,7 +6385,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-23"
+        "signal_date": "2026-11-23",
+        "model_pct": 66.8244,
+        "implied": 60.0,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-23",
@@ -5361,7 +6414,10 @@
         "first_pitch_tz": "",
         "game_time": "00:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-23"
+        "signal_date": "2026-11-23",
+        "model_pct": 61.9,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-23",
@@ -5387,7 +6443,10 @@
         "first_pitch_tz": "",
         "game_time": "00:05 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-23"
+        "signal_date": "2026-11-23",
+        "model_pct": 72.4,
+        "implied": 54.35,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-22",
@@ -5413,7 +6472,10 @@
         "first_pitch_tz": "",
         "game_time": "01:05 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-22"
+        "signal_date": "2026-11-22",
+        "model_pct": 72.6,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-22",
@@ -5439,7 +6501,10 @@
         "first_pitch_tz": "",
         "game_time": "01:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-22"
+        "signal_date": "2026-11-22",
+        "model_pct": 58.9,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-22",
@@ -5465,7 +6530,10 @@
         "first_pitch_tz": "",
         "game_time": "01:10 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-22"
+        "signal_date": "2026-11-22",
+        "model_pct": 71.07,
+        "implied": 59.17,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-22",
@@ -5491,7 +6559,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-22"
+        "signal_date": "2026-11-22",
+        "model_pct": 61.65,
+        "implied": 46.51,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-22",
@@ -5517,7 +6588,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-22"
+        "signal_date": "2026-11-22",
+        "model_pct": 58.04,
+        "implied": 48.78,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-21",
@@ -5543,7 +6617,10 @@
         "first_pitch_tz": "",
         "game_time": "02:10 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-21"
+        "signal_date": "2026-11-21",
+        "model_pct": 70.7,
+        "implied": 54.56,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-21",
@@ -5569,7 +6646,10 @@
         "first_pitch_tz": "",
         "game_time": "18:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-21"
+        "signal_date": "2026-11-21",
+        "model_pct": 60.8,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-21",
@@ -5595,7 +6675,10 @@
         "first_pitch_tz": "",
         "game_time": "20:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-21"
+        "signal_date": "2026-11-21",
+        "model_pct": 77.0,
+        "implied": 54.55,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-21",
@@ -5621,7 +6704,10 @@
         "first_pitch_tz": "",
         "game_time": "16:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-21"
+        "signal_date": "2026-11-21",
+        "model_pct": 72.5,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-21",
@@ -5647,7 +6733,10 @@
         "first_pitch_tz": "",
         "game_time": "18:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-21"
+        "signal_date": "2026-11-21",
+        "model_pct": 65.11,
+        "implied": 47.62,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-21",
@@ -5673,7 +6762,10 @@
         "first_pitch_tz": "",
         "game_time": "02:05 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-21"
+        "signal_date": "2026-11-21",
+        "model_pct": 67.85,
+        "implied": 56.34,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-20",
@@ -5699,7 +6791,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-20"
+        "signal_date": "2026-11-20",
+        "model_pct": 84.1,
+        "implied": 57.14,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-20",
@@ -5725,7 +6820,10 @@
         "first_pitch_tz": "",
         "game_time": "03:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-20"
+        "signal_date": "2026-11-20",
+        "model_pct": 58.4,
+        "implied": 53.71,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-20",
@@ -5751,7 +6849,10 @@
         "first_pitch_tz": "",
         "game_time": "23:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-20"
+        "signal_date": "2026-11-20",
+        "model_pct": 62.11,
+        "implied": 58.48,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-19",
@@ -5777,7 +6878,10 @@
         "first_pitch_tz": "",
         "game_time": "02:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-19"
+        "signal_date": "2026-11-19",
+        "model_pct": 71.14,
+        "implied": 62.0,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-19",
@@ -5803,7 +6907,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-19"
+        "signal_date": "2026-11-19",
+        "model_pct": 65.34,
+        "implied": 60.0,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-19",
@@ -5829,7 +6936,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-19"
+        "signal_date": "2026-11-19",
+        "model_pct": 58.53,
+        "implied": 44.44,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-18",
@@ -5855,7 +6965,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-18"
+        "signal_date": "2026-11-18",
+        "model_pct": 60.9,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-18",
@@ -5881,7 +6994,10 @@
         "first_pitch_tz": "",
         "game_time": "03:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-18"
+        "signal_date": "2026-11-18",
+        "model_pct": 60.0,
+        "implied": 51.68,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-17",
@@ -5907,7 +7023,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-17"
+        "signal_date": "2026-11-17",
+        "model_pct": 68.2,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-17",
@@ -5933,7 +7052,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-17"
+        "signal_date": "2026-11-17",
+        "model_pct": 71.09,
+        "implied": 48.78,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-16",
@@ -5959,7 +7081,10 @@
         "first_pitch_tz": "",
         "game_time": "00:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-16"
+        "signal_date": "2026-11-16",
+        "model_pct": 65.9177,
+        "implied": 57.8,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-16",
@@ -5985,7 +7110,10 @@
         "first_pitch_tz": "",
         "game_time": "00:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-16"
+        "signal_date": "2026-11-16",
+        "model_pct": 58.1,
+        "implied": 51.47,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-15",
@@ -6011,7 +7139,10 @@
         "first_pitch_tz": "",
         "game_time": "01:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 58.9,
+        "implied": 51.47,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-15",
@@ -6037,7 +7168,10 @@
         "first_pitch_tz": "",
         "game_time": "22:00 AST",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 67.6,
+        "implied": 54.55,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-15",
@@ -6063,7 +7197,10 @@
         "first_pitch_tz": "",
         "game_time": "01:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 58.3,
+        "implied": 54.56,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-15",
@@ -6089,7 +7226,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 65.0,
+        "implied": 54.55,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-15",
@@ -6115,7 +7255,10 @@
         "first_pitch_tz": "",
         "game_time": "21:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 67.8,
+        "implied": 57.45,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-15",
@@ -6141,7 +7284,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 65.08,
+        "implied": 58.33,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-15",
@@ -6167,7 +7313,10 @@
         "first_pitch_tz": "",
         "game_time": "22:00 AST",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 60.9,
+        "implied": 51.22,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-15",
@@ -6193,7 +7342,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 59.39,
+        "implied": 58.33,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-14",
@@ -6219,7 +7371,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-14"
+        "signal_date": "2026-11-14",
+        "model_pct": 67.0517,
+        "implied": 57.45,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-14",
@@ -6245,7 +7400,10 @@
         "first_pitch_tz": "",
         "game_time": "02:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-14"
+        "signal_date": "2026-11-14",
+        "model_pct": 61.8,
+        "implied": 54.95,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-14",
@@ -6271,7 +7429,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-14"
+        "signal_date": "2026-11-14",
+        "model_pct": 54.9,
+        "implied": 51.22,
+        "bucket": "TOTAL"
       }
     ],
     "books": {
@@ -6385,7 +7546,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-27"
+        "signal_date": "2026-10-27",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-26",
@@ -6411,7 +7575,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-26"
+        "signal_date": "2026-10-26",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-26",
@@ -6437,7 +7604,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-26"
+        "signal_date": "2026-10-26",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-26",
@@ -6463,7 +7633,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-26"
+        "signal_date": "2026-10-26",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-24",
@@ -6489,7 +7662,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-24"
+        "signal_date": "2026-10-24",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-24",
@@ -6515,7 +7691,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-24"
+        "signal_date": "2026-10-24",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-24",
@@ -6541,7 +7720,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-24"
+        "signal_date": "2026-10-24",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-23",
@@ -6567,7 +7749,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-23"
+        "signal_date": "2026-10-23",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-23",
@@ -6593,7 +7778,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-23"
+        "signal_date": "2026-10-23",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-23",
@@ -6619,7 +7807,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-23"
+        "signal_date": "2026-10-23",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-19",
@@ -6645,7 +7836,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-19"
+        "signal_date": "2026-10-19",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-19",
@@ -6671,7 +7865,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-19"
+        "signal_date": "2026-10-19",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-19",
@@ -6697,7 +7894,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-19"
+        "signal_date": "2026-10-19",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-18",
@@ -6723,7 +7923,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-18"
+        "signal_date": "2026-10-18",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-18",
@@ -6749,7 +7952,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-18"
+        "signal_date": "2026-10-18",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-17",
@@ -6775,7 +7981,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-17"
+        "signal_date": "2026-10-17",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-15",
@@ -6801,7 +8010,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-15"
+        "signal_date": "2026-10-15",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-14",
@@ -6827,7 +8039,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-14"
+        "signal_date": "2026-10-14",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-14",
@@ -6853,7 +8068,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-14"
+        "signal_date": "2026-10-14",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-14",
@@ -6879,7 +8097,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-14"
+        "signal_date": "2026-10-14",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-14",
@@ -6905,7 +8126,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-14"
+        "signal_date": "2026-10-14",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-14",
@@ -6931,7 +8155,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-14"
+        "signal_date": "2026-10-14",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-14",
@@ -6957,7 +8184,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-14"
+        "signal_date": "2026-10-14",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-13",
@@ -6983,7 +8213,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-13"
+        "signal_date": "2026-10-13",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-13",
@@ -7009,7 +8242,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-13"
+        "signal_date": "2026-10-13",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-12",
@@ -7035,7 +8271,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-12"
+        "signal_date": "2026-10-12",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-12",
@@ -7061,7 +8300,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-12"
+        "signal_date": "2026-10-12",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-12",
@@ -7087,7 +8329,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-12"
+        "signal_date": "2026-10-12",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-12",
@@ -7113,7 +8358,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-12"
+        "signal_date": "2026-10-12",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-12",
@@ -7139,7 +8387,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-12"
+        "signal_date": "2026-10-12",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-11",
@@ -7165,7 +8416,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-11"
+        "signal_date": "2026-10-11",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-11",
@@ -7191,7 +8445,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-11"
+        "signal_date": "2026-10-11",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-11",
@@ -7217,7 +8474,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-11"
+        "signal_date": "2026-10-11",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-10",
@@ -7243,7 +8503,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-10"
+        "signal_date": "2026-10-10",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-10",
@@ -7269,7 +8532,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-10"
+        "signal_date": "2026-10-10",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-10",
@@ -7295,7 +8561,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-10"
+        "signal_date": "2026-10-10",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-08",
@@ -7321,7 +8590,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-08"
+        "signal_date": "2026-10-08",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-08",
@@ -7347,7 +8619,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-08"
+        "signal_date": "2026-10-08",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-07",
@@ -7373,7 +8648,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-07"
+        "signal_date": "2026-10-07",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-07",
@@ -7399,7 +8677,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-07"
+        "signal_date": "2026-10-07",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-07",
@@ -7425,7 +8706,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-07"
+        "signal_date": "2026-10-07",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-06",
@@ -7451,7 +8735,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-06"
+        "signal_date": "2026-10-06",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-06",
@@ -7477,7 +8764,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-06"
+        "signal_date": "2026-10-06",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-06",
@@ -7503,7 +8793,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-06"
+        "signal_date": "2026-10-06",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-06",
@@ -7529,7 +8822,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-06"
+        "signal_date": "2026-10-06",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-06",
@@ -7555,7 +8851,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-06"
+        "signal_date": "2026-10-06",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-06",
@@ -7581,7 +8880,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-06"
+        "signal_date": "2026-10-06",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       },
       {
         "date": "2026-10-05",
@@ -7607,7 +8909,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-05"
+        "signal_date": "2026-10-05",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-04",
@@ -7633,7 +8938,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-04"
+        "signal_date": "2026-10-04",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-10-03",
@@ -7659,7 +8967,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-10-03"
+        "signal_date": "2026-10-03",
+        "model_pct": null,
+        "implied": null,
+        "bucket": "PROP"
       }
     ],
     "books": {
@@ -7881,7 +9192,10 @@
         "first_pitch_tz": "",
         "game_time": "18:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-29"
+        "signal_date": "2026-11-29",
+        "model_pct": 73.3,
+        "implied": 55.56,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-29",
@@ -7907,7 +9221,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-29"
+        "signal_date": "2026-11-29",
+        "model_pct": 62.55,
+        "implied": 57.47,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-27",
@@ -7933,7 +9250,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 AST",
         "game_time_utc": "",
-        "signal_date": "2026-11-27"
+        "signal_date": "2026-11-27",
+        "model_pct": 60.4,
+        "implied": 54.55,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-27",
@@ -7959,7 +9279,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 AST",
         "game_time_utc": "",
-        "signal_date": "2026-11-27"
+        "signal_date": "2026-11-27",
+        "model_pct": 67.6,
+        "implied": 52.38,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-26",
@@ -7985,7 +9308,10 @@
         "first_pitch_tz": "",
         "game_time": "20:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-26"
+        "signal_date": "2026-11-26",
+        "model_pct": 63.5,
+        "implied": 51.92,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-26",
@@ -8011,7 +9337,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-26"
+        "signal_date": "2026-11-26",
+        "model_pct": 59.4,
+        "implied": 51.28,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-26",
@@ -8037,7 +9366,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-26"
+        "signal_date": "2026-11-26",
+        "model_pct": 69.4,
+        "implied": 54.05,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-26",
@@ -8063,7 +9395,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-26"
+        "signal_date": "2026-11-26",
+        "model_pct": 51.84,
+        "implied": 44.44,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-26",
@@ -8089,7 +9424,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-26"
+        "signal_date": "2026-11-26",
+        "model_pct": 62.12,
+        "implied": 53.48,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-25",
@@ -8115,7 +9453,10 @@
         "first_pitch_tz": "",
         "game_time": "20:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-25"
+        "signal_date": "2026-11-25",
+        "model_pct": 67.0,
+        "implied": 55.56,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-25",
@@ -8141,7 +9482,10 @@
         "first_pitch_tz": "",
         "game_time": "19:30 AST",
         "game_time_utc": "",
-        "signal_date": "2026-11-25"
+        "signal_date": "2026-11-25",
+        "model_pct": 62.5,
+        "implied": 54.35,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-25",
@@ -8167,7 +9511,10 @@
         "first_pitch_tz": "",
         "game_time": "20:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-25"
+        "signal_date": "2026-11-25",
+        "model_pct": 60.84,
+        "implied": 57.47,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-25",
@@ -8193,7 +9540,10 @@
         "first_pitch_tz": "",
         "game_time": "19:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-25"
+        "signal_date": "2026-11-25",
+        "model_pct": 82.79,
+        "implied": 58.48,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-23",
@@ -8219,7 +9569,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-23"
+        "signal_date": "2026-11-23",
+        "model_pct": 66.8244,
+        "implied": 60.0,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-23",
@@ -8245,7 +9598,10 @@
         "first_pitch_tz": "",
         "game_time": "00:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-23"
+        "signal_date": "2026-11-23",
+        "model_pct": 61.9,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-23",
@@ -8271,7 +9627,10 @@
         "first_pitch_tz": "",
         "game_time": "00:05 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-23"
+        "signal_date": "2026-11-23",
+        "model_pct": 72.4,
+        "implied": 54.35,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-22",
@@ -8297,7 +9656,10 @@
         "first_pitch_tz": "",
         "game_time": "01:05 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-22"
+        "signal_date": "2026-11-22",
+        "model_pct": 72.6,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-22",
@@ -8323,7 +9685,10 @@
         "first_pitch_tz": "",
         "game_time": "01:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-22"
+        "signal_date": "2026-11-22",
+        "model_pct": 58.9,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-22",
@@ -8349,7 +9714,10 @@
         "first_pitch_tz": "",
         "game_time": "01:10 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-22"
+        "signal_date": "2026-11-22",
+        "model_pct": 71.07,
+        "implied": 59.17,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-22",
@@ -8375,7 +9743,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-22"
+        "signal_date": "2026-11-22",
+        "model_pct": 61.65,
+        "implied": 46.51,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-22",
@@ -8401,7 +9772,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-22"
+        "signal_date": "2026-11-22",
+        "model_pct": 58.04,
+        "implied": 48.78,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-21",
@@ -8427,7 +9801,10 @@
         "first_pitch_tz": "",
         "game_time": "02:10 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-21"
+        "signal_date": "2026-11-21",
+        "model_pct": 70.7,
+        "implied": 54.56,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-21",
@@ -8453,7 +9830,10 @@
         "first_pitch_tz": "",
         "game_time": "18:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-21"
+        "signal_date": "2026-11-21",
+        "model_pct": 60.8,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-21",
@@ -8479,7 +9859,10 @@
         "first_pitch_tz": "",
         "game_time": "20:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-21"
+        "signal_date": "2026-11-21",
+        "model_pct": 77.0,
+        "implied": 54.55,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-21",
@@ -8505,7 +9888,10 @@
         "first_pitch_tz": "",
         "game_time": "16:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-21"
+        "signal_date": "2026-11-21",
+        "model_pct": 72.5,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-21",
@@ -8531,7 +9917,10 @@
         "first_pitch_tz": "",
         "game_time": "18:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-21"
+        "signal_date": "2026-11-21",
+        "model_pct": 65.11,
+        "implied": 47.62,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-21",
@@ -8557,7 +9946,10 @@
         "first_pitch_tz": "",
         "game_time": "02:05 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-21"
+        "signal_date": "2026-11-21",
+        "model_pct": 67.85,
+        "implied": 56.34,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-20",
@@ -8583,7 +9975,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-20"
+        "signal_date": "2026-11-20",
+        "model_pct": 84.1,
+        "implied": 57.14,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-20",
@@ -8609,7 +10004,10 @@
         "first_pitch_tz": "",
         "game_time": "03:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-20"
+        "signal_date": "2026-11-20",
+        "model_pct": 58.4,
+        "implied": 53.71,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-20",
@@ -8635,7 +10033,10 @@
         "first_pitch_tz": "",
         "game_time": "23:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-20"
+        "signal_date": "2026-11-20",
+        "model_pct": 62.11,
+        "implied": 58.48,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-19",
@@ -8661,7 +10062,10 @@
         "first_pitch_tz": "",
         "game_time": "02:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-19"
+        "signal_date": "2026-11-19",
+        "model_pct": 71.14,
+        "implied": 62.0,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-19",
@@ -8687,7 +10091,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-19"
+        "signal_date": "2026-11-19",
+        "model_pct": 65.34,
+        "implied": 60.0,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-19",
@@ -8713,7 +10120,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-19"
+        "signal_date": "2026-11-19",
+        "model_pct": 58.53,
+        "implied": 44.44,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-18",
@@ -8739,7 +10149,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-18"
+        "signal_date": "2026-11-18",
+        "model_pct": 60.9,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-18",
@@ -8765,7 +10178,10 @@
         "first_pitch_tz": "",
         "game_time": "03:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-18"
+        "signal_date": "2026-11-18",
+        "model_pct": 60.0,
+        "implied": 51.68,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-17",
@@ -8791,7 +10207,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-17"
+        "signal_date": "2026-11-17",
+        "model_pct": 68.2,
+        "implied": 53.48,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-17",
@@ -8817,7 +10236,10 @@
         "first_pitch_tz": "",
         "game_time": "19:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-17"
+        "signal_date": "2026-11-17",
+        "model_pct": 71.09,
+        "implied": 48.78,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-16",
@@ -8843,7 +10265,10 @@
         "first_pitch_tz": "",
         "game_time": "00:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-16"
+        "signal_date": "2026-11-16",
+        "model_pct": 65.9177,
+        "implied": 57.8,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-16",
@@ -8869,7 +10294,10 @@
         "first_pitch_tz": "",
         "game_time": "00:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-16"
+        "signal_date": "2026-11-16",
+        "model_pct": 58.1,
+        "implied": 51.47,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-15",
@@ -8895,7 +10323,10 @@
         "first_pitch_tz": "",
         "game_time": "01:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 58.9,
+        "implied": 51.47,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-15",
@@ -8921,7 +10352,10 @@
         "first_pitch_tz": "",
         "game_time": "22:00 AST",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 67.6,
+        "implied": 54.55,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-15",
@@ -8947,7 +10381,10 @@
         "first_pitch_tz": "",
         "game_time": "01:00 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 58.3,
+        "implied": 54.56,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-15",
@@ -8973,7 +10410,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 65.0,
+        "implied": 54.55,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-15",
@@ -8999,7 +10439,10 @@
         "first_pitch_tz": "",
         "game_time": "21:00 VET",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 67.8,
+        "implied": 57.45,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-15",
@@ -9025,7 +10468,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 65.08,
+        "implied": 58.33,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-15",
@@ -9051,7 +10497,10 @@
         "first_pitch_tz": "",
         "game_time": "22:00 AST",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 60.9,
+        "implied": 51.22,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-15",
@@ -9077,7 +10526,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-15"
+        "signal_date": "2026-11-15",
+        "model_pct": 59.39,
+        "implied": 58.33,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-14",
@@ -9103,7 +10555,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-14"
+        "signal_date": "2026-11-14",
+        "model_pct": 67.0517,
+        "implied": 57.45,
+        "bucket": "WP"
       },
       {
         "date": "2026-11-14",
@@ -9129,7 +10584,10 @@
         "first_pitch_tz": "",
         "game_time": "02:30 MST",
         "game_time_utc": "",
-        "signal_date": "2026-11-14"
+        "signal_date": "2026-11-14",
+        "model_pct": 61.8,
+        "implied": 54.95,
+        "bucket": "TOTAL"
       },
       {
         "date": "2026-11-14",
@@ -9155,7 +10613,10 @@
         "first_pitch_tz": "",
         "game_time": "",
         "game_time_utc": "",
-        "signal_date": "2026-11-14"
+        "signal_date": "2026-11-14",
+        "model_pct": 54.9,
+        "implied": 51.22,
+        "bucket": "TOTAL"
       }
     ],
     "equity_curve": [
@@ -9609,7 +11070,10 @@
       "first_pitch_tz": "",
       "game_time": "18:00 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-29"
+      "signal_date": "2026-11-29",
+      "model_pct": 73.3,
+      "implied": 55.56,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-29",
@@ -9635,7 +11099,10 @@
       "first_pitch_tz": "",
       "game_time": "",
       "game_time_utc": "",
-      "signal_date": "2026-11-29"
+      "signal_date": "2026-11-29",
+      "model_pct": 62.55,
+      "implied": 57.47,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-27",
@@ -9661,7 +11128,10 @@
       "first_pitch_tz": "",
       "game_time": "19:00 AST",
       "game_time_utc": "",
-      "signal_date": "2026-11-27"
+      "signal_date": "2026-11-27",
+      "model_pct": 60.4,
+      "implied": 54.55,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-27",
@@ -9687,7 +11157,10 @@
       "first_pitch_tz": "",
       "game_time": "19:00 AST",
       "game_time_utc": "",
-      "signal_date": "2026-11-27"
+      "signal_date": "2026-11-27",
+      "model_pct": 67.6,
+      "implied": 52.38,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-26",
@@ -9713,7 +11186,10 @@
       "first_pitch_tz": "",
       "game_time": "20:30 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-26"
+      "signal_date": "2026-11-26",
+      "model_pct": 63.5,
+      "implied": 51.92,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-26",
@@ -9739,7 +11215,10 @@
       "first_pitch_tz": "",
       "game_time": "",
       "game_time_utc": "",
-      "signal_date": "2026-11-26"
+      "signal_date": "2026-11-26",
+      "model_pct": 59.4,
+      "implied": 51.28,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-26",
@@ -9765,7 +11244,10 @@
       "first_pitch_tz": "",
       "game_time": "",
       "game_time_utc": "",
-      "signal_date": "2026-11-26"
+      "signal_date": "2026-11-26",
+      "model_pct": 69.4,
+      "implied": 54.05,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-26",
@@ -9791,7 +11273,10 @@
       "first_pitch_tz": "",
       "game_time": "",
       "game_time_utc": "",
-      "signal_date": "2026-11-26"
+      "signal_date": "2026-11-26",
+      "model_pct": 51.84,
+      "implied": 44.44,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-26",
@@ -9817,7 +11302,10 @@
       "first_pitch_tz": "",
       "game_time": "",
       "game_time_utc": "",
-      "signal_date": "2026-11-26"
+      "signal_date": "2026-11-26",
+      "model_pct": 62.12,
+      "implied": 53.48,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-25",
@@ -9843,7 +11331,10 @@
       "first_pitch_tz": "",
       "game_time": "20:30 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-25"
+      "signal_date": "2026-11-25",
+      "model_pct": 67.0,
+      "implied": 55.56,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-25",
@@ -9869,7 +11360,10 @@
       "first_pitch_tz": "",
       "game_time": "19:30 AST",
       "game_time_utc": "",
-      "signal_date": "2026-11-25"
+      "signal_date": "2026-11-25",
+      "model_pct": 62.5,
+      "implied": 54.35,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-25",
@@ -9895,7 +11389,10 @@
       "first_pitch_tz": "",
       "game_time": "20:30 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-25"
+      "signal_date": "2026-11-25",
+      "model_pct": 60.84,
+      "implied": 57.47,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-25",
@@ -9921,7 +11418,10 @@
       "first_pitch_tz": "",
       "game_time": "19:30 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-25"
+      "signal_date": "2026-11-25",
+      "model_pct": 82.79,
+      "implied": 58.48,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-23",
@@ -9947,7 +11447,10 @@
       "first_pitch_tz": "",
       "game_time": "19:00 VET",
       "game_time_utc": "",
-      "signal_date": "2026-11-23"
+      "signal_date": "2026-11-23",
+      "model_pct": 66.8244,
+      "implied": 60.0,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-23",
@@ -9973,7 +11476,10 @@
       "first_pitch_tz": "",
       "game_time": "00:00 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-23"
+      "signal_date": "2026-11-23",
+      "model_pct": 61.9,
+      "implied": 53.48,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-23",
@@ -9999,7 +11505,10 @@
       "first_pitch_tz": "",
       "game_time": "00:05 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-23"
+      "signal_date": "2026-11-23",
+      "model_pct": 72.4,
+      "implied": 54.35,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-22",
@@ -10025,7 +11534,10 @@
       "first_pitch_tz": "",
       "game_time": "01:05 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-22"
+      "signal_date": "2026-11-22",
+      "model_pct": 72.6,
+      "implied": 53.48,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-22",
@@ -10051,7 +11563,10 @@
       "first_pitch_tz": "",
       "game_time": "01:00 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-22"
+      "signal_date": "2026-11-22",
+      "model_pct": 58.9,
+      "implied": 53.48,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-22",
@@ -10077,7 +11592,10 @@
       "first_pitch_tz": "",
       "game_time": "01:10 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-22"
+      "signal_date": "2026-11-22",
+      "model_pct": 71.07,
+      "implied": 59.17,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-22",
@@ -10103,7 +11621,10 @@
       "first_pitch_tz": "",
       "game_time": "",
       "game_time_utc": "",
-      "signal_date": "2026-11-22"
+      "signal_date": "2026-11-22",
+      "model_pct": 61.65,
+      "implied": 46.51,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-22",
@@ -10129,7 +11650,10 @@
       "first_pitch_tz": "",
       "game_time": "19:00 VET",
       "game_time_utc": "",
-      "signal_date": "2026-11-22"
+      "signal_date": "2026-11-22",
+      "model_pct": 58.04,
+      "implied": 48.78,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-21",
@@ -10155,7 +11679,10 @@
       "first_pitch_tz": "",
       "game_time": "02:10 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-21"
+      "signal_date": "2026-11-21",
+      "model_pct": 70.7,
+      "implied": 54.56,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-21",
@@ -10181,7 +11708,10 @@
       "first_pitch_tz": "",
       "game_time": "18:00 VET",
       "game_time_utc": "",
-      "signal_date": "2026-11-21"
+      "signal_date": "2026-11-21",
+      "model_pct": 60.8,
+      "implied": 53.48,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-21",
@@ -10207,7 +11737,10 @@
       "first_pitch_tz": "",
       "game_time": "20:00 VET",
       "game_time_utc": "",
-      "signal_date": "2026-11-21"
+      "signal_date": "2026-11-21",
+      "model_pct": 77.0,
+      "implied": 54.55,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-21",
@@ -10233,7 +11766,10 @@
       "first_pitch_tz": "",
       "game_time": "16:00 VET",
       "game_time_utc": "",
-      "signal_date": "2026-11-21"
+      "signal_date": "2026-11-21",
+      "model_pct": 72.5,
+      "implied": 53.48,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-21",
@@ -10259,7 +11795,10 @@
       "first_pitch_tz": "",
       "game_time": "18:00 VET",
       "game_time_utc": "",
-      "signal_date": "2026-11-21"
+      "signal_date": "2026-11-21",
+      "model_pct": 65.11,
+      "implied": 47.62,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-21",
@@ -10285,7 +11824,10 @@
       "first_pitch_tz": "",
       "game_time": "02:05 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-21"
+      "signal_date": "2026-11-21",
+      "model_pct": 67.85,
+      "implied": 56.34,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-20",
@@ -10311,7 +11853,10 @@
       "first_pitch_tz": "",
       "game_time": "",
       "game_time_utc": "",
-      "signal_date": "2026-11-20"
+      "signal_date": "2026-11-20",
+      "model_pct": 84.1,
+      "implied": 57.14,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-20",
@@ -10337,7 +11882,10 @@
       "first_pitch_tz": "",
       "game_time": "03:30 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-20"
+      "signal_date": "2026-11-20",
+      "model_pct": 58.4,
+      "implied": 53.71,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-20",
@@ -10363,7 +11911,10 @@
       "first_pitch_tz": "",
       "game_time": "23:00 VET",
       "game_time_utc": "",
-      "signal_date": "2026-11-20"
+      "signal_date": "2026-11-20",
+      "model_pct": 62.11,
+      "implied": 58.48,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-19",
@@ -10389,7 +11940,10 @@
       "first_pitch_tz": "",
       "game_time": "02:30 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-19"
+      "signal_date": "2026-11-19",
+      "model_pct": 71.14,
+      "implied": 62.0,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-19",
@@ -10415,7 +11969,10 @@
       "first_pitch_tz": "",
       "game_time": "19:00 VET",
       "game_time_utc": "",
-      "signal_date": "2026-11-19"
+      "signal_date": "2026-11-19",
+      "model_pct": 65.34,
+      "implied": 60.0,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-19",
@@ -10441,7 +11998,10 @@
       "first_pitch_tz": "",
       "game_time": "19:00 VET",
       "game_time_utc": "",
-      "signal_date": "2026-11-19"
+      "signal_date": "2026-11-19",
+      "model_pct": 58.53,
+      "implied": 44.44,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-18",
@@ -10467,7 +12027,10 @@
       "first_pitch_tz": "",
       "game_time": "19:00 VET",
       "game_time_utc": "",
-      "signal_date": "2026-11-18"
+      "signal_date": "2026-11-18",
+      "model_pct": 60.9,
+      "implied": 53.48,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-18",
@@ -10493,7 +12056,10 @@
       "first_pitch_tz": "",
       "game_time": "03:30 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-18"
+      "signal_date": "2026-11-18",
+      "model_pct": 60.0,
+      "implied": 51.68,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-17",
@@ -10519,7 +12085,10 @@
       "first_pitch_tz": "",
       "game_time": "19:00 VET",
       "game_time_utc": "",
-      "signal_date": "2026-11-17"
+      "signal_date": "2026-11-17",
+      "model_pct": 68.2,
+      "implied": 53.48,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-17",
@@ -10545,7 +12114,10 @@
       "first_pitch_tz": "",
       "game_time": "19:00 VET",
       "game_time_utc": "",
-      "signal_date": "2026-11-17"
+      "signal_date": "2026-11-17",
+      "model_pct": 71.09,
+      "implied": 48.78,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-16",
@@ -10571,7 +12143,10 @@
       "first_pitch_tz": "",
       "game_time": "00:00 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-16"
+      "signal_date": "2026-11-16",
+      "model_pct": 65.9177,
+      "implied": 57.8,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-16",
@@ -10597,7 +12172,10 @@
       "first_pitch_tz": "",
       "game_time": "00:00 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-16"
+      "signal_date": "2026-11-16",
+      "model_pct": 58.1,
+      "implied": 51.47,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-15",
@@ -10623,7 +12201,10 @@
       "first_pitch_tz": "",
       "game_time": "01:00 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-15"
+      "signal_date": "2026-11-15",
+      "model_pct": 58.9,
+      "implied": 51.47,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-15",
@@ -10649,7 +12230,10 @@
       "first_pitch_tz": "",
       "game_time": "22:00 AST",
       "game_time_utc": "",
-      "signal_date": "2026-11-15"
+      "signal_date": "2026-11-15",
+      "model_pct": 67.6,
+      "implied": 54.55,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-15",
@@ -10675,7 +12259,10 @@
       "first_pitch_tz": "",
       "game_time": "01:00 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-15"
+      "signal_date": "2026-11-15",
+      "model_pct": 58.3,
+      "implied": 54.56,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-15",
@@ -10701,7 +12288,10 @@
       "first_pitch_tz": "",
       "game_time": "",
       "game_time_utc": "",
-      "signal_date": "2026-11-15"
+      "signal_date": "2026-11-15",
+      "model_pct": 65.0,
+      "implied": 54.55,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-15",
@@ -10727,7 +12317,10 @@
       "first_pitch_tz": "",
       "game_time": "21:00 VET",
       "game_time_utc": "",
-      "signal_date": "2026-11-15"
+      "signal_date": "2026-11-15",
+      "model_pct": 67.8,
+      "implied": 57.45,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-15",
@@ -10753,7 +12346,10 @@
       "first_pitch_tz": "",
       "game_time": "",
       "game_time_utc": "",
-      "signal_date": "2026-11-15"
+      "signal_date": "2026-11-15",
+      "model_pct": 65.08,
+      "implied": 58.33,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-15",
@@ -10779,7 +12375,10 @@
       "first_pitch_tz": "",
       "game_time": "22:00 AST",
       "game_time_utc": "",
-      "signal_date": "2026-11-15"
+      "signal_date": "2026-11-15",
+      "model_pct": 60.9,
+      "implied": 51.22,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-15",
@@ -10805,7 +12404,10 @@
       "first_pitch_tz": "",
       "game_time": "",
       "game_time_utc": "",
-      "signal_date": "2026-11-15"
+      "signal_date": "2026-11-15",
+      "model_pct": 59.39,
+      "implied": 58.33,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-14",
@@ -10831,7 +12433,10 @@
       "first_pitch_tz": "",
       "game_time": "",
       "game_time_utc": "",
-      "signal_date": "2026-11-14"
+      "signal_date": "2026-11-14",
+      "model_pct": 67.0517,
+      "implied": 57.45,
+      "bucket": "WP"
     },
     {
       "date": "2026-11-14",
@@ -10857,7 +12462,10 @@
       "first_pitch_tz": "",
       "game_time": "02:30 MST",
       "game_time_utc": "",
-      "signal_date": "2026-11-14"
+      "signal_date": "2026-11-14",
+      "model_pct": 61.8,
+      "implied": 54.95,
+      "bucket": "TOTAL"
     },
     {
       "date": "2026-11-14",
@@ -10883,7 +12491,10 @@
       "first_pitch_tz": "",
       "game_time": "",
       "game_time_utc": "",
-      "signal_date": "2026-11-14"
+      "signal_date": "2026-11-14",
+      "model_pct": 54.9,
+      "implied": 51.22,
+      "bucket": "TOTAL"
     }
   ],
   "chart": {
@@ -11047,5 +12658,766 @@
     "winter_graded_max": "2026-11-29",
     "limit_days": 2
   },
-  "edge_floor_label": "4pp"
+  "edge_floor_label": "4pp",
+  "book_scores": {
+    "generated_policy": "probability scores \u00b7 no units/ROI on public header",
+    "books": {
+      "winter": {
+        "all": {
+          "label": "winter",
+          "outcomes": "44-38-1",
+          "wins": 44,
+          "losses": 38,
+          "pushes": 1,
+          "n": 82,
+          "n_scored": 82,
+          "n_push": 1,
+          "n_skip": 0,
+          "accuracy": 0.5366,
+          "brier": 0.2563,
+          "log_loss": 0.7065,
+          "market_brier": 0.4465,
+          "brier_skill_vs_market": 0.426,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 53.7,
+          "direction_accuracy_pct": 53.7,
+          "n_direction": 82
+        },
+        "by_bucket": {
+          "TOTAL": {
+            "label": "TOTAL",
+            "outcomes": "24-15-1",
+            "wins": 24,
+            "losses": 15,
+            "pushes": 1,
+            "n": 39,
+            "n_scored": 39,
+            "n_push": 1,
+            "n_skip": 0,
+            "accuracy": 0.6154,
+            "brier": 0.2467,
+            "log_loss": 0.6873,
+            "market_brier": 0.371,
+            "brier_skill_vs_market": 0.3352,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 61.5,
+            "direction_accuracy_pct": 61.5,
+            "n_direction": 39
+          },
+          "WP": {
+            "label": "WP",
+            "outcomes": "20-23",
+            "wins": 20,
+            "losses": 23,
+            "pushes": 0,
+            "n": 43,
+            "n_scored": 43,
+            "n_push": 0,
+            "n_skip": 0,
+            "accuracy": 0.4651,
+            "brier": 0.265,
+            "log_loss": 0.724,
+            "market_brier": 0.5149,
+            "brier_skill_vs_market": 0.4854,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 46.5,
+            "direction_accuracy_pct": 46.5,
+            "n_direction": 43
+          }
+        },
+        "by_league": {
+          "ABL": {
+            "label": "ABL",
+            "outcomes": "4-2",
+            "wins": 4,
+            "losses": 2,
+            "pushes": 0,
+            "n": 6,
+            "n_scored": 6,
+            "n_push": 0,
+            "n_skip": 0,
+            "accuracy": 0.6667,
+            "brier": 0.2304,
+            "log_loss": 0.6459,
+            "market_brier": 0.3213,
+            "brier_skill_vs_market": 0.2829,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 66.7,
+            "direction_accuracy_pct": 66.7,
+            "n_direction": 6
+          },
+          "LBPRC": {
+            "label": "LBPRC",
+            "outcomes": "1-1",
+            "wins": 1,
+            "losses": 1,
+            "pushes": 0,
+            "n": 2,
+            "n_scored": 2,
+            "n_push": 0,
+            "n_skip": 0,
+            "accuracy": 0.5,
+            "brier": 0.3069,
+            "log_loss": 0.8156,
+            "market_brier": 0.4816,
+            "brier_skill_vs_market": 0.3628,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 50.0,
+            "direction_accuracy_pct": 50.0,
+            "n_direction": 2
+          },
+          "LIDOM": {
+            "label": "LIDOM",
+            "outcomes": "1-3",
+            "wins": 1,
+            "losses": 3,
+            "pushes": 0,
+            "n": 4,
+            "n_scored": 4,
+            "n_push": 0,
+            "n_skip": 0,
+            "accuracy": 0.25,
+            "brier": 0.3174,
+            "log_loss": 0.8298,
+            "market_brier": 0.7141,
+            "brier_skill_vs_market": 0.5555,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 25.0,
+            "direction_accuracy_pct": 25.0,
+            "n_direction": 4
+          },
+          "LMP": {
+            "label": "LMP",
+            "outcomes": "33-25",
+            "wins": 33,
+            "losses": 25,
+            "pushes": 0,
+            "n": 58,
+            "n_scored": 58,
+            "n_push": 0,
+            "n_skip": 0,
+            "accuracy": 0.569,
+            "brier": 0.2389,
+            "log_loss": 0.6694,
+            "market_brier": 0.4157,
+            "brier_skill_vs_market": 0.4253,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 56.9,
+            "direction_accuracy_pct": 56.9,
+            "n_direction": 58
+          },
+          "LVBP": {
+            "label": "LVBP",
+            "outcomes": "5-7-1",
+            "wins": 5,
+            "losses": 7,
+            "pushes": 1,
+            "n": 12,
+            "n_scored": 12,
+            "n_push": 1,
+            "n_skip": 0,
+            "accuracy": 0.4167,
+            "brier": 0.3243,
+            "log_loss": 0.8568,
+            "market_brier": 0.5625,
+            "brier_skill_vs_market": 0.4235,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 41.7,
+            "direction_accuracy_pct": 41.7,
+            "n_direction": 12
+          }
+        },
+        "by_market": {
+          "ML": {
+            "label": "ML",
+            "outcomes": "14-19",
+            "wins": 14,
+            "losses": 19,
+            "pushes": 0,
+            "n": 33,
+            "n_scored": 33,
+            "n_push": 0,
+            "n_skip": 0,
+            "accuracy": 0.4242,
+            "brier": 0.2692,
+            "log_loss": 0.7325,
+            "market_brier": 0.5548,
+            "brier_skill_vs_market": 0.5147,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 42.4,
+            "direction_accuracy_pct": 42.4,
+            "n_direction": 33
+          },
+          "SPREAD": {
+            "label": "SPREAD",
+            "outcomes": "6-4",
+            "wins": 6,
+            "losses": 4,
+            "pushes": 0,
+            "n": 10,
+            "n_scored": 10,
+            "n_push": 0,
+            "n_skip": 0,
+            "accuracy": 0.6,
+            "brier": 0.251,
+            "log_loss": 0.6959,
+            "market_brier": 0.3833,
+            "brier_skill_vs_market": 0.3451,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 60.0,
+            "direction_accuracy_pct": 60.0,
+            "n_direction": 10
+          },
+          "TOTAL": {
+            "label": "TOTAL",
+            "outcomes": "24-15-1",
+            "wins": 24,
+            "losses": 15,
+            "pushes": 1,
+            "n": 39,
+            "n_scored": 39,
+            "n_push": 1,
+            "n_skip": 0,
+            "accuracy": 0.6154,
+            "brier": 0.2467,
+            "log_loss": 0.6873,
+            "market_brier": 0.371,
+            "brier_skill_vs_market": 0.3352,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 61.5,
+            "direction_accuracy_pct": 61.5,
+            "n_direction": 39
+          }
+        },
+        "n_rows": 83
+      },
+      "mlb": {
+        "all": {
+          "label": "mlb",
+          "outcomes": "236-186-4",
+          "wins": 236,
+          "losses": 186,
+          "pushes": 4,
+          "n": 422,
+          "n_scored": 422,
+          "n_push": 4,
+          "n_skip": 0,
+          "accuracy": 0.5592,
+          "brier": 0.265,
+          "log_loss": 0.7316,
+          "market_brier": 0.2543,
+          "brier_skill_vs_market": -0.0489,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 55.9,
+          "direction_accuracy_pct": 55.9,
+          "n_direction": 422
+        },
+        "by_bucket": {
+          "PROP": {
+            "label": "PROP",
+            "outcomes": "121-103",
+            "wins": 121,
+            "losses": 103,
+            "pushes": 0,
+            "n": 224,
+            "n_scored": 224,
+            "n_push": 0,
+            "n_skip": 0,
+            "accuracy": 0.5402,
+            "brier": 0.2789,
+            "log_loss": 0.7635,
+            "market_brier": 0.2616,
+            "brier_skill_vs_market": -0.0709,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 54.0,
+            "direction_accuracy_pct": 54.0,
+            "n_direction": 224
+          },
+          "TOTAL": {
+            "label": "TOTAL",
+            "outcomes": "100-73-3",
+            "wins": 100,
+            "losses": 73,
+            "pushes": 3,
+            "n": 173,
+            "n_scored": 173,
+            "n_push": 3,
+            "n_skip": 0,
+            "accuracy": 0.578,
+            "brier": 0.2506,
+            "log_loss": 0.6989,
+            "market_brier": 0.2452,
+            "brier_skill_vs_market": -0.0271,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 57.8,
+            "direction_accuracy_pct": 57.8,
+            "n_direction": 173
+          },
+          "WP": {
+            "label": "WP",
+            "outcomes": "15-10-1",
+            "wins": 15,
+            "losses": 10,
+            "pushes": 1,
+            "n": 25,
+            "n_scored": 25,
+            "n_push": 1,
+            "n_skip": 0,
+            "accuracy": 0.6,
+            "brier": 0.2407,
+            "log_loss": 0.6726,
+            "market_brier": 0.2485,
+            "brier_skill_vs_market": 0.0392,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 60.0,
+            "direction_accuracy_pct": 60.0,
+            "n_direction": 25
+          }
+        },
+        "by_league": {
+          "MLB": {
+            "label": "MLB",
+            "outcomes": "236-186-4",
+            "wins": 236,
+            "losses": 186,
+            "pushes": 4,
+            "n": 422,
+            "n_scored": 422,
+            "n_push": 4,
+            "n_skip": 0,
+            "accuracy": 0.5592,
+            "brier": 0.265,
+            "log_loss": 0.7316,
+            "market_brier": 0.2543,
+            "brier_skill_vs_market": -0.0489,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 55.9,
+            "direction_accuracy_pct": 55.9,
+            "n_direction": 422
+          }
+        },
+        "by_market": {
+          "F5_ML": {
+            "label": "F5_ML",
+            "outcomes": "6-3-1",
+            "wins": 6,
+            "losses": 3,
+            "pushes": 1,
+            "n": 9,
+            "n_scored": 9,
+            "n_push": 1,
+            "n_skip": 0,
+            "accuracy": 0.6667,
+            "brier": 0.2422,
+            "log_loss": 0.6802,
+            "market_brier": 0.2494,
+            "brier_skill_vs_market": 0.0507,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 66.7,
+            "direction_accuracy_pct": 66.7,
+            "n_direction": 9
+          },
+          "F5_TOTAL": {
+            "label": "F5_TOTAL",
+            "outcomes": "60-46-2",
+            "wins": 60,
+            "losses": 46,
+            "pushes": 2,
+            "n": 106,
+            "n_scored": 106,
+            "n_push": 2,
+            "n_skip": 0,
+            "accuracy": 0.566,
+            "brier": 0.2582,
+            "log_loss": 0.7152,
+            "market_brier": 0.245,
+            "brier_skill_vs_market": -0.0541,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 56.6,
+            "direction_accuracy_pct": 56.6,
+            "n_direction": 106
+          },
+          "F5_TT": {
+            "label": "F5_TT",
+            "outcomes": "3-1",
+            "wins": 3,
+            "losses": 1,
+            "pushes": 0,
+            "n": 4,
+            "n_scored": 4,
+            "n_push": 0,
+            "n_skip": 0,
+            "accuracy": 0.75,
+            "brier": 0.2044,
+            "log_loss": 0.6008,
+            "market_brier": 0.2688,
+            "brier_skill_vs_market": 0.2395,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 75.0,
+            "direction_accuracy_pct": 75.0,
+            "n_direction": 4
+          },
+          "FG_ML": {
+            "label": "FG_ML",
+            "outcomes": "9-7",
+            "wins": 9,
+            "losses": 7,
+            "pushes": 0,
+            "n": 16,
+            "n_scored": 16,
+            "n_push": 0,
+            "n_skip": 0,
+            "accuracy": 0.5625,
+            "brier": 0.2398,
+            "log_loss": 0.6683,
+            "market_brier": 0.2482,
+            "brier_skill_vs_market": 0.0348,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 56.2,
+            "direction_accuracy_pct": 56.2,
+            "n_direction": 16
+          },
+          "FG_TOTAL": {
+            "label": "FG_TOTAL",
+            "outcomes": "33-24-1",
+            "wins": 33,
+            "losses": 24,
+            "pushes": 1,
+            "n": 57,
+            "n_scored": 57,
+            "n_push": 1,
+            "n_skip": 0,
+            "accuracy": 0.5789,
+            "brier": 0.2412,
+            "log_loss": 0.679,
+            "market_brier": 0.244,
+            "brier_skill_vs_market": 0.0006,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 57.9,
+            "direction_accuracy_pct": 57.9,
+            "n_direction": 57
+          },
+          "PROP": {
+            "label": "PROP",
+            "outcomes": "88-70",
+            "wins": 88,
+            "losses": 70,
+            "pushes": 0,
+            "n": 158,
+            "n_scored": 158,
+            "n_push": 0,
+            "n_skip": 0,
+            "accuracy": 0.557,
+            "brier": 0.2556,
+            "log_loss": 0.7144,
+            "market_brier": 0.26,
+            "brier_skill_vs_market": 0.017,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 55.7,
+            "direction_accuracy_pct": 55.7,
+            "n_direction": 158
+          },
+          "RFI": {
+            "label": "RFI",
+            "outcomes": "33-33",
+            "wins": 33,
+            "losses": 33,
+            "pushes": 0,
+            "n": 66,
+            "n_scored": 66,
+            "n_push": 0,
+            "n_skip": 0,
+            "accuracy": 0.5,
+            "brier": 0.3348,
+            "log_loss": 0.8809,
+            "market_brier": 0.2656,
+            "brier_skill_vs_market": -0.2866,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 50.0,
+            "direction_accuracy_pct": 50.0,
+            "n_direction": 66
+          },
+          "TEAM_TOTAL": {
+            "label": "TEAM_TOTAL",
+            "outcomes": "4-2",
+            "wins": 4,
+            "losses": 2,
+            "pushes": 0,
+            "n": 6,
+            "n_scored": 6,
+            "n_push": 0,
+            "n_skip": 0,
+            "accuracy": 0.6667,
+            "brier": 0.2342,
+            "log_loss": 0.6641,
+            "market_brier": 0.2417,
+            "brier_skill_vs_market": 0.0311,
+            "cohort": "selected_side_model_pct",
+            "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+            "accuracy_pct": 66.7,
+            "direction_accuracy_pct": 66.7,
+            "n_direction": 6
+          }
+        },
+        "n_rows": 426,
+        "note": "MLB pregame ledger modeled rows (model%); hit/miss vocabulary"
+      },
+      "ncaa": {
+        "all": {
+          "label": "ncaa",
+          "outcomes": "63-29",
+          "wins": 63,
+          "losses": 29,
+          "pushes": 0,
+          "n": 26,
+          "n_scored": 26,
+          "n_push": 0,
+          "n_skip": 66,
+          "accuracy": 0.6848,
+          "brier": 0.2439,
+          "log_loss": 0.6912,
+          "market_brier": 0.1986,
+          "brier_skill_vs_market": -0.2283,
+          "cohort": "direction_all_brier_modeled_subset",
+          "note": "Accuracy = direction hit rate on all decided rows; Brier/log-loss on rows with model % only.",
+          "accuracy_pct": 68.5,
+          "direction_accuracy_pct": 68.5,
+          "n_direction": 92
+        },
+        "by_bucket": {
+          "TOTAL": {
+            "label": "TOTAL",
+            "outcomes": "27-9",
+            "wins": 27,
+            "losses": 9,
+            "pushes": 0,
+            "n": 36,
+            "n_push": 0,
+            "n_skip": 36,
+            "accuracy": 0.75,
+            "brier": null,
+            "log_loss": null,
+            "market_brier": null,
+            "brier_skill_vs_market": null,
+            "cohort": "direction_only_no_model_pct",
+            "n_scored": 36,
+            "note": "Direction hit rate only \u2014 model % missing on these rows; Brier withheld.",
+            "accuracy_pct": 75.0,
+            "direction_accuracy_pct": 75.0,
+            "n_direction": 36
+          },
+          "WP": {
+            "label": "WP",
+            "outcomes": "36-20",
+            "wins": 36,
+            "losses": 20,
+            "pushes": 0,
+            "n": 26,
+            "n_scored": 26,
+            "n_push": 0,
+            "n_skip": 30,
+            "accuracy": 0.6429,
+            "brier": 0.2439,
+            "log_loss": 0.6912,
+            "market_brier": 0.1986,
+            "brier_skill_vs_market": -0.2283,
+            "cohort": "direction_all_brier_modeled_subset",
+            "note": "Accuracy = direction hit rate on all decided rows; Brier/log-loss on rows with model % only.",
+            "accuracy_pct": 64.3,
+            "direction_accuracy_pct": 64.3,
+            "n_direction": 56
+          }
+        },
+        "by_league": {
+          "NCAA": {
+            "label": "NCAA",
+            "outcomes": "63-29",
+            "wins": 63,
+            "losses": 29,
+            "pushes": 0,
+            "n": 26,
+            "n_scored": 26,
+            "n_push": 0,
+            "n_skip": 66,
+            "accuracy": 0.6848,
+            "brier": 0.2439,
+            "log_loss": 0.6912,
+            "market_brier": 0.1986,
+            "brier_skill_vs_market": -0.2283,
+            "cohort": "direction_all_brier_modeled_subset",
+            "note": "Accuracy = direction hit rate on all decided rows; Brier/log-loss on rows with model % only.",
+            "accuracy_pct": 68.5,
+            "direction_accuracy_pct": 68.5,
+            "n_direction": 92
+          }
+        },
+        "by_market": {
+          "ML": {
+            "label": "ML",
+            "outcomes": "36-20",
+            "wins": 36,
+            "losses": 20,
+            "pushes": 0,
+            "n": 26,
+            "n_scored": 26,
+            "n_push": 0,
+            "n_skip": 30,
+            "accuracy": 0.6429,
+            "brier": 0.2439,
+            "log_loss": 0.6912,
+            "market_brier": 0.1986,
+            "brier_skill_vs_market": -0.2283,
+            "cohort": "direction_all_brier_modeled_subset",
+            "note": "Accuracy = direction hit rate on all decided rows; Brier/log-loss on rows with model % only.",
+            "accuracy_pct": 64.3,
+            "direction_accuracy_pct": 64.3,
+            "n_direction": 56
+          },
+          "OU": {
+            "label": "OU",
+            "outcomes": "27-9",
+            "wins": 27,
+            "losses": 9,
+            "pushes": 0,
+            "n": 36,
+            "n_push": 0,
+            "n_skip": 36,
+            "accuracy": 0.75,
+            "brier": null,
+            "log_loss": null,
+            "market_brier": null,
+            "brier_skill_vs_market": null,
+            "cohort": "direction_only_no_model_pct",
+            "n_scored": 36,
+            "note": "Direction hit rate only \u2014 model % missing on these rows; Brier withheld.",
+            "accuracy_pct": 75.0,
+            "direction_accuracy_pct": 75.0,
+            "n_direction": 36
+          }
+        },
+        "n_rows": 92,
+        "n_with_model_pct": 26,
+        "note": "NCAA model % parsed from bet text when present; OU often unscored"
+      }
+    },
+    "global": {
+      "all": {
+        "label": "global",
+        "outcomes": "296-234-5",
+        "wins": 296,
+        "losses": 234,
+        "pushes": 5,
+        "n": 530,
+        "n_scored": 530,
+        "n_push": 5,
+        "n_skip": 0,
+        "accuracy": 0.5585,
+        "brier": 0.2626,
+        "log_loss": 0.7258,
+        "market_brier": 0.2823,
+        "brier_skill_vs_market": 0.065,
+        "cohort": "selected_side_model_pct",
+        "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+        "accuracy_pct": 55.9,
+        "direction_accuracy_pct": 55.8,
+        "n_direction": 530
+      },
+      "by_bucket": {
+        "PROP": {
+          "label": "PROP",
+          "outcomes": "121-103",
+          "wins": 121,
+          "losses": 103,
+          "pushes": 0,
+          "n": 224,
+          "n_scored": 224,
+          "n_push": 0,
+          "n_skip": 0,
+          "accuracy": 0.5402,
+          "brier": 0.2789,
+          "log_loss": 0.7635,
+          "market_brier": 0.2616,
+          "brier_skill_vs_market": -0.0709,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 54.0,
+          "direction_accuracy_pct": 54.0,
+          "n_direction": 224
+        },
+        "TOTAL": {
+          "label": "TOTAL",
+          "outcomes": "124-88-4",
+          "wins": 124,
+          "losses": 88,
+          "pushes": 4,
+          "n": 212,
+          "n_scored": 212,
+          "n_push": 4,
+          "n_skip": 0,
+          "accuracy": 0.5849,
+          "brier": 0.2498,
+          "log_loss": 0.6968,
+          "market_brier": 0.2692,
+          "brier_skill_vs_market": 0.0684,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 58.5,
+          "direction_accuracy_pct": 58.5,
+          "n_direction": 212
+        },
+        "WP": {
+          "label": "WP",
+          "outcomes": "51-43-1",
+          "wins": 51,
+          "losses": 43,
+          "pushes": 1,
+          "n": 94,
+          "n_scored": 94,
+          "n_push": 1,
+          "n_skip": 0,
+          "accuracy": 0.5426,
+          "brier": 0.2527,
+          "log_loss": 0.7013,
+          "market_brier": 0.3652,
+          "brier_skill_vs_market": 0.3066,
+          "cohort": "selected_side_model_pct",
+          "note": "Scores on decided sides with model probability; pushes excluded. Not a staking metric.",
+          "accuracy_pct": 54.3,
+          "direction_accuracy_pct": 54.3,
+          "n_direction": 94
+        }
+      },
+      "n_rows": 535
+    },
+    "gaps": {
+      "ncaa_missing_model_pct": 66,
+      "ncaa_missing_model_pct_note": "OU rows often lack embedded model%; direction accuracy used, Brier withheld",
+      "mlb_unmodeled_skipped": "rows without model% excluded from MLB book",
+      "winter_source": "grade_ledger_primary CORE",
+      "public_site": "projections only \u2014 offline xlsx packs retain betting Lineup/Take"
+    }
+  }
 }

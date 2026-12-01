@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EyeBlackIQ</title>
-<meta name="description" content="EyeBlackIQ — quantitative baseball Plays and Day-1 results. Model projection, fair price, no edge theater.">
+<meta name="description" content="EyeBlackIQ — winter baseball model projections: win probability and projected runs. Probability scores and results.">
 <meta property="og:title" content="EyeBlackIQ">
-<meta property="og:description" content="Model-backed baseball Plays. Flat units. Day-1 Results.">
+<meta property="og:description" content="Model win probability and projected runs. Probability scores. Day-1 Results.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://eyeblackiq.com/">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://eyeblackiq.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20261116-futures">
+<link rel="stylesheet" href="style.css?v=20261201-snap-proj2">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,12 +28,11 @@
       <span class="logo-eb" aria-hidden="true">EB</span>
       <div class="logo-text">
         <span class="logo-name">EyeBlackIQ</span>
-        <span class="logo-tag">Picks · Results</span>
+        <span class="logo-tag">Projections · Results</span>
       </div>
     </a>
     <nav class="primary-nav" aria-label="Primary" role="tablist">
-      <button type="button" class="nav-tab active" role="tab" aria-selected="true" id="nav-picks" data-tab="PICKS">Picks</button>
-      <button type="button" class="nav-tab" role="tab" aria-selected="false" id="nav-markets" data-tab="MARKETS">Markets</button>
+      <button type="button" class="nav-tab active" role="tab" aria-selected="true" id="nav-picks" data-tab="PICKS">Projections</button>
       <button type="button" class="nav-tab" role="tab" aria-selected="false" id="nav-futures" data-tab="FUTURES">Futures</button>
       <button type="button" class="nav-tab" role="tab" aria-selected="false" id="nav-results" data-tab="RESULTS">Results</button>
     </nav>
@@ -43,16 +42,16 @@
   </div>
 </header>
 
-<div class="record-bar" aria-label="Season record">
-  <div class="record-scope" id="record-scope">Winter CORE · Flat 1u</div>
+<div class="record-bar" aria-label="Model probability scores">
+  <div class="record-scope" id="record-scope">Winter CORE · probability scores</div>
   <div class="record-inner" id="record-bar-content">
-    <div class="record-stat"><span class="stat-label">Season</span><span class="stat-value" id="bar-record">—</span></div>
+    <div class="record-stat"><span class="stat-label">Outcomes</span><span class="stat-value" id="bar-record">—</span></div>
     <div class="record-divider" aria-hidden="true"></div>
-    <div class="record-stat"><span class="stat-label">Net</span><span class="stat-value" id="bar-units">—</span></div>
+    <div class="record-stat"><span class="stat-label">Accuracy</span><span class="stat-value" id="bar-units">—</span></div>
     <div class="record-divider" aria-hidden="true"></div>
-    <div class="record-stat"><span class="stat-label">ROI</span><span class="stat-value" id="bar-roi">—</span></div>
+    <div class="record-stat"><span class="stat-label">Brier</span><span class="stat-value" id="bar-roi">—</span></div>
     <div class="record-divider" aria-hidden="true"></div>
-    <div class="record-stat"><span class="stat-label">POD</span><span class="stat-value" id="bar-pod">—</span></div>
+    <div class="record-stat"><span class="stat-label">Log-loss</span><span class="stat-value" id="bar-pod">—</span></div>
     <div class="record-divider" aria-hidden="true"></div>
     <div class="record-stat"><span class="stat-label">Streak</span><span class="stat-value" id="bar-streak">—</span></div>
   </div>
@@ -60,7 +59,7 @@
 
 <div class="date-bar">
   <span class="date-label" id="slip-date">Loading…</span>
-  <span class="date-sublabel" id="slip-meta">Verify lines before acting · informational only</span>
+  <span class="date-sublabel" id="slip-meta">Model projections · informational only · no market lines</span>
 </div>
 
 <div class="slate-bar" role="tablist" aria-label="Slate">
@@ -71,40 +70,22 @@
 <main id="main">
 
   <section id="picks-panel" role="tabpanel" aria-labelledby="nav-picks">
-    <section class="pods-section" id="pods-section" aria-labelledby="pod-heading">
-      <h2 class="section-title" id="pod-heading">Pick of the Day</h2>
-      <div class="pod-row" id="pod-row">
-        <p class="empty-state">Loading…</p>
-      </div>
-    </section>
-
-    <section class="picks-section" id="plays-section" aria-labelledby="plays-heading">
-      <h2 class="section-title" id="plays-heading">
-        Plays
+    <section class="picks-section" id="projections-section" aria-labelledby="proj-heading">
+      <h2 class="section-title" id="proj-heading">
+        Model projections
         <span class="count-badge" id="rec-count">0</span>
       </h2>
-      <div class="picks-list" id="picks-grid">
+      <p class="section-note" id="proj-note">Win probability and projected runs for each matchup. No market lines.</p>
+      <div class="picks-list" id="projections-grid">
         <p class="empty-state">Loading…</p>
       </div>
-    </section>
-
-    <section class="picks-section teaser-section" id="teaser-section" hidden aria-hidden="true">
-      <h2 class="section-title">Watchlist <span class="count-badge" id="teaser-count">0</span></h2>
-      <p class="section-note" id="teaser-note">Tracked · not Plays · not POD</p>
-      <div class="picks-list picks-list--watch" id="teaser-grid"></div>
-    </section>
-
-    <section class="picks-section" id="projections-section" aria-labelledby="projections-heading">
-      <h2 class="section-title" id="projections-heading">Projections</h2>
-      <p class="section-note" id="projections-note">MLB win projection. Not a Play. Not a futures price.</p>
-      <div id="projections-grid"><p class="empty-state">Loading…</p></div>
     </section>
   </section>
 
-  <section id="markets-panel" role="tabpanel" aria-labelledby="nav-markets" hidden>
+  <section id="markets-panel" role="tabpanel" aria-labelledby="nav-markets" hidden aria-hidden="true">
     <section class="picks-section" aria-labelledby="markets-heading">
-      <h2 class="section-title" id="markets-heading">Market odds</h2>
-      <p class="section-note" id="markets-note">Kalshi / Polymarket exchanges — Live = mid, Fair = model WP. Unparsed games omitted.</p>
+      <h2 class="section-title" id="markets-heading">Market probabilities</h2>
+      <p class="section-note" id="markets-note">Kalshi / Polymarket exchanges — Live = market implied · Fair = model probability. Unparsed games omitted.</p>
       <div class="markets-list" id="markets-grid">
         <p class="empty-state">Loading…</p>
       </div>
@@ -114,7 +95,7 @@
   <section id="futures-panel" role="tabpanel" aria-labelledby="nav-futures" hidden>
     <section class="picks-section" aria-labelledby="futures-heading">
       <h2 class="section-title" id="futures-heading">MLB Futures</h2>
-      <p class="section-note" id="futures-note">Fair = simulation share · Live = Kalshi YES mid when listed · American primary · informational only</p>
+      <p class="section-note" id="futures-note">Model simulation: win probability (%) and projected season wins. No market lines on this page.</p>
       <div class="chip-row" id="futures-board-tabs" role="group" aria-label="Futures board">
         <button type="button" class="chip active" data-fboard="ws">World Series</button>
         <button type="button" class="chip" data-fboard="division">Division</button>
@@ -126,8 +107,8 @@
 
   <section id="results-section" class="results-section" role="tabpanel" aria-labelledby="nav-results" hidden>
     <div class="results-head">
-      <h2 class="section-title">Results <span class="pod-badge" id="results-pod-badge">POD</span></h2>
-      <p class="section-note" id="results-sub">Global = INTL + Domestic · Flat 1u · click a league to filter</p>
+      <h2 class="section-title">Results <span class="pod-badge" id="results-pod-badge">Model</span></h2>
+      <p class="section-note" id="results-sub">Global = INTL + Domestic · model probability scores · click a league to filter</p>
     </div>
 
     <div class="res-topline" id="results-topline" aria-label="Total record">
@@ -140,25 +121,26 @@
         <div class="res-recent-stat"><span class="rk">L10</span><span class="rv" id="rc-recent-l10">—</span></div>
         <div class="res-recent-stat"><span class="rk">Last 7d</span><span class="rv" id="rc-recent-7d">—</span></div>
         <div class="res-recent-stat"><span class="rk">Streak</span><span class="rv" id="rc-recent-streak">—</span></div>
-        <div class="res-recent-stat"><span class="rk">Hit%</span><span class="rv" id="rc-recent-hr">—</span></div>
+        <div class="res-recent-stat"><span class="rk">Accuracy</span><span class="rv" id="rc-recent-hr">—</span></div>
       </div>
     </div>
+    <div class="score-bucket-grid" id="score-bucket-grid" aria-label="Probability scores by bucket"></div>
 
     <div class="chip-row" id="results-sport-tabs" role="group" aria-label="Results region">
       <button type="button" class="chip active" data-rsport="global" title="All-inclusive = INTL + Domestic">Global</button>
+      <button type="button" class="chip" data-rsport="winter" title="Winter probability scores">Winter</button>
+      <button type="button" class="chip" data-rsport="mlb" title="MLB probability scores">MLB</button>
+      <button type="button" class="chip" data-rsport="ncaa" title="NCAA probability scores">NCAA</button>
       <button type="button" class="chip" data-rsport="intl" title="Non-American leagues">INTL</button>
       <button type="button" class="chip" data-rsport="domestic" title="MLB + NCAA + MiLB">Domestic</button>
-      <button type="button" class="chip chip-advanced" id="results-advanced-toggle" aria-expanded="false" aria-controls="results-advanced">Advanced</button>
+      <button type="button" class="chip chip-advanced" id="results-advanced-toggle" aria-expanded="false" aria-controls="results-advanced">More</button>
     </div>
     <div id="results-advanced" hidden>
       <div class="chip-row" id="results-book-tabs" role="group" aria-label="Book drill-down">
-        <button type="button" class="chip" data-rsport="winter" title="Winter subset of INTL">Winter</button>
         <button type="button" class="chip chip-archive" data-rsport="asia" title="Asia subset of INTL">Asia · Archive</button>
-        <button type="button" class="chip chip-archive" data-rsport="mlb" title="MLB · Domestic">MLB · Archive</button>
-        <button type="button" class="chip chip-archive" data-rsport="ncaa" title="NCAA · Domestic">NCAA · Archive</button>
         <button type="button" class="chip chip-archive" data-rsport="milb" title="MiLB · Domestic">MiLB · Archive</button>
       </div>
-      <p class="section-note">Archive books · Flat 1u Record only</p>
+      <p class="section-note">Archive books · selected-side outcomes only</p>
     </div>
 
     <!-- A · Scoreboard -->
@@ -172,28 +154,28 @@
 
     <!-- B · Wheel + statsheet -->
     <div class="res-desk" id="results-desk">
-      <div class="res-gauge" aria-label="Hit rate wheel">
+      <div class="res-gauge" aria-label="Accuracy wheel">
         <div class="res-gauge-ring" id="rc-gauge-ring" style="--hr:50"><span id="rc-gauge-hr">—</span></div>
         <div class="res-gauge-meta">
-          <div class="rk" id="rc-gauge-scope">Hit rate</div>
+          <div class="rk" id="rc-gauge-scope">Accuracy</div>
           <div class="rv" id="rc-record">—</div>
-          <div class="res-gauge-pnl"><span class="rk" id="rc-pnl-label">PnL (Flat)</span> <span class="rv" id="rc-pnl">—</span></div>
-          <div class="muted" id="rc-l50n-label">L50 n <span id="rc-l50n">—</span> · HR <span id="rc-hr">—</span></div>
+          <div class="res-gauge-pnl"><span class="rk" id="rc-pnl-label">Brier</span> <span class="rv" id="rc-pnl">—</span></div>
+          <div class="muted" id="rc-l50n-label">L50 n <span id="rc-l50n">—</span> · Acc <span id="rc-hr">—</span></div>
         </div>
       </div>
       <div class="res-sheet" id="results-league-standings" aria-label="League statsheet"></div>
     </div>
 
     <div class="results-chart-wrap" id="results-equity-wrap" aria-label="Equity curve">
-      <div class="results-chart-title" id="results-equity-title">Running PnL</div>
+      <div class="results-chart-title" id="results-equity-title">Cumulative signed score</div>
       <div class="equity-chart" id="results-equity-chart"></div>
     </div>
-    <div class="results-chart-wrap" id="results-hr-wrap" aria-label="Hit rate by book" hidden>
-      <div class="results-chart-title" id="results-hr-title">Hit rate by book</div>
+    <div class="results-chart-wrap" id="results-hr-wrap" aria-label="Accuracy by book" hidden>
+      <div class="results-chart-title" id="results-hr-title">Accuracy by book</div>
       <div class="results-chart" id="results-hr-chart"></div>
     </div>
     <details class="results-chart-wrap results-chart-wrap--pnl" id="results-chart-wrap">
-      <summary class="results-chart-title" id="results-chart-title">Season PnL by book</summary>
+      <summary class="results-chart-title" id="results-chart-title">Season signed score by book</summary>
       <div class="results-chart" id="results-chart"></div>
     </details>
     <div class="results-note" id="results-note"></div>
@@ -205,8 +187,7 @@
   </section>
 
   <div class="disclaimer" id="disclaimer">
-    <p>Lines move — always verify current price before acting.</p>
-    <p>EyeBlackIQ is for informational and entertainment purposes only. Not gambling advice. 18+ where required. Research product; no automated wagering on your behalf.</p>
+    <p>EyeBlackIQ publishes model projections and probability scores for research and entertainment. Not gambling advice. No market lines on this site.</p>
   </div>
 </main>
 
@@ -214,14 +195,13 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <span class="footer-logo">EyeBlackIQ</span>
-      <span class="footer-tag">The model sees what the market misses.</span>
+      <span class="footer-tag">Winter baseball model projections.</span>
     </div>
     <div class="footer-links">
-      <button type="button" class="footer-link" id="footer-picks">Picks</button>
-      <button type="button" class="footer-link" id="footer-markets">Markets</button>
+      <button type="button" class="footer-link" id="footer-picks">Projections</button>
       <button type="button" class="footer-link" id="footer-futures">Futures</button>
       <button type="button" class="footer-link" id="footer-results">Results</button>
-      <a href="methodology.html">How we pick</a>
+      <a href="methodology.html">How the model works</a>
       <a href="https://x.com/EyeBlackIQ" target="_blank" rel="noopener">X</a>
     </div>
     <div class="footer-copy">© 2026 EyeBlackIQ</div>
@@ -313,7 +293,7 @@ function specsPanel(pick) {
     if (live) oddsBits.push(`Live ${live}${livePct != null && !Number.isNaN(livePct) ? ` (${livePct.toFixed(1)}%)` : ''}${kalshiOnly ? ' · Kalshi mid' : ''}`);
     if (fair) oddsBits.push(`Fair ${fair}${fairPct != null && !Number.isNaN(fairPct) ? ` (${fairPct.toFixed(1)}%)` : ''}`);
     if (kalshi) oddsBits.push(`Kalshi ${kalshi}`);
-    rows.push(`<div class="spec-row"><span class="spec-k">Odds</span><span class="spec-v">${oddsBits.join(' · ')}</span></div>`);
+    rows.push(`<div class="spec-row"><span class="spec-k">Market p</span><span class="spec-v">${oddsBits.join(' · ')}</span></div>`);
   }
   if (wp != null) {
     rows.push(`<div class="spec-row"><span class="spec-k">Model WP</span><span class="spec-v">${Number(wp).toFixed(1)}%</span></div>`);
@@ -572,7 +552,7 @@ function resultsListItem(r, key) {
   else if (closeWin) bits.push(`<span class="outcome-tag outcome-tag--close-win">CLOSE WIN</span>`);
   else if (tag) bits.push(`<span class="outcome-tag">${esc(tag)}</span>`);
   const specRows = [];
-  specRows.push(`<div class="spec-row"><span class="spec-k">Odds</span><span class="spec-v">${odds}</span></div>`);
+  specRows.push(`<div class="spec-row"><span class="spec-k">Market</span><span class="spec-v">${odds}</span></div>`);
   if (r.book) specRows.push(`<div class="spec-row"><span class="spec-k">Book</span><span class="spec-v">${esc(r.book)}</span></div>`);
   if (r.actual != null && r.actual !== '') {
     specRows.push(`<div class="spec-row"><span class="spec-k">Score</span><span class="spec-v">${esc(r.actual)}</span></div>`);
@@ -580,7 +560,7 @@ function resultsListItem(r, key) {
   if (r.cover_margin_runs != null && r.cover_margin_runs !== '') {
     specRows.push(`<div class="spec-row"><span class="spec-k">Cover</span><span class="spec-v">${esc(Number(r.cover_margin_runs).toFixed(1))}</span></div>`);
   }
-  specRows.push(`<div class="spec-row"><span class="spec-k">PnL</span><span class="spec-v ${cls}">${fmtU(pv)}</span></div>`);
+  specRows.push(`<div class="spec-row"><span class="spec-k">Signed</span><span class="spec-v ${cls}">${fmtU(pv)}</span></div>`);
   if (note) specRows.push(`<p class="spec-blurb">${esc(note)}</p>`);
   return `
   <li class="watch-item results-item ${cls}${tone ? ' pick--' + tone : ''}${closeLoss ? ' results-item--close-loss' : ''}">
@@ -600,166 +580,91 @@ function resultsListItem(r, key) {
   </li>`;
 }
 
-function isPlay(p) {
-  if (!p || typeof p !== 'object') return false;
-  if (String(p.confidence || '') === 'lower') return false;
-  const tier = String(p.public_tier || p.tier || '').toUpperCase();
-  const tab = String(p.tab || '').toUpperCase();
-  const src = String(p.pick_source || '').toUpperCase();
-  if (tier === 'PLAY' || tier === 'CORE' || tier === 'FINAL') return true;
-  if (tab === 'FINAL') return true;
-  if (src.includes('FINAL_CORE')) return true;
-  // Engine often stamps is_pod / Play confidence without public_tier
-  if (p.is_pod) return true;
-  if (String(p.confidence || '').toLowerCase() === 'play') return true;
-  return false;
+function projectionCard(p) {
+  const away = esc(p.away || '');
+  const home = esc(p.home || '');
+  const lg = esc(p.league || '');
+  const tip = [p.first_pitch, p.first_pitch_tz].filter(Boolean).join(' ');
+  const spa = esc(p.sp_away || 'TBD');
+  const sph = esc(p.sp_home || 'TBD');
+  const waN = p.wp_away_pct != null ? Number(p.wp_away_pct) : null;
+  const whN = p.wp_home_pct != null ? Number(p.wp_home_pct) : null;
+  const wa = waN != null ? waN.toFixed(1) : '—';
+  const wh = whN != null ? whN.toFixed(1) : '—';
+  const pa = p.proj_away != null ? Number(p.proj_away).toFixed(1) : '—';
+  const ph = p.proj_home != null ? Number(p.proj_home).toFixed(1) : '—';
+  const tot = p.proj_total != null ? Number(p.proj_total).toFixed(1) : '—';
+  const conf = p.confidence != null ? Number(p.confidence).toFixed(0) : null;
+  let fav = 'EVEN';
+  let favCls = 'proj-fav--even';
+  if (waN != null && whN != null) {
+    if (whN > waN + 0.05) { fav = home + ' ' + wh + '%'; favCls = 'proj-fav--home'; }
+    else if (waN > whN + 0.05) { fav = away + ' ' + wa + '%'; favCls = 'proj-fav--away'; }
+  }
+  const barHome = (waN != null && whN != null && (waN + whN) > 0)
+    ? Math.max(0, Math.min(100, (whN / (waN + whN)) * 100))
+    : 50;
+  const confHtml = conf != null ? `<span class="proj-conf">Conf ${conf}</span>` : '';
+  return `<article class="pick-card projection-card">
+    <div class="pick-head">
+      <span class="pick-league">${lg}</span>
+      <span class="pick-time">${esc(tip || p.game_date || '')}</span>
+    </div>
+    <div class="pick-matchup">${away} <span class="proj-at">@</span> ${home}</div>
+    <div class="proj-fav-row">
+      <span class="proj-fav ${favCls}">Model lean · ${esc(fav)}</span>
+      ${confHtml}
+    </div>
+    <div class="proj-wp-bar" aria-hidden="true"><span style="width:${barHome.toFixed(1)}%"></span></div>
+    <div class="proj-grid">
+      <div class="proj-col"><div class="proj-k">WP away</div><div class="proj-v">${wa}%</div><div class="proj-sub">${away}</div></div>
+      <div class="proj-col"><div class="proj-k">WP home</div><div class="proj-v">${wh}%</div><div class="proj-sub">${home}</div></div>
+      <div class="proj-col"><div class="proj-k">Projected runs</div><div class="proj-v">${pa}–${ph}</div><div class="proj-sub">Total ${tot}</div></div>
+    </div>
+    <div class="pick-meta muted">SP ${spa} vs ${sph}</div>
+  </article>`;
 }
 
 function renderPicks() {
-  // Slip stamp day anchors Today/Later; first-pitch viewer-local date when UTC exists.
-  const today = slipData?.date || viewerYmd(new Date());
-  const laterMode = slateMode === 'later';
-  const allPlays = (slipData?.recommended || []).filter(isPlay);
-  const all = allPlays.filter(p => {
-    const vd = pickViewerDate(p);
-    if (!vd || !today) return !laterMode;
-    return laterMode ? vd > today : vd <= today;
-  });
-  const podsRaw = Array.isArray(slipData?.pod)
-    ? slipData.pod
-    : (slipData?.pod ? [slipData.pod] : []);
-  const podsToday = (podsRaw.length ? podsRaw : allPlays.filter(p => p.is_pod))
-    .filter(isPlay)
-    .filter(p => {
-      const vd = pickViewerDate(p);
-      return !vd || !today || vd <= today;
-    });
-  const pods = laterMode ? [] : podsToday;
-  const podKeys = new Set(pods.map(p => `${p.side}|${p.game}|${p.signal_date || ''}`));
-  const rest = all.filter(p => !podKeys.has(`${p.side}|${p.game}|${p.signal_date || ''}`));
-  const emptyDay = !laterMode && (!!slipData?.empty || (!all.length && !pods.length));
-
-  const podEl = document.getElementById('pod-row');
-  const podsSec = document.getElementById('pods-section');
-  const grid = document.getElementById('picks-grid');
-  const count = document.getElementById('rec-count');
-  const playsSec = document.getElementById('plays-section');
-
-  if (podsSec) podsSec.hidden = laterMode;
-  if (podEl && !laterMode) {
-    const emptyPod = String(slipData?.pod_empty_message || 'No POD today — see Plays and Watchlist.');
-    podEl.innerHTML = pods.length
-      ? pods.map(p => pickCard(p, { hero: true })).join('')
-      : `<p class="empty-state">${esc(emptyPod)}</p>`;
-  }
-
-  if (count) count.textContent = String(rest.length);
-  if (grid && playsSec) {
-    if (emptyDay) {
-      playsSec.hidden = false;
-      if (count) count.textContent = '0';
-      grid.innerHTML = '<div class="empty-panel"><strong>No Picks Today</strong><span>No Play cleared.</span></div>';
-    } else if (!rest.length) {
-      playsSec.hidden = laterMode ? false : true;
-      grid.innerHTML = laterMode
-        ? '<div class="empty-panel"><strong>No later Plays</strong><span>Forward Plays appear here when stamped.</span></div>'
-        : '';
-      if (!laterMode) playsSec.hidden = true;
-    } else {
-      playsSec.hidden = false;
-      grid.innerHTML = `<ul class="watch-list watch-list--plays" role="list">${rest.map(p => leanListItem(p, { later: laterMode })).join('')}</ul>`;
-    }
-  }
-
-  const teaserSec = document.getElementById('teaser-section');
-  const teaserGrid = document.getElementById('teaser-grid');
-  const teaserCount = document.getElementById('teaser-count');
-  const teaserNote = document.getElementById('teaser-note');
-  const watchAll = (slipData?.teaser || []).filter(p =>
-    String(p.confidence || '') === 'lower' || String(p.public_tier || '') === 'Watchlist'
-  );
-  const watch = watchAll.filter(p => laterMode ? isLaterPick(p, today) : !isLaterPick(p, today));
-  const laterN = watchAll.filter(p => isLaterPick(p, today)).length;
-  const laterBtn = document.getElementById('slate-later');
-  if (laterBtn) {
-    laterBtn.textContent = laterN ? `Later (${laterN})` : 'Later';
-    laterBtn.hidden = false;
-  }
-  if (teaserNote) {
-    teaserNote.textContent = laterMode
-      ? 'Forward slate · not Plays · not POD'
-      : 'Tracked · not Plays · not POD';
-  }
-  if (teaserSec && teaserGrid) {
-    if (watch.length) {
-      teaserSec.hidden = false;
-      teaserSec.setAttribute('aria-hidden', 'false');
-      if (teaserCount) teaserCount.textContent = String(watch.length);
-      teaserGrid.innerHTML = `<ul class="watch-list" role="list">${watch.map(p => watchListItem(p, { later: laterMode })).join('')}</ul>`;
-    } else {
-      teaserSec.hidden = false;
-      teaserSec.setAttribute('aria-hidden', 'false');
-      if (teaserCount) teaserCount.textContent = '0';
-      teaserGrid.innerHTML = laterMode
-        ? '<div class="empty-panel"><strong>No later Watchlist</strong><span>D+1 signals land here when held.</span></div>'
-        : '<div class="empty-panel"><strong>Watchlist clear</strong><span>No tracked leans for today.</span></div>';
-    }
-  }
-  renderProjections(laterMode);
-}
-
-function renderProjections(laterMode) {
   const host = document.getElementById('projections-grid');
-  const note = document.getElementById('projections-note');
-  const section = document.getElementById('projections-section');
-  if (!host || !section) return;
+  const note = document.getElementById('proj-note');
+  const count = document.getElementById('rec-count');
+  if (!host) return;
+  const laterMode = slateMode === 'later';
+  const asOf = slipData && slipData.date ? String(slipData.date) : '';
+  let rows = (slipData && slipData.projections) || [];
   if (laterMode) {
-    section.hidden = true;
+    rows = rows.filter(r => String(r.game_date || '') > asOf);
+  } else if (asOf) {
+    const same = rows.filter(r => String(r.game_date || '') === asOf);
+    rows = same.length ? same : rows;
+  }
+  if (count) count.textContent = String(rows.length);
+  if (note) {
+    note.textContent = (slipData && slipData.projections_note)
+      || 'Win probability and projected runs for each matchup. No market lines.';
+  }
+  if (!rows.length) {
+    host.innerHTML = '<div class="empty-panel"><strong>No projections</strong><span>Model slate will appear when matchups are scored.</span></div>';
     return;
   }
-  section.hidden = false;
-  loadFutures().then(d => {
-    const teams = (d && d.world_series) || [];
-    const pulled = d && d.pulled_on ? d.pulled_on : '';
-    if (note) {
-      note.textContent = pulled
-        ? `MLB ${d.season || ''} wins from the ${pulled} pull. Shown on the baseball slip. Not a Play and not a futures price.`
-        : 'MLB win projection unavailable.';
-    }
-    if (!teams.length) {
-      host.innerHTML = '<p class="empty-state">No win projection on this pull.</p>';
-      return;
-    }
-    const rows = teams.slice().sort((a, b) => Number(b.wins_p50 || 0) - Number(a.wins_p50 || 0));
-    const body = rows.map((r, i) => `<tr>
-      <td class="fut-pos">${i + 1}</td>
-      <td class="fut-team">${esc(r.name)}${r.abbr ? ` <span class="fut-abbr">${esc(r.abbr)}</span>` : ''}</td>
-      <td class="fut-div">${esc(r.division || '')}</td>
-      <td class="fut-wins">${r.wins_p50 != null ? Number(r.wins_p50).toFixed(0) : '—'}</td>
-    </tr>`).join('');
-    host.innerHTML = `<div class="fut-wrap"><table class="fut-table"><thead><tr>
-      <th>Pos</th><th>Team</th><th>Division</th><th>Wins</th>
-    </tr></thead><tbody>${body}</tbody></table></div>`;
-  });
+  host.innerHTML = rows.map(projectionCard).join('');
 }
 
 function updateRecordBar(rec) {
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-  const net = rec.net_units || 0;
-  set('bar-record', `${rec.wins || 0}-${rec.losses || 0}-${rec.pushes || 0}`);
-  set('bar-units', `${net >= 0 ? '+' : ''}${Number(net).toFixed(1)}u`);
-  set('bar-roi', `${(rec.roi || 0) >= 0 ? '+' : ''}${Number(rec.roi || 0).toFixed(1)}%`);
-  set('bar-pod', `${rec.pod_wins || 0}-${rec.pod_losses || 0}`);
+  const pushes = rec.pushes ? `-${rec.pushes}` : '';
+  set('bar-record', `${rec.wins || 0}-${rec.losses || 0}${pushes}`);
+  const acc = rec.accuracy_pct != null ? Number(rec.accuracy_pct) : (rec.accuracy != null ? Number(rec.accuracy) * 100 : null);
+  set('bar-units', acc != null && !Number.isNaN(acc) ? `${acc.toFixed(1)}%` : '—');
+  set('bar-roi', rec.brier != null ? Number(rec.brier).toFixed(3) : '—');
+  set('bar-pod', rec.log_loss != null ? Number(rec.log_loss).toFixed(3) : '—');
   set('bar-streak', rec.streak || '—');
-  const uel = document.getElementById('bar-units');
-  const rel = document.getElementById('bar-roi');
-  if (uel) uel.className = 'stat-value ' + (net >= 0 ? 'positive' : 'negative');
-  if (rel) rel.className = 'stat-value ' + ((rec.roi || 0) >= 0 ? 'positive' : 'negative');
   const scope = document.getElementById('record-scope');
   if (scope) {
-    const src = rec.source || 'INTL CORE';
-    const units = rec.units_policy || 'Flat 1u';
-    scope.textContent = `${src} · ${units} · Results Global = INTL + Domestic`;
+    const src = rec.source || 'Winter CORE';
+    const pol = rec.metrics_policy || 'Brier + accuracy';
+    scope.textContent = `${src} · ${pol}`;
   }
 }
 
@@ -782,14 +687,10 @@ function updateDateBar(slip) {
         gen = `Published ${g.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} · `;
       } catch (e) { /* ignore */ }
     }
-    const floor = (slip.policy && (slip.policy.edge_floor_label || (slip.policy.edge_floor_pp != null ? `${slip.policy.edge_floor_pp}pp` : ''))) || '3.5pp';
-    const fwd = (slip.policy && slip.policy.forward_slate === 'published') ? 'D+1 on' : 'D+1 held';
-    metaEl.textContent = `${gen}edge floor ${floor} · ${fwd} · verify lines · informational only`;
+    const n = (slip.projections || []).length;
+    metaEl.textContent = `${gen}${n} matchup projections · model only · no market lines`;
   }
-  // Dynamic OG title hint for shares
-  if (slip.pod && slip.pod[0] && slip.pod[0].side) {
-    document.title = `EyeBlackIQ · POD ${slip.pod[0].side}`;
-  }
+  document.title = 'EyeBlackIQ · Model projections';
 }
 
 async function loadDay1() {
@@ -808,7 +709,7 @@ async function loadDay1() {
 
 function fmtU(v) {
   const n = Number(v || 0);
-  return (n >= 0 ? '+' : '') + n.toFixed(2) + 'u';
+  return `${n >= 0 ? '+' : ''}${n.toFixed(2)}`;
 }
 function resultClass(res) {
   const r = (res || '').toLowerCase();
@@ -913,7 +814,7 @@ function renderResultsChart(d) {
   if (!host) return;
   const chart = d && d.chart;
   const bars = (chart && chart.bars) || [];
-  if (title) title.textContent = (chart && chart.title) || 'Season PnL by book';
+  if (title) title.textContent = (chart && chart.title) || 'Season signed score by book';
   if (!bars.length) { host.innerHTML = ''; return; }
   const maxAbs = Math.max(1, ...bars.map(b => Math.abs(Number(b.pnl_u) || 0)));
   host.innerHTML = bars.map(b => {
@@ -1050,7 +951,7 @@ function renderLeagueStandings(d, sport, leagueFilter) {
   const sumU = rows.reduce((a, r) => a + Number(r.pnl_u || 0), 0);
   host.innerHTML =
     `<div class="lg-head">${head} <span class="lg-sum">${sumW}-${sumL}${sumP ? '-' + sumP : ''} · ${fmtU(sumU)}</span></div>` +
-    `<div class="lg-row lg-row--head"><span>League</span><span>Region</span><span>W-L</span><span>Hit%</span><span>PnL</span></div>` +
+    `<div class="lg-row lg-row--head"><span>League</span><span>Region</span><span>W-L</span><span>Accuracy</span><span>Δacc</span></div>` +
     rows.map(r => {
       const hr = r.hr != null ? (Number(r.hr) * 100).toFixed(0) + '%' : '—';
       const cls = Number(r.pnl_u || 0) >= 0 ? 'pos' : 'neg';
@@ -1074,8 +975,8 @@ function renderEquityCurve(curve) {
   if (!curve || !curve.length) { wrap.hidden = true; host.innerHTML = ''; return; }
   wrap.hidden = false;
   if (title) title.textContent = resultsLeague
-    ? `Running PnL · ${resultsLeague} (Flat)`
-    : `Running PnL · ${resultsSport} (Flat)`;
+    ? `Outcomes · ${resultsLeague}`
+    : `Outcomes · ${resultsSport}`;
   const vals = curve.map(p => Number(p.cum_u || 0));
   const minV = Math.min(0, ...vals);
   const maxV = Math.max(0, ...vals);
@@ -1089,7 +990,7 @@ function renderEquityCurve(curve) {
   const last = vals[vals.length - 1] || 0;
   const zeroY = h - pad - ((0 - minV) / span) * (h - pad * 2);
   const cls = last >= 0 ? 'pos' : 'neg';
-  host.innerHTML = `<svg viewBox="0 0 ${w} ${h}" class="equity-svg" role="img" aria-label="Running PnL"><line x1="${pad}" x2="${w-pad}" y1="${zeroY}" y2="${zeroY}" class="equity-zero"/><polyline points="${pts}" class="equity-line ${cls}" fill="none"/></svg><div class="equity-end ${cls}">${fmtU(last)}</div>`;
+  host.innerHTML = `<svg viewBox="0 0 ${w} ${h}" class="equity-svg" role="img" aria-label="Outcome trail"><line x1="${pad}" x2="${w-pad}" y1="${zeroY}" y2="${zeroY}" class="equity-zero"/><polyline points="${pts}" class="equity-line ${cls}" fill="none"/></svg><div class="equity-end ${cls}">${fmtU(last)}</div>`;
 }
 
 function renderGauge(tally) {
@@ -1100,8 +1001,8 @@ function renderGauge(tally) {
   if (ring) ring.style.setProperty('--hr', hrPct != null ? String(hrPct) : '0');
   if (hrEl) hrEl.textContent = hrPct != null ? hrPct.toFixed(1) + '%' : '—';
   if (scope) scope.textContent = resultsLeague
-    ? `${resultsLeague} hit rate`
-    : (resultsSport === 'global' ? 'Global hit rate' : `${String(resultsSport).toUpperCase()} hit rate`);
+    ? `${resultsLeague} accuracy`
+    : (resultsSport === 'global' ? 'Global accuracy' : `${String(resultsSport).toUpperCase()} accuracy`);
 }
 
 function resultsScopeLabel() {
@@ -1148,31 +1049,28 @@ function recentForm(rows, key) {
 
 function syncTopRecordBar(show, recent, scopeLabel) {
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-  const net = Number(show.pnl_u || 0);
-  const hrPct = show.hr != null ? (Number(show.hr) * 100) : null;
-  const roi = show.n ? (net / Math.max(1, Number(show.n))) * 100 : 0;
+  const acc = show.hr != null ? (Number(show.hr) * 100) : null;
   set('bar-record', show.record || '—');
-  set('bar-units', fmtU(net).replace('u', '') + 'u');
-  set('bar-roi', `${roi >= 0 ? '+' : ''}${roi.toFixed(1)}%`);
+  set('bar-units', acc != null ? `${acc.toFixed(1)}%` : '—');
+  set('bar-roi', '—');
   set('bar-pod', recent.streak || '—');
   set('bar-streak', recent.l10.record || '—');
   const uel = document.getElementById('bar-units');
   const rel = document.getElementById('bar-roi');
-  if (uel) uel.className = 'stat-value ' + (net >= 0 ? 'positive' : 'negative');
-  if (rel) rel.className = 'stat-value ' + (roi >= 0 ? 'positive' : 'negative');
-  // Re-label bar when on Results: Season→Record, POD→Streak, Streak→L10
+  if (uel) uel.className = 'stat-value' + (acc != null && acc >= 50 ? ' positive' : (acc != null ? ' negative' : ''));
+  if (rel) rel.className = 'stat-value';
   const labels = document.querySelectorAll('#record-bar-content .record-stat .stat-label');
   if (labels && labels.length >= 5 && activeTab === 'RESULTS') {
-    labels[0].textContent = 'Record';
-    labels[1].textContent = 'Net';
-    labels[2].textContent = 'u/bet';
+    labels[0].textContent = 'Outcomes';
+    labels[1].textContent = 'Accuracy';
+    labels[2].textContent = 'Brier';
     labels[3].textContent = 'Streak';
     labels[4].textContent = 'L10';
   }
   const scope = document.getElementById('record-scope');
   if (scope) {
-    scope.textContent = `Results · ${scopeLabel} · Flat 1u` +
-      (hrPct != null ? ` · ${hrPct.toFixed(1)}%` : '');
+    scope.textContent = `Results · ${scopeLabel} · selected-side outcomes` +
+      (acc != null ? ` · ${acc.toFixed(1)}%` : '');
   }
 }
 
@@ -1182,8 +1080,9 @@ function renderTopline(show, recent, scopeLabel) {
   set('rc-topline-record', show.record || '—');
   const pnlEl = document.getElementById('rc-topline-pnl');
   if (pnlEl) {
-    pnlEl.textContent = fmtU(show.pnl_u);
-    pnlEl.className = 'res-topline-pnl ' + ((show.pnl_u || 0) >= 0 ? 'pos' : 'neg');
+    const acc = show.hr != null ? (Number(show.hr) * 100) : null;
+    pnlEl.textContent = acc != null ? `${acc.toFixed(1)}% acc` : '—';
+    pnlEl.className = 'res-topline-pnl ' + (acc != null && acc >= 50 ? 'pos' : 'neg');
   }
   const l10 = recent.l10;
   set('rc-recent-l10', l10.record || '—');
@@ -1195,8 +1094,42 @@ function renderTopline(show, recent, scopeLabel) {
   if (boardTitle) boardTitle.textContent = scopeLabel + ' RECORD';
 }
 
+function renderScoreBuckets(d, sport) {
+  const host = document.getElementById('score-bucket-grid');
+  if (!host) return;
+  const scores = (d && d.book_scores) || null;
+  if (!scores) { host.innerHTML = ''; return; }
+  let block = null;
+  const sp = String(sport || 'global').toLowerCase();
+  if (sp === 'winter' || sp === 'mlb' || sp === 'ncaa') block = (scores.books || {})[sp];
+  else if (sp === 'global') block = scores.global;
+  else if (sp === 'intl') block = (scores.books || {}).winter;
+  else if (sp === 'domestic') block = (scores.books || {}).mlb;
+  if (!block) { host.innerHTML = '<p class="section-note">Probability scores unavailable for this book.</p>'; return; }
+  const all = block.all || {};
+  const buckets = block.by_bucket || {};
+  const cards = [];
+  const fmtAcc = (x) => (x == null || Number.isNaN(Number(x))) ? '—' : `${Number(x).toFixed(1)}%`;
+  const fmtBrier = (x) => (x == null || Number.isNaN(Number(x))) ? '—' : Number(x).toFixed(3);
+  const nOf = (b) => (b && (b.n_scored != null ? b.n_scored : b.n)) || 0;
+  const label = (block.label || sp || 'all').toString().toUpperCase();
+  cards.push(`<div class="score-bucket-card"><div class="k">${esc(label)} · all</div><div class="v">${fmtAcc(all.accuracy_pct)}</div><div class="s">Brier ${fmtBrier(all.brier)} · n ${nOf(all)} · ${esc(all.outcomes || '')}</div></div>`);
+  for (const key of ['WP','TOTAL','PROP','SPREAD','OTHER']) {
+    const b = buckets[key];
+    if (!b) continue;
+    cards.push(`<div class="score-bucket-card"><div class="k">${esc(key)}</div><div class="v">${fmtAcc(b.accuracy_pct)}</div><div class="s">Brier ${fmtBrier(b.brier)} · n ${nOf(b)} · ${esc(b.outcomes || '')}</div></div>`);
+  }
+  const lg = block.by_league || {};
+  const lgBits = Object.keys(lg).map(k => {
+    const x = lg[k] || {};
+    return `<span class="pill score-lg-pill">${esc(k)} ${fmtAcc(x.accuracy_pct)} · n ${nOf(x)}</span>`;
+  }).join('');
+  host.innerHTML = cards.join('') + (lgBits ? `<div class="score-league-row">${lgBits}</div>` : '');
+}
+
 function renderResults() {
   const d = day1Data;
+  renderScoreBuckets(d, resultsSport);
   const list = document.getElementById('results-list');
   const badge = document.getElementById('results-pod-badge');
   const note = document.getElementById('results-note');
@@ -1209,7 +1142,7 @@ function renderResults() {
   const rows = rowsForSport(d, resultsSport, resultsLeague);
   const tally = tallyRows(rows, key);
   const season = seasonForSport(d, resultsSport);
-  // Flat Record SoT when no league filter; else L50/filter tally
+  // Season outcomes when no league filter; else L50/filter tally
   const useSeason = !resultsLeague && season && season.n;
   let show = useSeason ? {
     correct: season.correct || 0,
@@ -1251,12 +1184,12 @@ function renderResults() {
   const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
   set('rc-record', show.record);
   set('rc-hr', show.hr != null ? ((show.hr) * 100).toFixed(1) + '%' : '—');
-  set('rc-pnl', fmtU(show.pnl_u));
+  set('rc-pnl', show.hr != null ? (Number(show.hr) * 100).toFixed(1) + '%' : '—');
   set('rc-l50n', String(rows.length));
   const pnlEl = document.getElementById('rc-pnl');
   if (pnlEl) pnlEl.className = 'rv ' + ((show.pnl_u || 0) >= 0 ? 'positive' : 'negative');
   const pnlLab = document.getElementById('rc-pnl-label');
-  if (pnlLab) pnlLab.textContent = scopeLabel + ' PnL (Flat)';
+  if (pnlLab) pnlLab.textContent = scopeLabel + ' accuracy';
 
   if (note) {
     const arch = (d[resultsSport] && d[resultsSport].status === 'ARCHIVE') ? 'ARCHIVE' : '';
@@ -1318,7 +1251,7 @@ function marketOddsCard(row) {
       <div class="market-grid market-grid--2" aria-label="Live Kalshi mid vs Fair">
         <div class="market-cell market-cell--live"><span class="mk">Live · Kalshi</span><span class="mv">${liveAm}</span><span class="ms">${fmtPct(livePct)}</span></div>
         <div class="market-cell market-cell--fair"><span class="mk">Fair</span><span class="mv">${fairAm}</span><span class="ms">${fmtPct(fairPct)}</span></div>
-        <div class="market-cell"><span class="mk">Fair−Live</span><span class="mv ${gapCls}">${esc(gapTxt)}</span><span class="ms">edge pp</span></div>
+        <div class="market-cell"><span class="mk">Fair−Live</span><span class="mv ${gapCls}">${esc(gapTxt)}</span><span class="ms">model−market pp</span></div>
       </div>
       ${row.kalshi_note ? `<div class="market-src muted">${esc(row.kalshi_note)}</div>` : ''}
       <div class="market-src muted">Source · Kalshi mid${row.kalshi_ticker ? ` · ${esc(row.kalshi_ticker)}` : ''}</div>
@@ -1336,7 +1269,7 @@ function marketOddsCard(row) {
       <div class="market-cell market-cell--live"><span class="mk">Live</span><span class="mv">${liveAm}</span><span class="ms">${fmtPct(livePct)}</span></div>
       <div class="market-cell market-cell--fair"><span class="mk">Fair</span><span class="mv">${fairAm}</span><span class="ms">${fmtPct(fairPct)}</span></div>
       ${showKalshi ? `<div class="market-cell market-cell--kalshi"><span class="mk">Kalshi</span><span class="mv">${fmtAm(row.kalshi_am) || '—'}</span><span class="ms">${fmtPct(row.kalshi_implied_pct)}</span></div>` : ''}
-      <div class="market-cell"><span class="mk">Fair−Live</span><span class="mv ${gapCls}">${esc(gapTxt)}</span><span class="ms">edge pp</span></div>
+      <div class="market-cell"><span class="mk">Fair−Live</span><span class="mv ${gapCls}">${esc(gapTxt)}</span><span class="ms">model−market pp</span></div>
     </div>
     ${row.kalshi_note ? `<div class="market-src muted">${esc(row.kalshi_note)}</div>` : ''}
     <div class="market-src muted">Source · ${esc(row.price_source || 'book')}${row.kalshi_ticker ? ` · ${esc(row.kalshi_ticker)}` : ''}</div>
@@ -1404,21 +1337,17 @@ function futuresTable(rows, { showDivision = false } = {}) {
   if (!rows || !rows.length) return '<p class="empty-state">No rows.</p>';
   const head = `<thead><tr>
     <th>Pos</th><th>Team</th>${showDivision ? '<th>Division</th>' : ''}
-    <th>Fair</th><th>Live</th><th>Fair−Live</th>
+    <th>Model %</th><th>Proj wins</th>
   </tr></thead>`;
   const body = rows.map((r, i) => {
-    const fair = `${futAm(r)} <span class="fut-sub">${futCents(r.fair_cents)}</span>`;
-    const live = r.quoted
-      ? `${futLiveAm(r)} <span class="fut-sub">${futCents(r.live_mid_cents)}</span>`
-      : '<span class="fut-unlisted">not listed</span>';
-    const gapCls = r.fair_minus_live_mid_cents == null ? '' : (Number(r.fair_minus_live_mid_cents) >= 0 ? 'pos' : 'neg');
+    const pct = r.fair_pct != null ? `${Number(r.fair_pct).toFixed(1)}%` : '—';
+    const wins = r.wins_p50 != null ? Number(r.wins_p50).toFixed(0) : '—';
     return `<tr>
       <td class="fut-pos">${i + 1}</td>
       <td class="fut-team">${esc(r.name)}${r.abbr ? ` <span class="fut-abbr">${esc(r.abbr)}</span>` : ''}</td>
       ${showDivision ? `<td class="fut-div">${esc(r.division || '')}</td>` : ''}
-      <td class="fut-fair">${fair}</td>
-      <td class="fut-live">${live}</td>
-      <td class="fut-gap ${gapCls}">${futGap(r)}</td>
+      <td class="fut-fair">${pct}</td>
+      <td class="fut-wins">${wins}</td>
     </tr>`;
   }).join('');
   return `<div class="fut-wrap"><table class="fut-table">${head}<tbody>${body}</tbody></table></div>`;
@@ -1467,7 +1396,6 @@ function renderFutures() {
 
 function showTab(tab, { fromUser = false } = {}) {
   if (tab === 'RESULTS') activeTab = 'RESULTS';
-  else if (tab === 'MARKETS') activeTab = 'MARKETS';
   else if (tab === 'FUTURES') activeTab = 'FUTURES';
   else activeTab = 'PICKS';
   document.querySelectorAll('.nav-tab').forEach(b => {
@@ -1492,12 +1420,6 @@ function showTab(tab, { fromUser = false } = {}) {
       const el = document.getElementById('results-list');
       if (el) el.innerHTML = '<li class="empty-state">Results load error</li>';
     });
-  } else if (activeTab === 'MARKETS') {
-    if (picks) picks.hidden = true;
-    if (results) results.hidden = true;
-    if (futures) futures.hidden = true;
-    if (markets) markets.hidden = false;
-    renderMarkets();
   } else if (activeTab === 'FUTURES') {
     if (picks) picks.hidden = true;
     if (results) results.hidden = true;
@@ -1512,10 +1434,10 @@ function showTab(tab, { fromUser = false } = {}) {
     // Restore Picks-mode record bar labels
     const labels = document.querySelectorAll('#record-bar-content .record-stat .stat-label');
     if (labels && labels.length >= 5) {
-      labels[0].textContent = 'Season';
-      labels[1].textContent = 'Net';
-      labels[2].textContent = 'ROI';
-      labels[3].textContent = 'POD';
+      labels[0].textContent = 'Outcomes';
+      labels[1].textContent = 'Accuracy';
+      labels[2].textContent = 'Brier';
+      labels[3].textContent = 'Log-loss';
       labels[4].textContent = 'Streak';
     }
     renderPicks();
@@ -1526,7 +1448,6 @@ document.querySelectorAll('.nav-tab').forEach(btn => {
   btn.addEventListener('click', () => showTab(btn.dataset.tab, { fromUser: true }));
 });
 document.getElementById('footer-picks')?.addEventListener('click', () => showTab('PICKS', { fromUser: true }));
-document.getElementById('footer-markets')?.addEventListener('click', () => showTab('MARKETS', { fromUser: true }));
 document.getElementById('footer-futures')?.addEventListener('click', () => showTab('FUTURES', { fromUser: true }));
 document.getElementById('footer-results')?.addEventListener('click', () => showTab('RESULTS', { fromUser: true }));
 document.querySelectorAll('#futures-board-tabs .chip').forEach(btn => {
