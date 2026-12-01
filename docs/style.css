@@ -1019,3 +1019,32 @@ footer { background: var(--surface); border-top: 1px solid var(--border); paddin
   .lg-row { grid-template-columns: 1fr 0.6fr 0.7fr 0.5fr 0.8fr; font-size: 12px; }
   .market-grid { grid-template-columns: 1fr 1fr; }
 }
+
+
+/* Results forecast polish */
+.score-bucket-card--hero {
+  border-color: #3A4352;
+  background: linear-gradient(180deg, #1A2030, #181C22);
+}
+.score-row-label {
+  display:block; width:100%; margin: 2px 0 6px;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #9AA3AF;
+}
+.score-market-row, .score-league-row {
+  grid-column: 1 / -1; margin-top: 6px;
+}
+.score-mkt-pill, .score-lg-pill {
+  display:inline-block; margin:4px 6px 0 0; padding:4px 10px; border-radius:999px;
+  background:#1A2030; color:#D6E4FF; font-size:11px; font-weight:600;
+  border: 1px solid #2A2F38;
+}
+.score-mkt-pill strong { color: #F2F4F7; margin-right: 4px; }
+.results-item--forecast .watch-side {
+  font-size: 16px; font-weight: 600; color: #E8EDF5;
+}
+.results-item--forecast .watch-odds-k {
+  color: #9AA3AF; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; margin-right: 4px;
+}
+.proj-col--score { border-color: #3A6A88; }
+.results-section .section-note { color: #9AA3AF; }

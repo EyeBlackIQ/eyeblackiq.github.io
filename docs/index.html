@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://eyeblackiq.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20261201-fluent">
+<link rel="stylesheet" href="style.css?v=20261201-forecast">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,7 +75,7 @@
         Model projections
         <span class="count-badge" id="rec-count">0</span>
       </h2>
-      <p class="section-note" id="proj-note">Win probability, run µ, and O/U model projection for each matchup. No market lines.</p>
+      <p class="section-note" id="proj-note">Win probability and score projection (run µ) for each matchup. Forecast view only.</p>
       <div class="picks-list" id="projections-grid">
         <p class="empty-state">Loading…</p>
       </div>
@@ -108,7 +108,7 @@
   <section id="results-section" class="results-section" role="tabpanel" aria-labelledby="nav-results" hidden>
     <div class="results-head">
       <h2 class="section-title">Results <span class="pod-badge" id="results-pod-badge">Model</span></h2>
-      <p class="section-note" id="results-sub">Global = INTL + Domestic · model probability scores · click a league to filter</p>
+      <p class="section-note" id="results-sub">Forecast scores · Brier / accuracy by book, bucket, and market · click a league to filter</p>
     </div>
 
     <div class="res-topline" id="results-topline" aria-label="Total record">
@@ -145,7 +145,7 @@
 
     <!-- A · Scoreboard -->
     <div class="res-board" id="results-board" aria-label="Global scoreboard">
-      <div class="res-board-title">GLOBAL RECORD</div>
+      <div class="res-board-title">GLOBAL FORECAST</div>
       <div class="res-board-global" id="rc-board-global">—</div>
       <div class="res-regions" id="results-regions"></div>
       <div class="res-tiles" id="results-tiles" role="group" aria-label="Leagues"></div>
@@ -531,52 +531,37 @@ function isLaterPick(p, today) {
 }
 
 function resultsListItem(r, key) {
-  const pv = Number(r[key] != null ? r[key] : r.pnl_u || 0);
-  const cls = pv > 0 ? 'pos' : (pv < 0 ? 'neg' : '');
-  const bet = String(r.bet || '');
-  const tone = ouTone(bet);
-  const odds = fmtAm(r.odds) || (r.odds != null && r.odds !== '' ? esc(r.odds) : '—');
-  const note = String(r.note || '').trim();
-  const tag = String(r.outcome_tag || '').trim();
-  const closeLoss = !!r.close_loss || /CLOSE LOSS/i.test(tag) || /CLOSE LOSS/i.test(note);
-  const closeWin = !!r.close_win || /CLOSE WIN/i.test(tag);
-  const ctx = shortBlurb(note, 140);
+  // Forecast tape only — no odds / units / signed PnL on the public site.
+  const bet = String(r.bet || r.side || '').trim();
+  const mkt = String(r.market || '').toUpperCase();
+  const model = (r.model_pct != null && r.model_pct !== '') ? Number(r.model_pct)
+    : (r.model != null && r.model !== '' ? Number(r.model) : null);
+  const modelTxt = (model != null && !Number.isNaN(model))
+    ? ((model <= 1.0 ? model * 100 : model).toFixed(1) + '%')
+    : '—';
+  const res = String(r.result || '').toLowerCase();
+  const resLabel = res === 'correct' || res === 'hit' || res === 'win' ? 'Hit'
+    : (res === 'wrong' || res === 'miss' || res === 'loss' ? 'Miss'
+      : (res === 'push' ? 'Push' : (r.result || '—')));
+  const resCls = resultClass(r.result);
   const when = fmtWhen(r);
   const bits = [];
   if (when) bits.push(`<span class="watch-time">${esc(when)}</span>`);
   else if (r.date) bits.push(`<span class="watch-time">${esc(r.date)}</span>`);
   if (r.league) bits.push(`<span class="watch-lg">${esc(r.league)}</span>`);
-  if (r.market) bits.push(`<span class="watch-hit">${esc(r.market)}</span>`);
-  if (r.actual != null && r.actual !== '') bits.push(`<span class="watch-proj">${esc(r.actual)}</span>`);
-  if (closeLoss) bits.push(`<span class="outcome-tag outcome-tag--close-loss">CLOSE LOSS</span>`);
-  else if (closeWin) bits.push(`<span class="outcome-tag outcome-tag--close-win">CLOSE WIN</span>`);
-  else if (tag) bits.push(`<span class="outcome-tag">${esc(tag)}</span>`);
-  const specRows = [];
-  specRows.push(`<div class="spec-row"><span class="spec-k">Market</span><span class="spec-v">${odds}</span></div>`);
-  if (r.book) specRows.push(`<div class="spec-row"><span class="spec-k">Book</span><span class="spec-v">${esc(r.book)}</span></div>`);
-  if (r.actual != null && r.actual !== '') {
-    specRows.push(`<div class="spec-row"><span class="spec-k">Score</span><span class="spec-v">${esc(r.actual)}</span></div>`);
-  }
-  if (r.cover_margin_runs != null && r.cover_margin_runs !== '') {
-    specRows.push(`<div class="spec-row"><span class="spec-k">Cover</span><span class="spec-v">${esc(Number(r.cover_margin_runs).toFixed(1))}</span></div>`);
-  }
-  specRows.push(`<div class="spec-row"><span class="spec-k">Signed</span><span class="spec-v ${cls}">${fmtU(pv)}</span></div>`);
-  if (note) specRows.push(`<p class="spec-blurb">${esc(note)}</p>`);
+  if (mkt) bits.push(`<span class="watch-hit">${esc(mkt)}</span>`);
+  if (r.actual != null && r.actual !== '') bits.push(`<span class="watch-proj">Final ${esc(r.actual)}</span>`);
+  const game = esc(r.game || r.matchup || bet || '—');
   return `
-  <li class="watch-item results-item ${cls}${tone ? ' pick--' + tone : ''}${closeLoss ? ' results-item--close-loss' : ''}">
+  <li class="watch-item results-item results-item--forecast">
     <div class="watch-main">
-      <span class="watch-side">${esc(bet) || '—'}</span>
-      <span class="watch-odds" aria-label="American odds">
-        <span class="watch-live">${odds}</span>
-        <span class="watch-result ${resultClass(r.result)}">${esc(r.result) || '—'}</span>
+      <span class="watch-side">${game}</span>
+      <span class="watch-odds" aria-label="Model probability and outcome">
+        <span class="watch-live"><span class="watch-odds-k">Model</span> ${modelTxt}</span>
+        <span class="watch-result ${resCls}">${esc(resLabel)}</span>
       </span>
     </div>
     ${bits.length ? `<div class="watch-sub">${bits.join('<span class="watch-dot" aria-hidden="true">·</span>')}</div>` : ''}
-    ${ctx ? `<p class="watch-ctx">${esc(ctx)}</p>` : ''}
-    <details class="spec-drop">
-      <summary>Specs</summary>
-      <div class="spec-body">${specRows.join('')}</div>
-    </details>
   </li>`;
 }
 
@@ -596,8 +581,9 @@ function formatTipClock(raw) {
 function formatMatchupTip(p) {
   const clock = formatTipClock(p.first_pitch);
   const tz = (p.first_pitch_tz || '').trim();
-  if (clock && tz) return `${clock} ${tz}`;
-  if (clock) return clock;
+  // first_pitch is league-local clock; label as local + zone for clarity
+  if (clock && tz) return `${clock} local (${tz})`;
+  if (clock) return `${clock} local`;
   return '';
 }
 
@@ -623,10 +609,6 @@ function projectionCard(p) {
   const ph = p.proj_home != null ? Number(p.proj_home).toFixed(1) : '—';
   const tot = p.proj_total != null ? Number(p.proj_total).toFixed(1) : '—';
   const conf = p.confidence != null ? Number(p.confidence).toFixed(0) : null;
-  const ouSide = p.ou_side || (p.ou_dir && p.ou_line != null ? `${p.ou_dir} ${p.ou_line}` : null);
-  const ouPct = p.ou_model_pct != null ? Number(p.ou_model_pct).toFixed(1) : null;
-  const ouDir = String(p.ou_dir || (ouSide || '')).toUpperCase();
-  const ouTone = ouDir.startsWith('UNDER') ? 'under' : (ouDir.startsWith('OVER') ? 'over' : '');
 
   let fav = 'EVEN';
   let favCls = 'proj-fav--even';
@@ -656,12 +638,6 @@ function projectionCard(p) {
     spHtml = `<div class="proj-sp proj-sp--pending"><span class="proj-sp-k">Starting pitchers</span><span class="proj-sp-v">Pending</span></div>`;
   }
 
-  const ouMain = ouSide ? esc(String(ouSide).toUpperCase()) : '—';
-  const ouSub = [
-    tot !== '—' ? `µ ${tot}` : null,
-    ouPct != null ? `${ouPct}%` : null,
-  ].filter(Boolean).join(' · ') || 'Model total';
-
   return `<article class="pick-card projection-card">
     <div class="pick-head">
       <span class="pick-league">${lg}</span>
@@ -679,11 +655,7 @@ function projectionCard(p) {
     <div class="proj-grid">
       <div class="proj-col"><div class="proj-k">WP away</div><div class="proj-v">${wa}%</div><div class="proj-sub">${away}</div></div>
       <div class="proj-col"><div class="proj-k">WP home</div><div class="proj-v">${wh}%</div><div class="proj-sub">${home}</div></div>
-      <div class="proj-col proj-col--ou ${ouTone ? 'proj-col--' + ouTone : ''}"><div class="proj-k">O/U model</div><div class="proj-v">${ouMain}</div><div class="proj-sub">${esc(ouSub)}</div></div>
-    </div>
-    <div class="proj-runs-row">
-      <span><strong>Runs</strong> ${pa} – ${ph}</span>
-      <span class="proj-runs-mu">Total µ ${tot}</span>
+      <div class="proj-col proj-col--score"><div class="proj-k">Score projection</div><div class="proj-v">${tot}</div><div class="proj-sub">${pa} – ${ph}</div></div>
     </div>
     ${spHtml}
   </article>`;
@@ -706,7 +678,7 @@ function renderPicks() {
   if (count) count.textContent = String(rows.length);
   if (note) {
     note.textContent = (slipData && slipData.projections_note)
-      || 'Win probability, run µ, and O/U model projection for each matchup. No market lines.';
+      || 'Win probability and score projection (run µ) for each matchup. Forecast view only.';
   }
   if (!rows.length) {
     host.innerHTML = '<div class="empty-panel"><strong>No projections</strong><span>Model slate will appear when matchups are scored.</span></div>';
@@ -1159,7 +1131,7 @@ function renderTopline(show, recent, scopeLabel) {
   set('rc-recent-streak', recent.streak || '—');
   set('rc-recent-hr', show.hr != null ? ((show.hr) * 100).toFixed(1) + '%' : '—');
   const boardTitle = document.querySelector('#results-board .res-board-title');
-  if (boardTitle) boardTitle.textContent = scopeLabel + ' RECORD';
+  if (boardTitle) boardTitle.textContent = scopeLabel + ' FORECAST';
 }
 
 function renderScoreBuckets(d, sport) {
@@ -1176,23 +1148,32 @@ function renderScoreBuckets(d, sport) {
   if (!block) { host.innerHTML = '<p class="section-note">Probability scores unavailable for this book.</p>'; return; }
   const all = block.all || {};
   const buckets = block.by_bucket || {};
+  const markets = block.by_market || {};
   const cards = [];
   const fmtAcc = (x) => (x == null || Number.isNaN(Number(x))) ? '—' : `${Number(x).toFixed(1)}%`;
   const fmtBrier = (x) => (x == null || Number.isNaN(Number(x))) ? '—' : Number(x).toFixed(3);
+  const fmtLL = (x) => (x == null || Number.isNaN(Number(x))) ? '—' : Number(x).toFixed(3);
   const nOf = (b) => (b && (b.n_scored != null ? b.n_scored : b.n)) || 0;
   const label = (block.label || sp || 'all').toString().toUpperCase();
-  cards.push(`<div class="score-bucket-card"><div class="k">${esc(label)} · all</div><div class="v">${fmtAcc(all.accuracy_pct)}</div><div class="s">Brier ${fmtBrier(all.brier)} · n ${nOf(all)} · ${esc(all.outcomes || '')}</div></div>`);
+  cards.push(`<div class="score-bucket-card score-bucket-card--hero"><div class="k">${esc(label)} · all</div><div class="v">${fmtAcc(all.accuracy_pct)}</div><div class="s">Brier ${fmtBrier(all.brier)} · LogLoss ${fmtLL(all.log_loss)} · n ${nOf(all)}</div><div class="s">${esc(all.outcomes || '')}</div></div>`);
   for (const key of ['WP','TOTAL','PROP','SPREAD','OTHER']) {
     const b = buckets[key];
     if (!b) continue;
     cards.push(`<div class="score-bucket-card"><div class="k">${esc(key)}</div><div class="v">${fmtAcc(b.accuracy_pct)}</div><div class="s">Brier ${fmtBrier(b.brier)} · n ${nOf(b)} · ${esc(b.outcomes || '')}</div></div>`);
   }
+  const mktOrder = Object.keys(markets).sort((a, b) => nOf(markets[b]) - nOf(markets[a]));
+  const mktBits = mktOrder.map(k => {
+    const x = markets[k] || {};
+    return `<span class="pill score-mkt-pill"><strong>${esc(k)}</strong> ${fmtAcc(x.accuracy_pct)} · Brier ${fmtBrier(x.brier)} · n ${nOf(x)}</span>`;
+  }).join('');
   const lg = block.by_league || {};
   const lgBits = Object.keys(lg).map(k => {
     const x = lg[k] || {};
-    return `<span class="pill score-lg-pill">${esc(k)} ${fmtAcc(x.accuracy_pct)} · n ${nOf(x)}</span>`;
+    return `<span class="pill score-lg-pill">${esc(k)} ${fmtAcc(x.accuracy_pct)} · Brier ${fmtBrier(x.brier)} · n ${nOf(x)}</span>`;
   }).join('');
-  host.innerHTML = cards.join('') + (lgBits ? `<div class="score-league-row">${lgBits}</div>` : '');
+  host.innerHTML = cards.join('')
+    + (mktBits ? `<div class="score-market-row"><div class="score-row-label">By market</div>${mktBits}</div>` : '')
+    + (lgBits ? `<div class="score-league-row"><div class="score-row-label">By league</div>${lgBits}</div>` : '');
 }
 
 function renderResults() {
@@ -1252,12 +1233,27 @@ function renderResults() {
   const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
   set('rc-record', show.record);
   set('rc-hr', show.hr != null ? ((show.hr) * 100).toFixed(1) + '%' : '—');
-  set('rc-pnl', show.hr != null ? (Number(show.hr) * 100).toFixed(1) + '%' : '—');
+  const scoreBlock = (() => {
+    const bs = d.book_scores || {};
+    const sp = String(resultsSport || 'global').toLowerCase();
+    if (sp === 'winter' || sp === 'mlb' || sp === 'ncaa') return (bs.books || {})[sp] || null;
+    if (sp === 'intl') return (bs.books || {}).winter || null;
+    if (sp === 'domestic') return (bs.books || {}).mlb || null;
+    return bs.global || null;
+  })();
+  const brierVal = scoreBlock && scoreBlock.all ? scoreBlock.all.brier : null;
+  const llVal = scoreBlock && scoreBlock.all ? scoreBlock.all.log_loss : null;
+  set('rc-pnl', brierVal != null ? Number(brierVal).toFixed(3) : '—');
   set('rc-l50n', String(rows.length));
   const pnlEl = document.getElementById('rc-pnl');
-  if (pnlEl) pnlEl.className = 'rv ' + ((show.hr != null && show.hr >= 0.5) ? 'positive' : 'negative');
+  if (pnlEl) pnlEl.className = 'rv';
   const pnlLab = document.getElementById('rc-pnl-label');
-  if (pnlLab) pnlLab.textContent = scopeLabel + ' accuracy';
+  if (pnlLab) pnlLab.textContent = 'Brier';
+  const l50lab = document.getElementById('rc-l50n-label');
+  if (l50lab) {
+    l50lab.innerHTML = `n <span id="rc-l50n">${rows.length}</span> · Acc <span id="rc-hr">${show.hr != null ? ((show.hr) * 100).toFixed(1) + '%' : '—'}</span>`
+      + (llVal != null ? ` · LL ${Number(llVal).toFixed(3)}` : '');
+  }
 
   if (note) {
     const arch = (d[resultsSport] && d[resultsSport].status === 'ARCHIVE') ? 'ARCHIVE' : '';
@@ -1272,7 +1268,7 @@ function renderResults() {
   }
   if (!list) return;
   if (!rows.length) {
-    list.innerHTML = '<li class="empty-state">No L50 rows for this filter.</li>';
+    list.innerHTML = '<li class="empty-state">No graded forecast rows for this filter.</li>';
     return;
   }
   list.innerHTML = rows.map(r => resultsListItem(r, key)).join('');
