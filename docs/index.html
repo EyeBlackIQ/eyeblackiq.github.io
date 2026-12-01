@@ -93,6 +93,12 @@
       <p class="section-note" id="teaser-note">Tracked · not Plays · not POD</p>
       <div class="picks-list picks-list--watch" id="teaser-grid"></div>
     </section>
+
+    <section class="picks-section" id="projections-section" aria-labelledby="projections-heading">
+      <h2 class="section-title" id="projections-heading">Projections</h2>
+      <p class="section-note" id="projections-note">MLB win projection. Not a Play. Not a futures price.</p>
+      <div id="projections-grid"><p class="empty-state">Loading…</p></div>
+    </section>
   </section>
 
   <section id="markets-panel" role="tabpanel" aria-labelledby="nav-markets" hidden>
@@ -699,6 +705,42 @@ function renderPicks() {
         : '<div class="empty-panel"><strong>Watchlist clear</strong><span>No tracked leans for today.</span></div>';
     }
   }
+  renderProjections(laterMode);
+}
+
+function renderProjections(laterMode) {
+  const host = document.getElementById('projections-grid');
+  const note = document.getElementById('projections-note');
+  const section = document.getElementById('projections-section');
+  if (!host || !section) return;
+  if (laterMode) {
+    section.hidden = true;
+    return;
+  }
+  section.hidden = false;
+  loadFutures().then(d => {
+    const teams = (d && d.world_series) || [];
+    const pulled = d && d.pulled_on ? d.pulled_on : '';
+    if (note) {
+      note.textContent = pulled
+        ? `MLB ${d.season || ''} wins from the ${pulled} pull. Shown on the baseball slip. Not a Play and not a futures price.`
+        : 'MLB win projection unavailable.';
+    }
+    if (!teams.length) {
+      host.innerHTML = '<p class="empty-state">No win projection on this pull.</p>';
+      return;
+    }
+    const rows = teams.slice().sort((a, b) => Number(b.wins_p50 || 0) - Number(a.wins_p50 || 0));
+    const body = rows.map((r, i) => `<tr>
+      <td class="fut-pos">${i + 1}</td>
+      <td class="fut-team">${esc(r.name)}${r.abbr ? ` <span class="fut-abbr">${esc(r.abbr)}</span>` : ''}</td>
+      <td class="fut-div">${esc(r.division || '')}</td>
+      <td class="fut-wins">${r.wins_p50 != null ? Number(r.wins_p50).toFixed(0) : '—'}</td>
+    </tr>`).join('');
+    host.innerHTML = `<div class="fut-wrap"><table class="fut-table"><thead><tr>
+      <th>Pos</th><th>Team</th><th>Division</th><th>Wins</th>
+    </tr></thead><tbody>${body}</tbody></table></div>`;
+  });
 }
 
 function updateRecordBar(rec) {
@@ -1362,7 +1404,7 @@ function futuresTable(rows, { showDivision = false } = {}) {
   if (!rows || !rows.length) return '<p class="empty-state">No rows.</p>';
   const head = `<thead><tr>
     <th>Pos</th><th>Team</th>${showDivision ? '<th>Division</th>' : ''}
-    <th>Fair</th><th>Live</th><th>Fair−Live</th><th>Wins</th>
+    <th>Fair</th><th>Live</th><th>Fair−Live</th>
   </tr></thead>`;
   const body = rows.map((r, i) => {
     const fair = `${futAm(r)} <span class="fut-sub">${futCents(r.fair_cents)}</span>`;
@@ -1377,7 +1419,6 @@ function futuresTable(rows, { showDivision = false } = {}) {
       <td class="fut-fair">${fair}</td>
       <td class="fut-live">${live}</td>
       <td class="fut-gap ${gapCls}">${futGap(r)}</td>
-      <td class="fut-wins">${r.wins_p50 != null ? Number(r.wins_p50).toFixed(0) : '—'}</td>
     </tr>`;
   }).join('');
   return `<div class="fut-wrap"><table class="fut-table">${head}<tbody>${body}</tbody></table></div>`;
