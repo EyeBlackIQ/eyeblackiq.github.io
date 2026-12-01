@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://eyeblackiq.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20261201-classic">
+<link rel="stylesheet" href="style.css?v=20261201-ab">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -628,19 +628,20 @@ function projectionCard(p) {
     ? `<span class="pick-time">${esc(tip)}</span>`
     : `<span class="pick-time pick-time--missing">Tip TBD</span>`;
 
-  let spHtml;
-  if (spa || sph) {
-    const badge = spConfirmed ? '<span class="sp-badge">Confirmed</span>' : '<span class="sp-badge sp-badge--proj">Listed</span>';
-    spHtml = `<div class="proj-sp">
-      <div class="proj-sp-col"><span class="proj-sp-k">Away SP</span><span class="proj-sp-v">${esc(spa || 'Pending')}</span></div>
-      <div class="proj-sp-col"><span class="proj-sp-k">Home SP</span><span class="proj-sp-v">${esc(sph || 'Pending')}</span></div>
-      ${badge}
-    </div>`;
-  } else {
-    spHtml = `<div class="proj-sp proj-sp--pending"><span class="proj-sp-k">Starting pitchers</span><span class="proj-sp-v">Pending</span></div>`;
-  }
+  const spLeft = (spa || sph)
+    ? `${esc(spa || 'Pending')} <span class="proj-at">vs</span> ${esc(sph || 'Pending')}`
+    : 'SP pending';
+  const spTag = (spa || sph)
+    ? (spConfirmed ? '<span class="sp-badge">Confirmed</span>' : '<span class="sp-badge sp-badge--proj">Listed</span>')
+    : '';
+  const modelBits = [
+    `WP ${wa}–${wh}`,
+    tot !== '—' ? `µ ${tot}` : null,
+    (pa !== '—' && ph !== '—') ? `${pa}/${ph}` : null,
+    conf != null ? `Conf ${conf}` : null,
+  ].filter(Boolean).join(' · ');
 
-  return `<article class="pick-card projection-card">
+  return `<article class="pick-card projection-card projection-card--ab">
     <div class="pick-head">
       <span class="pick-league">${lg}</span>
       ${tipHtml}
@@ -659,7 +660,17 @@ function projectionCard(p) {
       <div class="proj-col"><div class="proj-k">WP home</div><div class="proj-v">${wh}%</div><div class="proj-sub">${home}</div></div>
       <div class="proj-col proj-col--score"><div class="proj-k">Score projection</div><div class="proj-v">${tot}</div><div class="proj-sub">${pa} – ${ph}</div></div>
     </div>
-    ${spHtml}
+    <div class="proj-mini-banner">
+      <div class="proj-mini-left">
+        <span class="proj-mini-k">SP</span>
+        <span class="proj-mini-v">${spLeft}</span>
+        ${spTag}
+      </div>
+      <div class="proj-mini-right">
+        <span class="proj-mini-k">Model</span>
+        <span class="proj-mini-v">${esc(modelBits)}</span>
+      </div>
+    </div>
   </article>`;
 }
 
