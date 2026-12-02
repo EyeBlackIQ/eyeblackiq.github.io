@@ -109,7 +109,7 @@
   <section id="results-section" class="results-section" role="tabpanel" aria-labelledby="nav-results" hidden>
     <div class="results-head">
       <h2 class="section-title">Results <span class="pod-badge" id="results-pod-badge">Model</span></h2>
-      <p class="section-note" id="results-sub">Forecast scores · Brier / accuracy by book, bucket, and market · click a league to filter</p>
+      <p class="section-note" id="results-sub">WP record · Brier / accuracy by book, bucket, and market · units &amp; CLV private</p>
     </div>
 
     <div class="res-topline" id="results-topline" aria-label="Total record">
@@ -141,7 +141,7 @@
         <button type="button" class="chip chip-archive" data-rsport="asia" title="Asia subset of INTL">Asia · Archive</button>
         <button type="button" class="chip chip-archive" data-rsport="milb" title="MiLB · Domestic">MiLB · Archive</button>
       </div>
-      <p class="section-note">Archive books · selected-side outcomes only</p>
+      <p class="section-note">Archive books · selected-side WP outcomes only</p>
     </div>
 
     <!-- A · Scoreboard -->
@@ -167,18 +167,12 @@
       <div class="res-sheet" id="results-league-standings" aria-label="League statsheet"></div>
     </div>
 
-    <div class="results-chart-wrap" id="results-equity-wrap" aria-label="Equity curve" hidden>
-      <div class="results-chart-title" id="results-equity-title">Cumulative signed score</div>
-      <div class="equity-chart" id="results-equity-chart"></div>
-    </div>
+    <div class="results-chart-wrap" id="results-equity-wrap" aria-label="Equity curve" hidden></div>
     <div class="results-chart-wrap" id="results-hr-wrap" aria-label="Accuracy by book" hidden>
       <div class="results-chart-title" id="results-hr-title">Accuracy by book</div>
       <div class="results-chart" id="results-hr-chart"></div>
     </div>
-    <details class="results-chart-wrap results-chart-wrap--pnl" id="results-chart-wrap" hidden>
-      <summary class="results-chart-title" id="results-chart-title">Season signed score by book</summary>
-      <div class="results-chart" id="results-chart"></div>
-    </details>
+    <details class="results-chart-wrap results-chart-wrap--pnl" id="results-chart-wrap" hidden></details>
     <div class="results-note" id="results-note"></div>
     <div class="results-list-wrap" id="results-list-wrap">
       <ul class="watch-list results-list" id="results-list" role="list">
@@ -219,7 +213,7 @@ let futuresBoard = 'ws'; // ws | division | pennant
 let activeTab = 'PICKS';
 let resultsSport = 'global';
 let resultsLeague = null; // clickable league filter (null = all in region)
-const PNL_FLAT_KEY = 'pnl_flat_u';
+const PNL_FLAT_KEY = 'pnl_flat_u'; // private packs only — public Results ignore units
 
 function fmtAm(v) {
   if (v == null || v === '') return null;
@@ -722,8 +716,14 @@ function renderPicks() {
   }
   if (count) count.textContent = String(rows.length);
   if (note) {
-    note.textContent = (slipData && slipData.projections_note)
+    const base = (slipData && slipData.projections_note)
       || 'Win probability and score projection (run µ) for each matchup. Forecast view only.';
+    const pol = (slipData && slipData.policy) || {};
+    const hold = pol.lbprc_public_proj || (day1Data && day1Data.lbprc_public_proj) || '';
+    const holdBit = (hold && String(hold).includes('hold'))
+      ? ' LBPRC held until dual-SP + non-flat + denser KPIs.'
+      : '';
+    note.textContent = base + holdBit;
   }
   if (!rows.length) {
     host.innerHTML = '<div class="empty-panel"><strong>No projections</strong><span>Model slate will appear when matchups are scored.</span></div>';
@@ -788,9 +788,8 @@ async function loadDay1() {
   return null;
 }
 
-function fmtU(v) {
-  const n = Number(v || 0);
-  return `${n >= 0 ? '+' : ''}${n.toFixed(2)}`;
+function fmtU(_v) {
+  return '—'; // units stay private / snapshot dashboards
 }
 function resultClass(res) {
   const r = (res || '').toLowerCase();
@@ -882,30 +881,17 @@ function leagueRowsForSport(d, sport) {
       return {
         league: lg, region: 'INTL',
         wins: s.correct || 0, losses: s.wrong || 0, pushes: s.push || 0,
-        n: s.graded || s.n || 0, hr: s.hr, pnl_u: s.pnl_u, record: s.record
+        n: s.graded || s.n || 0, hr: s.hr, record: s.record
       };
     });
   }
   return [];
 }
 
-function renderResultsChart(d) {
-  const host = document.getElementById('results-chart');
-  const title = document.getElementById('results-chart-title');
-  if (!host) return;
-  const chart = d && d.chart;
-  const bars = (chart && chart.bars) || [];
-  if (title) title.textContent = (chart && chart.title) || 'Season signed score by book';
-  if (!bars.length) { host.innerHTML = ''; return; }
-  const maxAbs = Math.max(1, ...bars.map(b => Math.abs(Number(b.pnl_u) || 0)));
-  host.innerHTML = bars.map(b => {
-    const v = Number(b.pnl_u) || 0;
-    const pct = Math.max(4, Math.round((Math.abs(v) / maxAbs) * 100));
-    const cls = v >= 0 ? 'pos' : 'neg';
-    const label = String(b.label || '').replace(/</g, '');
-    const txt = (v >= 0 ? '+' : '') + v.toFixed(1) + 'u';
-    return `<div class="rc-bar-row"><span class="rc-bar-label">${label}</span><div class="rc-bar-track"><div class="rc-bar-fill ${cls}" style="width:${pct}%"></div></div><span class="rc-bar-val ${cls}">${txt}</span></div>`;
-  }).join('');
+function renderResultsChart(_d) {
+  // Public site: no unit / PnL chart — accuracy lives in hr_chart.
+  const wrap = document.getElementById('results-chart-wrap');
+  if (wrap) { wrap.hidden = true; wrap.innerHTML = ''; }
 }
 
 function renderHrChart(d) {
@@ -1031,7 +1017,6 @@ function renderLeagueStandings(d, sport, leagueFilter) {
   const sumW = rows.reduce((a, r) => a + Number(r.wins || 0), 0);
   const sumL = rows.reduce((a, r) => a + Number(r.losses || 0), 0);
   const sumP = rows.reduce((a, r) => a + Number(r.pushes || 0), 0);
-  const sumU = rows.reduce((a, r) => a + Number(r.pnl_u || 0), 0);
   host.innerHTML =
     `<div class="lg-head">${head} <span class="lg-sum">${sumW}-${sumL}${sumP ? '-' + sumP : ''} · ${((sumW+sumL)?(100*sumW/(sumW+sumL)).toFixed(1)+'%':'')}</span></div>` +
     `<div class="lg-row lg-row--head"><span>League</span><span>Region</span><span>W-L</span><span>Accuracy</span><span>n</span></div>` +
@@ -1052,30 +1037,10 @@ function renderLeagueStandings(d, sport, leagueFilter) {
     `<div class="lg-row lg-row--total"><span>TOTAL</span><span></span><span>${sumW}-${sumL}${sumP?'-'+sumP:''}</span><span>${((sumW+sumL)?(100*sumW/(sumW+sumL)).toFixed(0)+'%':'')}</span><span>${sumW+sumL+sumP}</span></div>`;
 }
 
-function renderEquityCurve(curve) {
+function renderEquityCurve(_curve) {
+  // Public site: no unit equity — private snapshot dashboards only.
   const wrap = document.getElementById('results-equity-wrap');
-  const host = document.getElementById('results-equity-chart');
-  const title = document.getElementById('results-equity-title');
-  if (!wrap || !host) return;
-  if (!curve || !curve.length) { wrap.hidden = true; host.innerHTML = ''; return; }
-  wrap.hidden = false;
-  if (title) title.textContent = resultsLeague
-    ? `Outcomes · ${resultsLeague}`
-    : `Outcomes · ${resultsSport}`;
-  const vals = curve.map(p => Number(p.cum_u || 0));
-  const minV = Math.min(0, ...vals);
-  const maxV = Math.max(0, ...vals);
-  const span = Math.max(0.01, maxV - minV);
-  const w = 320, h = 72, pad = 4;
-  const pts = curve.map((p, i) => {
-    const x = pad + (i / Math.max(1, curve.length - 1)) * (w - pad * 2);
-    const y = h - pad - ((Number(p.cum_u || 0) - minV) / span) * (h - pad * 2);
-    return `${x.toFixed(1)},${y.toFixed(1)}`;
-  }).join(' ');
-  const last = vals[vals.length - 1] || 0;
-  const zeroY = h - pad - ((0 - minV) / span) * (h - pad * 2);
-  const cls = last >= 0 ? 'pos' : 'neg';
-  host.innerHTML = `<svg viewBox="0 0 ${w} ${h}" class="equity-svg" role="img" aria-label="Outcome trail"><line x1="${pad}" x2="${w-pad}" y1="${zeroY}" y2="${zeroY}" class="equity-zero"/><polyline points="${pts}" class="equity-line ${cls}" fill="none"/></svg><div class="equity-end ${cls}">${fmtU(last)}</div>`;
+  if (wrap) { wrap.hidden = true; wrap.innerHTML = ''; }
 }
 
 function renderGauge(tally) {
@@ -1154,7 +1119,7 @@ function syncTopRecordBar(show, recent, scopeLabel) {
   }
   const scope = document.getElementById('record-scope');
   if (scope) {
-    scope.textContent = `Results · ${scopeLabel} · selected-side outcomes` +
+    scope.textContent = `Results · ${scopeLabel} · WP record` +
       (acc != null ? ` · ${acc.toFixed(1)}%` : '');
   }
 }
@@ -1200,7 +1165,11 @@ function renderScoreBuckets(d, sport) {
   const fmtLL = (x) => (x == null || Number.isNaN(Number(x))) ? '—' : Number(x).toFixed(3);
   const nOf = (b) => (b && (b.n_scored != null ? b.n_scored : b.n)) || 0;
   const label = (block.label || sp || 'all').toString().toUpperCase();
-  cards.push(`<div class="score-bucket-card score-bucket-card--hero"><div class="k">${esc(label)} · all</div><div class="v">${fmtAcc(all.accuracy_pct)}</div><div class="s">Brier ${fmtBrier(all.brier)} · LogLoss ${fmtLL(all.log_loss)} · n ${nOf(all)}</div><div class="s">${esc(all.outcomes || '')}</div></div>`);
+  const skill = all.brier_skill_vs_market;
+  const skillBit = (skill != null && !Number.isNaN(Number(skill)))
+    ? ` · Skill vs mkt ${Number(skill) >= 0 ? '+' : ''}${Number(skill).toFixed(3)}`
+    : '';
+  cards.push(`<div class="score-bucket-card score-bucket-card--hero"><div class="k">${esc(label)} · all</div><div class="v">${fmtAcc(all.accuracy_pct)}</div><div class="s">Brier ${fmtBrier(all.brier)} · LogLoss ${fmtLL(all.log_loss)} · n ${nOf(all)}${skillBit}</div><div class="s">${esc(all.outcomes || '')}</div></div>`);
   for (const key of ['WP','TOTAL','PROP','SPREAD','OTHER']) {
     const b = buckets[key];
     if (!b) continue;
@@ -1214,7 +1183,10 @@ function renderScoreBuckets(d, sport) {
   const lg = block.by_league || {};
   const lgBits = Object.keys(lg).map(k => {
     const x = lg[k] || {};
-    return `<span class="pill score-lg-pill">${esc(k)} ${fmtAcc(x.accuracy_pct)} · Brier ${fmtBrier(x.brier)} · n ${nOf(x)}</span>`;
+    const n = nOf(x);
+    const thin = n > 0 && n < 10 ? ' thin-n' : '';
+    const caveat = n > 0 && n < 10 ? ' · thin' : '';
+    return `<span class="pill score-lg-pill${thin}" title="${n < 10 ? 'Thin sample — interpret carefully' : ''}">${esc(k)} ${fmtAcc(x.accuracy_pct)} · Brier ${fmtBrier(x.brier)} · n ${n}${caveat}</span>`;
   }).join('');
   host.innerHTML = cards.join('')
     + (mktBits ? `<div class="score-market-row"><div class="score-row-label">By market</div>${mktBits}</div>` : '')
@@ -1309,7 +1281,11 @@ function renderResults() {
       : (resultsSport === 'intl' ? 'INTL=non-American'
         : (resultsSport === 'domestic' ? 'Domestic=MLB+NCAA+MiLB' : ''));
     const filt = resultsLeague ? `league=${resultsLeague}` : '';
-    note.textContent = [d.sp_policy, graded ? `graded→${graded}` : '', align, filt, arch, fresh, 'probability scores'].filter(Boolean).join(' · ');
+    const hold = d.lbprc_public_proj && String(d.lbprc_public_proj).includes('hold')
+      ? 'LBPRC public hold'
+      : '';
+    const cohort = 'Brier cohort · CORE ∩ dual-SP ∩ non-flat';
+    note.textContent = [d.sp_policy, cohort, hold, graded ? `graded→${graded}` : '', align, filt, arch, fresh, 'probability scores'].filter(Boolean).join(' · ');
   }
   if (!list) return;
   if (!rows.length) {

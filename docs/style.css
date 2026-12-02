@@ -460,6 +460,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 10px 20px 64px; }
   background: var(--surface2); color: var(--text); font-size:11px; font-weight:600;
   border: 1px solid var(--border);
 }
+.score-lg-pill.thin-n { opacity: 0.72; border-style: dashed; }
 .score-mkt-pill strong { color: var(--red); margin-right: 4px; }
 .results-item--forecast .watch-side {
   font-size: 15px; font-weight: 600; color: var(--text);
@@ -1085,6 +1086,7 @@ footer { background: var(--surface); border-top: 1px solid var(--border); paddin
   background:#1A2030; color:#D6E4FF; font-size:11px; font-weight:600;
   border: 1px solid #2A2F38;
 }
+.score-lg-pill.thin-n { opacity: 0.72; border-style: dashed; }
 .score-mkt-pill strong { color: #F2F4F7; margin-right: 4px; }
 .results-item--forecast .watch-side {
   font-size: 16px; font-weight: 600; color: #E8EDF5;
