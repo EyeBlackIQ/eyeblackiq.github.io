@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EyeBlackIQ — Results page alternatives (choose 1)</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&family=Bebas+Neue&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0a; --panel: #131313; --border: #262626; --text: #f4f1ea;
+    --muted: #9a958c; --faint: #5c584f; --red: #e11d48; --gold: #d4af37;
+    --win: #3ecf8e; --loss: #e11d48; --under: #f59e0b; --intl: #38bdf8; --dom: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: Barlow, system-ui, sans-serif; }
+  .chooser {
+    position: sticky; top: 0; z-index: 20; background: #0d0d0d; border-bottom: 1px solid var(--border);
+    padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  }
+  .chooser h1 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 1.5px; font-size: 28px; margin-right: auto; }
+  .chooser p { width: 100%; color: var(--muted); font-size: 13px; }
+  .chooser button {
+    border: 1px solid var(--border); background: #181818; color: var(--text);
+    font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px; text-transform: uppercase;
+    padding: 8px 14px; cursor: pointer; font-size: 13px;
+  }
+  .chooser button.active { border-color: var(--red); color: var(--red); }
+  .alt { display: none; max-width: 860px; margin: 0 auto; padding: 20px 16px 64px; }
+  .alt.on { display: block; }
+  .tag {
+    display: inline-block; font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--gold); border: 1px solid #4a3d12; padding: 3px 8px; margin-bottom: 10px;
+  }
+  .pitch { color: var(--muted); font-size: 14px; margin-bottom: 18px; line-height: 1.5; }
+  .pos { color: var(--win); } .neg { color: var(--loss); } .muted { color: var(--muted); }
+  .pill { font-size: 10px; letter-spacing: .8px; text-transform: uppercase; padding: 1px 6px; border: 1px solid #333; }
+  .pill.intl { color: var(--intl); border-color: #1e3a4a; }
+  .pill.dom { color: var(--dom); border-color: #3b2a55; }
+
+  .A .board {
+    background: linear-gradient(180deg, #1a1208, #0e0e0e);
+    border: 2px solid #3a2a12; padding: 16px; box-shadow: inset 0 0 40px rgba(212,175,55,.08);
+  }
+  .A .board-title { font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: 3px; text-align: center; color: var(--gold); }
+  .A .global-line { text-align: center; margin: 8px 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 22px; }
+  .A .regions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .A .region {
+    background: #0a0a0a; border: 1px solid #2a2214; padding: 10px; text-align: center;
+  }
+  .A .region .lab { font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px; font-size: 12px; }
+  .A .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+  .A .tile { background: #0a0a0a; border: 1px solid #2a2214; padding: 10px; text-align: center; }
+  .A .tile .lg { font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px; color: var(--under); font-size: 13px; }
+  .A .tile .wl { font-family: 'IBM Plex Mono', monospace; font-size: 18px; margin: 4px 0; }
+  .A .sumbar {
+    margin-top: 10px; padding-top: 10px; border-top: 1px dashed #3a2a12;
+    display: flex; justify-content: space-between; font-size: 13px; color: var(--muted);
+  }
+  .A .spark { margin: 18px 0 8px; }
+  .A .spark h3 { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
+  .A .tix { border-left: 3px solid #333; padding: 10px 12px; margin-bottom: 8px; background: #111; }
+  .A .tix.win { border-color: var(--win); } .A .tix.loss { border-color: var(--loss); }
+  .A .tix .bet { font-weight: 700; font-size: 16px; }
+  .A .tix .narr { color: var(--muted); font-size: 13px; margin-top: 4px; line-height: 1.45; }
+
+  .B .desk-head { display: grid; grid-template-columns: 1.05fr 1.2fr; gap: 14px; margin-bottom: 16px; }
+  @media (max-width: 700px) {
+    .A .regions, .B .desk-head { grid-template-columns: 1fr; }
+  }
+  .B .gauge {
+    background: var(--panel); border: 1px solid var(--border); padding: 14px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .B .gauge-ring {
+    width: 96px; height: 96px; border-radius: 50%;
+    background: conic-gradient(var(--win) calc(var(--hr) * 1%), #2a2a2a 0);
+    display: grid; place-items: center; position: relative;
+  }
+  .B .gauge-ring::after { content: ''; position: absolute; inset: 10px; background: var(--panel); border-radius: 50%; }
+  .B .gauge-ring span { position: relative; z-index: 1; font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 600; }
+  .B .standings { background: var(--panel); border: 1px solid var(--border); overflow: hidden; }
+  .B table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .B th, .B td { padding: 8px 10px; border-bottom: 1px solid #1c1c1c; text-align: left; }
+  .B th { color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .6px; }
+  .B tr.total { background: #1a1a1a; font-weight: 700; }
+  .B tr.sec { background: #151515; color: var(--muted); }
+  .B .pnl-line { background: var(--panel); border: 1px solid var(--border); padding: 12px; margin-bottom: 16px; }
+  .B .pnl-line h3 { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; }
+  .B .play-row {
+    display: grid; grid-template-columns: 72px 1fr auto; gap: 10px; align-items: start;
+    padding: 12px 0; border-bottom: 1px solid #1a1a1a;
+  }
+  .B .badge { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; letter-spacing: 1px; }
+  .B .play-row .bet { font-weight: 700; }
+  .B .play-row .narr { color: var(--muted); font-size: 13px; margin-top: 3px; line-height: 1.45; }
+
+  .C .box { border: 1px solid var(--border); background: #0f0f0f; }
+  .C .box-h {
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+    padding: 12px 14px; border-bottom: 1px solid var(--border); background: #161616;
+  }
+  .C .box-h h2 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; font-size: 28px; }
+  .C .region-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-bottom: 1px solid var(--border); }
+  .C .region-cell { padding: 10px 14px; border-right: 1px solid var(--border); }
+  .C .region-cell:last-child { border-right: none; }
+  .C .stack {
+    display: grid; grid-template-columns: 100px 1fr 70px; gap: 8px; align-items: center;
+    padding: 8px 12px; border-bottom: 1px solid #1a1a1a; font-size: 13px;
+  }
+  .C .bar-track { height: 10px; background: #1a1a1a; }
+  .C .bar-fill { height: 100%; }
+  .C .bar-fill.pos { background: var(--win); } .C .bar-fill.neg { background: var(--loss); }
+  .C .daystrip { padding: 12px 14px; }
+  .C .day { margin-bottom: 14px; border: 1px solid #222; background: #121212; }
+  .C .day-h {
+    padding: 8px 10px; background: #181818; font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 1px; text-transform: uppercase; font-size: 13px; color: var(--under);
+    display: flex; justify-content: space-between;
+  }
+  .C .leg { padding: 10px 12px; border-top: 1px solid #1c1c1c; }
+  .C .leg .bet { font-weight: 700; }
+  .C .leg .narr { color: var(--muted); font-size: 13px; margin-top: 4px; line-height: 1.45; }
+</style>
+</head>
+<body>
+  <div class="chooser">
+    <h1>Results alternatives</h1>
+    <button type="button" class="active" data-alt="A">A · Scoreboard</button>
+    <button type="button" data-alt="B">B · Broadcast desk</button>
+    <button type="button" data-alt="C">C · Box score</button>
+    <p>
+      <strong>Global</strong> = all-inclusive (INTL + Domestic).
+      <strong>INTL</strong> = non-American leagues.
+      <strong>Domestic</strong> = MLB + NCAA Baseball + MiLB.
+      Narratives locked sports-desk (approved).
+    </p>
+  </div>
+
+  <section class="alt A on" id="alt-A">
+    <span class="tag">Option A — Ballpark scoreboard</span>
+    <p class="pitch">Global headline, INTL vs Domestic region cards, then every league tile (MLB/NCAA/MiLB + winter/Asia). Tiles must sum to Global.</p>
+    <div class="board">
+      <div class="board-title">GLOBAL RECORD</div>
+      <div class="global-line" id="a-global">—</div>
+      <div class="regions" id="a-regions"></div>
+      <div class="tiles" id="a-tiles"></div>
+      <div class="sumbar"><span>Leagues must sum to Global</span><span id="a-check">—</span></div>
+    </div>
+    <div class="spark">
+      <h3>INTL equity (flat units)</h3>
+      <div id="a-equity"></div>
+    </div>
+    <div id="a-tickets"></div>
+  </section>
+
+  <section class="alt B" id="alt-B">
+    <span class="tag">Option B — Broadcast desk</span>
+    <p class="pitch">Hit-rate gauge on Global, standings with DOMESTIC / INTL sections + GLOBAL total row, running PnL, sports writeups.</p>
+    <div class="desk-head">
+      <div class="gauge">
+        <div class="gauge-ring" id="b-ring" style="--hr:50"><span id="b-hr">—</span></div>
+        <div>
+          <div class="muted" style="font-size:12px;letter-spacing:1px;text-transform:uppercase">Global</div>
+          <div id="b-global" style="font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:600">—</div>
+          <div id="b-pnl" class="muted"></div>
+          <div id="b-regions" class="muted" style="margin-top:6px;font-size:12px"></div>
+        </div>
+      </div>
+      <div class="standings">
+        <table>
+          <thead><tr><th>League</th><th>Region</th><th>W-L</th><th>PnL</th></tr></thead>
+          <tbody id="b-table"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pnl-line">
+      <h3>Running PnL (INTL live tape)</h3>
+      <div id="b-equity"></div>
+    </div>
+    <div id="b-tickets"></div>
+  </section>
+
+  <section class="alt C" id="alt-C">
+    <span class="tag">Option C — Classic box score</span>
+    <p class="pitch">Box header with Global, INTL/Domestic split cells, stacked bars for every league including MLB &amp; NCAA, day legs with sports blurbs.</p>
+    <div class="box">
+      <div class="box-h">
+        <h2>EYEBLACKIQ</h2>
+        <div id="c-global" style="font-family:'IBM Plex Mono',monospace;font-size:16px">—</div>
+      </div>
+      <div class="region-row" id="c-regions"></div>
+      <div id="c-stacks"></div>
+      <div class="daystrip" id="c-days"></div>
+    </div>
+  </section>
+
+<script>
+const NARR = {
+  "Mayos Navojoa +1.5": "In Navojoa at Los Mochis, the dog never settled — Caneros rolled 9–0. The run line never had a chance once the early crooked number landed.",
+  "Under 8.5": "Mexicali at Guasave stayed in the pitcher's duel lane: final 6–2 (8 runs). Under cashes by half a run — tight, honest total baseball.",
+  "Aguilas Mexicali ML": "Aguilas handled Guasave 6–2. Moneyline side did the work; no late drama needed once the middle innings held.",
+  "Over 9.5": "Mazatlán at Culiacán turned into a track meet — Tomateros 14–5. Over was never sweating after the third.",
+  "default_win": "Final posted. Side cashes — clean board, no push drama.",
+  "default_loss": "Final posted. Side misses — chalk it and move to the next card.",
+};
+function narrFor(s) {
+  if (NARR[s.bet]) return NARR[s.bet];
+  const score = s.score ? ` Final ${s.score}.` : '';
+  return ((s.res || '').toLowerCase() === 'correct' ? NARR.default_win : NARR.default_loss) + score;
+}
+function fmtU(v) {
+  const n = Number(v || 0);
+  return (n >= 0 ? '+' : '') + n.toFixed(2) + 'u';
+}
+function equitySVG(curve, w=420, h=78) {
+  if (!curve.length) return '';
+  const vals = curve.map(p => Number(p.c || 0));
+  const minV = Math.min(0, ...vals), maxV = Math.max(0, ...vals);
+  const span = Math.max(0.01, maxV - minV), pad = 4;
+  const pts = curve.map((p, i) => {
+    const x = pad + (i / Math.max(1, curve.length - 1)) * (w - pad * 2);
+    const y = h - pad - ((Number(p.c || 0) - minV) / span) * (h - pad * 2);
+    return x.toFixed(1) + ',' + y.toFixed(1);
+  }).join(' ');
+  const zeroY = h - pad - ((0 - minV) / span) * (h - pad * 2);
+  const last = vals[vals.length - 1] || 0;
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" style="display:block">
+    <line x1="${pad}" x2="${w-pad}" y1="${zeroY}" y2="${zeroY}" stroke="#333" stroke-dasharray="3 3"/>
+    <polyline fill="none" stroke="${last>=0?'#3ecf8e':'#e11d48'}" stroke-width="2" points="${pts}"/>
+  </svg><div class="${last>=0?'pos':'neg'}" style="font-family:'IBM Plex Mono',monospace;margin-top:4px">${fmtU(last)}</div>`;
+}
+
+async function boot() {
+  const seed = await fetch('data/results_alt_seed.json?t=' + Date.now()).then(r => r.json());
+  const g = seed.global, intl = seed.intl, dom = seed.domestic;
+  const leagues = Object.entries(seed.by_league);
+  const sumC = leagues.reduce((a, [,v]) => a + v.c, 0);
+  const sumW = leagues.reduce((a, [,v]) => a + v.w, 0);
+  const sumPnl = leagues.reduce((a, [,v]) => a + Number(v.pnl || 0), 0);
+  const hr = (g.c + g.w) ? (100 * g.c / (g.c + g.w)) : 0;
+  const gRec = g.record || `${g.c}-${g.w}${g.p ? '-' + g.p : ''}`;
+
+  // A
+  document.getElementById('a-global').innerHTML =
+    `<span>${gRec}</span> · <span class="${g.pnl>=0?'pos':'neg'}">${fmtU(g.pnl)}</span>`;
+  document.getElementById('a-regions').innerHTML = `
+    <div class="region"><div class="lab" style="color:var(--intl)">INTL · non-American</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:18px;margin:4px 0">${intl.record}</div>
+      <div class="${intl.pnl>=0?'pos':'neg'}">${fmtU(intl.pnl)}</div></div>
+    <div class="region"><div class="lab" style="color:var(--dom)">Domestic · American</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:18px;margin:4px 0">${dom.record}</div>
+      <div class="${dom.pnl>=0?'pos':'neg'}">${fmtU(dom.pnl)}</div></div>`;
+  document.getElementById('a-tiles').innerHTML = leagues.map(([lg, v]) => {
+    const reg = (v.region || '').toUpperCase() === 'DOMESTIC' ? 'dom' : 'intl';
+    return `<div class="tile"><div class="lg">${lg} <span class="pill ${reg}">${reg === 'dom' ? 'DOM' : 'INTL'}</span></div>
+      <div class="wl">${v.record}</div><div class="${v.pnl>=0?'pos':'neg'}">${fmtU(v.pnl)}</div></div>`;
+  }).join('');
+  const align = (sumC === g.c && sumW === g.w && Math.abs(sumPnl - g.pnl) < 0.05);
+  document.getElementById('a-check').textContent = align
+    ? `OK ${sumC}-${sumW} · ${fmtU(sumPnl)}`
+    : `CHECK ${sumC}-${sumW} vs ${g.c}-${g.w}`;
+  document.getElementById('a-equity').innerHTML = equitySVG(seed.equity || []);
+  document.getElementById('a-tickets').innerHTML = (seed.sample || []).map(s => {
+    const win = (s.res || '').toLowerCase() === 'correct';
+    return `<div class="tix ${win?'win':'loss'}">
+      <div class="bet">${s.bet} <span class="muted">· ${s.lg} · ${s.date}</span></div>
+      <div class="narr">${narrFor(s)}</div>
+      <div class="${win?'pos':'neg'}" style="margin-top:4px;font-family:'IBM Plex Mono',monospace;font-size:12px">${win?'W':'L'} · ${fmtU(s.pnl)} · final ${s.score || '—'}</div>
+    </div>`;
+  }).join('');
+
+  // B
+  document.getElementById('b-global').textContent = gRec;
+  document.getElementById('b-pnl').innerHTML = `<span class="${g.pnl>=0?'pos':'neg'}">${fmtU(g.pnl)}</span> · ROI ${((g.pnl/(g.c+g.w||1))*100).toFixed(1)}%`;
+  document.getElementById('b-hr').textContent = hr.toFixed(0) + '%';
+  document.getElementById('b-ring').style.setProperty('--hr', hr.toFixed(1));
+  document.getElementById('b-regions').textContent = `INTL ${intl.record} · Domestic ${dom.record}`;
+  const domRows = leagues.filter(([,v]) => (v.region || '').toUpperCase() === 'DOMESTIC');
+  const intlRows = leagues.filter(([,v]) => (v.region || '').toUpperCase() !== 'DOMESTIC');
+  function rowsHtml(bag) {
+    return bag.map(([lg, v]) => {
+      const reg = (v.region || 'INTL').toUpperCase();
+      return `<tr><td>${lg}</td><td><span class="pill ${reg==='DOMESTIC'?'dom':'intl'}">${reg==='DOMESTIC'?'DOM':'INTL'}</span></td><td>${v.record}</td><td class="${v.pnl>=0?'pos':'neg'}">${fmtU(v.pnl)}</td></tr>`;
+    }).join('');
+  }
+  document.getElementById('b-table').innerHTML =
+    `<tr class="sec"><td colspan="4">DOMESTIC</td></tr>` + rowsHtml(domRows) +
+    `<tr class="sec"><td colspan="4">INTL</td></tr>` + rowsHtml(intlRows) +
+    `<tr class="total"><td>GLOBAL</td><td>ALL</td><td>${gRec}</td><td class="${g.pnl>=0?'pos':'neg'}">${fmtU(g.pnl)}</td></tr>`;
+  document.getElementById('b-equity').innerHTML = equitySVG(seed.equity || [], 520, 90);
+  document.getElementById('b-tickets').innerHTML = (seed.sample || []).map(s => {
+    const win = (s.res || '').toLowerCase() === 'correct';
+    return `<div class="play-row">
+      <div class="badge ${win?'pos':'neg'}">${win?'WIN':'LOSS'}</div>
+      <div><div class="bet">${s.bet}</div><div class="narr">${narrFor(s)}</div></div>
+      <div class="${win?'pos':'neg'}" style="font-family:'IBM Plex Mono',monospace">${fmtU(s.pnl)}</div>
+    </div>`;
+  }).join('');
+
+  // C
+  document.getElementById('c-global').innerHTML =
+    `GLOBAL ${gRec} · <span class="${g.pnl>=0?'pos':'neg'}">${fmtU(g.pnl)}</span>`;
+  document.getElementById('c-regions').innerHTML = `
+    <div class="region-cell"><div class="muted" style="font-size:11px;letter-spacing:1px">INTL</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:18px">${intl.record}</div>
+      <div class="${intl.pnl>=0?'pos':'neg'}">${fmtU(intl.pnl)}</div></div>
+    <div class="region-cell"><div class="muted" style="font-size:11px;letter-spacing:1px">DOMESTIC</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:18px">${dom.record}</div>
+      <div class="${dom.pnl>=0?'pos':'neg'}">${fmtU(dom.pnl)}</div></div>`;
+  const maxAbs = Math.max(1, ...leagues.map(([,v]) => Math.abs(Number(v.pnl || 0))));
+  document.getElementById('c-stacks').innerHTML = leagues.map(([lg, v]) => {
+    const pct = Math.max(4, Math.round(100 * Math.abs(Number(v.pnl || 0)) / maxAbs));
+    const cls = Number(v.pnl || 0) >= 0 ? 'pos' : 'neg';
+    const reg = (v.region || '').toUpperCase() === 'DOMESTIC' ? 'DOM' : 'INTL';
+    return `<div class="stack"><div>${lg}<div class="muted">${v.record} · ${reg}</div></div>
+      <div class="bar-track"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div>
+      <div class="${cls}">${fmtU(v.pnl)}</div></div>`;
+  }).join('') +
+  `<div class="stack" style="background:#181818;font-weight:700"><div>GLOBAL</div><div class="muted">${gRec} = INTL + Domestic</div><div class="${g.pnl>=0?'pos':'neg'}">${fmtU(g.pnl)}</div></div>`;
+
+  const byDay = {};
+  (seed.sample || []).forEach(s => { (byDay[s.date] = byDay[s.date] || []).push(s); });
+  document.getElementById('c-days').innerHTML = Object.keys(byDay).sort().reverse().map(d => {
+    const legs = byDay[d];
+    const dayPnl = legs.reduce((a, s) => a + Number(s.pnl || 0), 0);
+    return `<div class="day"><div class="day-h"><span>${d}</span><span class="${dayPnl>=0?'pos':'neg'}">${fmtU(dayPnl)}</span></div>
+      ${legs.map(s => {
+        const win = (s.res || '').toLowerCase() === 'correct';
+        return `<div class="leg"><div class="bet">${s.bet} <span class="muted">· ${s.lg} · ${win?'W':'L'} ${s.score||''}</span></div>
+          <div class="narr">${narrFor(s)}</div></div>`;
+      }).join('')}</div>`;
+  }).join('');
+}
+
+document.querySelectorAll('.chooser button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.chooser button').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.alt').forEach(a => a.classList.toggle('on', a.id === 'alt-' + btn.dataset.alt));
+  });
+});
+boot();
+</script>
+</body>
+</html>
