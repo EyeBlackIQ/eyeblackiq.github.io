@@ -74,7 +74,7 @@
   ],
   "region": "INTL_WINTER",
   "intl_equals_sum_leagues": true,
-  "last_updated": "2026-12-08",
+  "last_updated": "2026-12-09",
   "source": "winter CORE only (LMP/LIDOM/LVBP/LBPRC/CUBA/ABL)",
   "metrics_policy": "WP record + Brier + log-loss + accuracy \u00b7 units/CLV private",
   "note": "Header = winter CORE probability scores. Asia off bar. Outcomes = selected-side WP W-L-P (how many calls were correct). Units / ROI / CLV stay on private snapshot dashboards.",
