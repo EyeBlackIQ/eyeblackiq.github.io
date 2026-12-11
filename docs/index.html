@@ -161,7 +161,7 @@
           <div class="rk" id="rc-gauge-scope">Accuracy</div>
           <div class="rv" id="rc-record">—</div>
           <div class="res-gauge-pnl"><span class="rk" id="rc-pnl-label">Brier</span> <span class="rv" id="rc-pnl">—</span></div>
-          <div class="muted" id="rc-l50n-label">L50 n <span id="rc-l50n">—</span> · Acc <span id="rc-hr">—</span></div>
+          <div class="muted" id="rc-l50n-label">L50 n <span id="rc-l50n">—</span> · Acc <span id="rc-hr">—</span> · Brier <span id="rc-l50-brier">—</span></div>
         </div>
       </div>
       <div class="res-sheet" id="results-league-standings" aria-label="League statsheet"></div>
@@ -1144,6 +1144,22 @@ function renderTopline(show, recent, scopeLabel) {
   if (boardTitle) boardTitle.textContent = scopeLabel + ' FORECAST';
 }
 
+function brierOfRows(rows) {
+  const sq = [];
+  for (const r of rows || []) {
+    const res = String(r.result || '').toLowerCase();
+    if (res !== 'correct' && res !== 'wrong' && res !== 'hit' && res !== 'miss') continue;
+    let p = r.model_pct != null && r.model_pct !== '' ? Number(r.model_pct) : Number(r.model);
+    if (Number.isNaN(p)) continue;
+    if (p > 1) p = p / 100;
+    if (!(p > 0 && p < 1)) continue;
+    const y = (res === 'correct' || res === 'hit') ? 1 : 0;
+    sq.push((p - y) * (p - y));
+  }
+  if (!sq.length) return null;
+  return sq.reduce((a, b) => a + b, 0) / sq.length;
+}
+
 function renderScoreBuckets(d, sport) {
   const host = document.getElementById('score-bucket-grid');
   if (!host) return;
@@ -1181,13 +1197,21 @@ function renderScoreBuckets(d, sport) {
     return `<span class="pill score-mkt-pill"><strong>${esc(k)}</strong> ${fmtAcc(x.accuracy_pct)} · Brier ${fmtBrier(x.brier)} · n ${nOf(x)}</span>`;
   }).join('');
   const lg = block.by_league || {};
-  const lgBits = Object.keys(lg).map(k => {
-    const x = lg[k] || {};
+  const winterOrder = ['LMP','LIDOM','LVBP','LBPRC','CUBA','ABL'];
+  const lgKeys = sp === 'winter'
+    ? winterOrder.filter(k => lg[k] || true)
+    : Object.keys(lg);
+  const lgBits = lgKeys.map(k => {
+    const x = lg[k];
+    if (!x || !nOf(x)) {
+      if (sp !== 'winter') return '';
+      return `<span class="pill score-lg-pill thin-n" title="No graded CORE rows"> ${esc(k)} · no graded CORE</span>`;
+    }
     const n = nOf(x);
-    const thin = n > 0 && n < 10 ? ' thin-n' : '';
-    const caveat = n > 0 && n < 10 ? ' · thin' : '';
+    const thin = n < 10 ? ' thin-n' : '';
+    const caveat = n < 10 ? ' · thin' : '';
     return `<span class="pill score-lg-pill${thin}" title="${n < 10 ? 'Thin sample — interpret carefully' : ''}">${esc(k)} ${fmtAcc(x.accuracy_pct)} · Brier ${fmtBrier(x.brier)} · n ${n}${caveat}</span>`;
-  }).join('');
+  }).filter(Boolean).join('');
   host.innerHTML = cards.join('')
     + (mktBits ? `<div class="score-market-row"><div class="score-row-label">By market</div>${mktBits}</div>` : '')
     + (lgBits ? `<div class="score-league-row"><div class="score-row-label">By league</div>${lgBits}</div>` : '');
@@ -1268,7 +1292,11 @@ function renderResults() {
   if (pnlLab) pnlLab.textContent = 'Brier';
   const l50lab = document.getElementById('rc-l50n-label');
   if (l50lab) {
-    l50lab.innerHTML = `n <span id="rc-l50n">${rows.length}</span> · Acc <span id="rc-hr">${show.hr != null ? ((show.hr) * 100).toFixed(1) + '%' : '—'}</span>`
+    const l50b = brierOfRows(rows.slice(0, 50));
+    const l100b = rows.length > 50 ? brierOfRows(rows.slice(0, 100)) : null;
+    l50lab.innerHTML = `L50 n <span id="rc-l50n">${Math.min(rows.length, 50)}</span> · Acc <span id="rc-hr">${show.hr != null ? ((show.hr) * 100).toFixed(1) + '%' : '—'}</span>`
+      + ` · Brier <span id="rc-l50-brier">${l50b != null ? l50b.toFixed(3) : '—'}</span>`
+      + (l100b != null ? ` · L100 Brier ${l100b.toFixed(3)}` : '')
       + (llVal != null ? ` · LL ${Number(llVal).toFixed(3)}` : '');
   }
 
