@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>How we pick · EyeBlackIQ</title>
-<meta name="description" content="EyeBlackIQ public Play rules: model projection, fair price, Flat units, baseball only.">
+<title>How the model works · EyeBlackIQ</title>
+<meta name="description" content="EyeBlackIQ publishes winter baseball model projections: win probability, projected runs, futures, and probability scores.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <link rel="canonical" href="https://eyeblackiq.com/methodology.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -17,54 +18,56 @@
       <span class="logo-eb">EB</span>
       <div class="logo-text">
         <span class="logo-name">EyeBlackIQ</span>
-        <span class="logo-tag">How we pick</span>
+        <span class="logo-tag">How the model works</span>
       </div>
     </a>
     <nav class="primary-nav" aria-label="Primary">
-      <a class="nav-tab" href="/">Picks</a>
+      <a class="nav-tab" href="/">Projections</a>
+      <a class="nav-tab" href="/" onclick="try{sessionStorage.setItem('eb_tab','FUTURES')}catch(e){}">Futures</a>
       <a class="nav-tab" href="/" onclick="try{sessionStorage.setItem('eb_tab','RESULTS')}catch(e){}">Results</a>
     </nav>
   </div>
 </header>
 
 <section class="method-hero">
-  <h1>How we pick</h1>
-  <p>Plays are model-backed. Live price first. Flat units. Overs and Unders both eligible when the model clears.</p>
+  <h1>How the model works</h1>
+  <p>EyeBlackIQ publishes winter baseball model projections: win probability and projected runs for each matchup, plus a season futures board. Results are probability scores. Informational only.</p>
 </section>
 
 <div class="method-grid">
   <article class="method-card">
-    <h2 class="method-card-title">What is a Play</h2>
+    <h2 class="method-card-title">What is published</h2>
     <ul>
-      <li>FINAL CORE only — research never published as a Play</li>
-      <li>Model projection required (µ / WP or cover % + fair American)</li>
-      <li>Over and Under both eligible when the model clears the gate</li>
-      <li>Baseball leagues only on the public book</li>
+      <li>Matchup projections: away/home win probability and projected runs</li>
+      <li>Starting pitchers when listed; missing starters stay pending</li>
+      <li>MLB futures: simulated title probability and projected season wins</li>
+      <li>Baseball leagues only on the public site</li>
     </ul>
   </article>
   <article class="method-card">
-    <h2 class="method-card-title">POD</h2>
-    <p>One Pick of the Day when Plays exist. Longer blurb. Not duplicated under Plays. Never on Watchlist.</p>
+    <h2 class="method-card-title">Public cards</h2>
+    <p>Public cards show model projections and probability scores. Projection cards omit market lines.</p>
   </article>
   <article class="method-card">
-    <h2 class="method-card-title">Watchlist</h2>
-    <p>Tracked PLUS signals shown under Plays whenever present — never POD, never sized as Plays. Empty Play day still shows <strong>No Picks Today</strong>.</p>
+    <h2 class="method-card-title">Empty slate</h2>
+    <p>If no matchups are scored for the viewer’s local date, the board shows an empty state. A stale published date is labeled as stale.</p>
   </article>
   <article class="method-card">
     <h2 class="method-card-title">Results</h2>
     <ul>
-      <li>Day-1 L50 by book (MLB · Asia · Winter · NCAA)</li>
-      <li>Flat default; Kelly modes are research toggles</li>
-      <li>SP-missing signals never sit on the public slip</li>
+      <li>Header outcomes are the winter CORE selected-side book</li>
+      <li>Scores reported: outcomes, accuracy, Brier, and log-loss</li>
+      <li>WP and totals are shown separately; thin samples are marked</li>
+      <li>Accuracy is a hit rate on graded outcomes; Brier and log-loss are the probability scores</li>
     </ul>
   </article>
   <article class="method-card">
-    <h2 class="method-card-title">Price on the card</h2>
-    <p>Live is the action price. Fair is the model reference beside it.</p>
+    <h2 class="method-card-title">Futures</h2>
+    <p>The futures board is a simulation share and projected win total. It is a forecast view.</p>
   </article>
   <article class="method-card">
     <h2 class="method-card-title">Disclaimer</h2>
-    <p>Informational only. Not gambling advice. Verify every price. 18+ where required.</p>
+    <p>Informational only. Not gambling advice. Research and entertainment. 18+ where required.</p>
   </article>
 </div>
 
@@ -72,11 +75,11 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <span class="footer-logo">EyeBlackIQ</span>
-      <span class="footer-tag">The model sees what the market misses.</span>
+      <span class="footer-tag">Winter baseball model projections.</span>
     </div>
     <div class="footer-links">
-      <a href="/">Picks</a>
-      <a href="methodology.html">How we pick</a>
+      <a href="/">Projections</a>
+      <a href="methodology.html">How the model works</a>
       <a href="https://x.com/EyeBlackIQ" target="_blank" rel="noopener">X</a>
     </div>
     <div class="footer-copy">© 2026 EyeBlackIQ</div>

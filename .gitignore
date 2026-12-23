@@ -18,6 +18,9 @@ data/cricket/
 scrapers/cache/
 
 # secrets / local
+archive/
+_audit_today.py
+_clean_public.py
 .env.*
 !.env.example
 *.pem

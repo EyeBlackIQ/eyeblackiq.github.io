@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EyeBlackIQ</title>
+<title>EyeBlackIQ · Model projections</title>
 <meta name="description" content="EyeBlackIQ — winter baseball model projections: win probability and projected runs. Probability scores and results.">
 <meta property="og:title" content="EyeBlackIQ">
-<meta property="og:description" content="Model win probability and projected runs. Probability scores. Day-1 Results.">
+<meta property="og:description" content="Model win probability and projected runs. Probability scores.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://eyeblackiq.com/">
 <meta name="twitter:card" content="summary">
@@ -28,11 +28,11 @@
       <span class="logo-eb" aria-hidden="true">EB</span>
       <div class="logo-text">
         <span class="logo-name">EyeBlackIQ</span>
-        <span class="logo-tag">Projections · Results</span>
+        <span class="logo-tag">Projections · Futures · Results</span>
       </div>
     </a>
     <nav class="primary-nav" aria-label="Primary" role="tablist">
-      <button type="button" class="nav-tab active" role="tab" aria-selected="true" id="nav-picks" data-tab="PICKS">Projections</button>
+      <button type="button" class="nav-tab active" role="tab" aria-selected="true" id="nav-projections" data-tab="PROJECTIONS">Projections</button>
       <button type="button" class="nav-tab" role="tab" aria-selected="false" id="nav-futures" data-tab="FUTURES">Futures</button>
       <button type="button" class="nav-tab" role="tab" aria-selected="false" id="nav-results" data-tab="RESULTS">Results</button>
     </nav>
@@ -47,11 +47,11 @@
   <div class="record-inner" id="record-bar-content">
     <div class="record-stat"><span class="stat-label">Outcomes</span><span class="stat-value" id="bar-record">—</span></div>
     <div class="record-divider" aria-hidden="true"></div>
-    <div class="record-stat"><span class="stat-label">Accuracy</span><span class="stat-value" id="bar-units">—</span></div>
+    <div class="record-stat"><span class="stat-label">Accuracy</span><span class="stat-value" id="bar-accuracy">—</span></div>
     <div class="record-divider" aria-hidden="true"></div>
     <div class="record-stat"><span class="stat-label">Brier</span><span class="stat-value" id="bar-roi">—</span></div>
     <div class="record-divider" aria-hidden="true"></div>
-    <div class="record-stat"><span class="stat-label">Log-loss</span><span class="stat-value" id="bar-pod">—</span></div>
+    <div class="record-stat"><span class="stat-label">Log-loss</span><span class="stat-value" id="bar-logloss">—</span></div>
     <div class="record-divider" aria-hidden="true"></div>
     <div class="record-stat"><span class="stat-label">Streak</span><span class="stat-value" id="bar-streak">—</span></div>
   </div>
@@ -69,25 +69,15 @@
 
 <main id="main">
 
-  <section id="picks-panel" role="tabpanel" aria-labelledby="nav-picks">
+  <section id="projections-panel" role="tabpanel" aria-labelledby="nav-projections">
     <section class="picks-section" id="projections-section" aria-labelledby="proj-heading">
       <h2 class="section-title" id="proj-heading">
         Model projections
-        <span class="count-badge" id="rec-count">0</span>
+        <span class="count-badge" id="rec-count">—</span>
       </h2>
       <p class="section-note" id="proj-note">Win probability and score projection (run µ) for each matchup. Forecast view only.</p>
       <div class="chip-row" id="proj-league-tabs" role="group" aria-label="Filter by league"></div>
       <div class="picks-list" id="projections-grid">
-        <p class="empty-state">Loading…</p>
-      </div>
-    </section>
-  </section>
-
-  <section id="markets-panel" role="tabpanel" aria-labelledby="nav-markets" hidden aria-hidden="true">
-    <section class="picks-section" aria-labelledby="markets-heading">
-      <h2 class="section-title" id="markets-heading">Market probabilities</h2>
-      <p class="section-note" id="markets-note">Kalshi / Polymarket exchanges — Live = market implied · Fair = model probability. Unparsed games omitted.</p>
-      <div class="markets-list" id="markets-grid">
         <p class="empty-state">Loading…</p>
       </div>
     </section>
@@ -108,8 +98,8 @@
 
   <section id="results-section" class="results-section" role="tabpanel" aria-labelledby="nav-results" hidden>
     <div class="results-head">
-      <h2 class="section-title">Results <span class="pod-badge" id="results-pod-badge">Model</span></h2>
-      <p class="section-note" id="results-sub">WP record · Brier / accuracy by book, bucket, and market · units &amp; CLV private</p>
+      <h2 class="section-title">Results <span class="model-badge" id="results-model-badge">Model</span></h2>
+      <p class="section-note" id="results-sub">Outcomes, accuracy, Brier, and log-loss. WP and totals are scored separately.</p>
     </div>
 
     <div class="res-topline" id="results-topline" aria-label="Total record">
@@ -126,23 +116,6 @@
       </div>
     </div>
     <div class="score-bucket-grid" id="score-bucket-grid" aria-label="Probability scores by bucket"></div>
-
-    <div class="chip-row" id="results-sport-tabs" role="group" aria-label="Results region">
-      <button type="button" class="chip active" data-rsport="global" title="All-inclusive = INTL + Domestic">Global</button>
-      <button type="button" class="chip" data-rsport="winter" title="Winter probability scores">Winter</button>
-      <button type="button" class="chip" data-rsport="mlb" title="MLB probability scores">MLB</button>
-      <button type="button" class="chip" data-rsport="ncaa" title="NCAA probability scores">NCAA</button>
-      <button type="button" class="chip" data-rsport="intl" title="Non-American leagues">INTL</button>
-      <button type="button" class="chip" data-rsport="domestic" title="MLB + NCAA + MiLB">Domestic</button>
-      <button type="button" class="chip chip-advanced" id="results-advanced-toggle" aria-expanded="false" aria-controls="results-advanced">More</button>
-    </div>
-    <div id="results-advanced" hidden>
-      <div class="chip-row" id="results-book-tabs" role="group" aria-label="Book drill-down">
-        <button type="button" class="chip chip-archive" data-rsport="asia" title="Asia subset of INTL">Asia · Archive</button>
-        <button type="button" class="chip chip-archive" data-rsport="milb" title="MiLB · Domestic">MiLB · Archive</button>
-      </div>
-      <p class="section-note">Archive books · selected-side WP outcomes only</p>
-    </div>
 
     <!-- A · Scoreboard -->
     <div class="res-board" id="results-board" aria-label="Global scoreboard">
@@ -176,13 +149,13 @@
     <div class="results-note" id="results-note"></div>
     <div class="results-list-wrap" id="results-list-wrap">
       <ul class="watch-list results-list" id="results-list" role="list">
-        <li class="empty-state">Loading Day-1…</li>
+        <li class="empty-state">Loading results…</li>
       </ul>
     </div>
   </section>
 
   <div class="disclaimer" id="disclaimer">
-    <p>EyeBlackIQ publishes model projections and probability scores for research and entertainment. Not gambling advice. No market lines on this site.</p>
+      <p>EyeBlackIQ publishes model projections and probability scores for research and entertainment. Informational only. Not gambling advice. 18+ where required. No market lines on this site.</p>
   </div>
 </main>
 
@@ -193,7 +166,7 @@
       <span class="footer-tag">Winter baseball model projections.</span>
     </div>
     <div class="footer-links">
-      <button type="button" class="footer-link" id="footer-picks">Projections</button>
+      <button type="button" class="footer-link" id="footer-projections">Projections</button>
       <button type="button" class="footer-link" id="footer-futures">Futures</button>
       <button type="button" class="footer-link" id="footer-results">Results</button>
       <a href="methodology.html">How the model works</a>
@@ -207,194 +180,17 @@
 document.title = 'EyeBlackIQ';
 
 let slipData = null;
+let recordData = null;
 let day1Data = null;
 let futuresData = null;
 let futuresBoard = 'ws'; // ws | division | pennant
-let activeTab = 'PICKS';
-let resultsSport = 'global';
+let activeTab = 'PROJECTIONS';
+let resultsSport = 'winter';
 let resultsLeague = null; // clickable league filter (null = all in region)
-const PNL_FLAT_KEY = 'pnl_flat_u'; // private packs only — public Results ignore units
-
-function fmtAm(v) {
-  if (v == null || v === '') return null;
-  if (typeof v === 'string') {
-    const t = v.trim();
-    if (/^[+-]\d+$/.test(t)) return t;
-    // Decimal odds → American (honest book price)
-    if (/^\d+(\.\d+)?$/.test(t) && Number(t) >= 1.01 && Number(t) < 50 && !/^\d{3,}$/.test(t)) {
-      const d = Number(t);
-      if (d >= 2) return `+${Math.round((d - 1) * 100)}`;
-      return `${Math.round(-100 / (d - 1))}`;
-    }
-  }
-  const n = Number(v);
-  if (Number.isNaN(n)) return null;
-  // Already American magnitude (e.g. 107, -120) — not 1.91 decimal
-  if (Math.abs(n) >= 100 || Number.isInteger(n)) return n > 0 ? `+${Math.round(n)}` : `${Math.round(n)}`;
-  if (n >= 1.01 && n < 50) {
-    if (n >= 2) return `+${Math.round((n - 1) * 100)}`;
-    return `${Math.round(-100 / (n - 1))}`;
-  }
-  return n > 0 ? `+${Math.round(n)}` : `${Math.round(n)}`;
-}
+const PNL_FLAT_KEY = 'pnl_flat_u';
 
 function esc(s) {
   return String(s ?? '').replace(/</g, '');
-}
-
-/** 1–2 line context for collapsed list; full text stays in Specs. */
-function shortBlurb(text, max = 140) {
-  const s = String(text || '').trim();
-  if (!s) return '';
-  const cut = s.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ');
-  if (cut.length <= max) return cut;
-  return cut.slice(0, max - 1).trimEnd() + '…';
-}
-
-function liveAmOf(pick) {
-  return fmtAm(pick.live_am != null ? pick.live_am : pick.book_am)
-    || (pick.price_source === 'kalshi_ml' ? fmtAm(pick.kalshi_am) : null);
-}
-function livePctOf(pick) {
-  if (pick.live_pct != null && pick.live_pct !== '') return Number(pick.live_pct);
-  if (pick.price_source === 'kalshi_ml' && pick.kalshi_implied_pct != null) return Number(pick.kalshi_implied_pct);
-  return null;
-}
-function fairPctOf(pick) {
-  if (pick.fair_pct != null && pick.fair_pct !== '') return Number(pick.fair_pct);
-  const wp = pick.model_wp_pct != null ? pick.model_wp_pct : pick.cover_pct;
-  return wp != null ? Number(wp) : null;
-}
-
-function specsPanel(pick) {
-  const live = liveAmOf(pick);
-  const fair = fmtAm(pick.fair_am);
-  const livePct = livePctOf(pick);
-  const fairPct = fairPctOf(pick);
-  const wp = pick.model_wp_pct != null ? pick.model_wp_pct : pick.cover_pct;
-  const meta = metaStack(pick);
-  const facts = Array.isArray(pick.facts) ? pick.facts.filter(Boolean) : [];
-  const sp = [pick.sp_away, pick.sp_home].filter(Boolean).join(' vs ');
-  const blurb = String(pick.blurb || '').trim();
-  const rows = [];
-  const whenSpec = fmtWhen(pick);
-  if (whenSpec) {
-    rows.push(`<div class="spec-row"><span class="spec-k">When</span><span class="spec-v">${esc(whenSpec)}</span></div>`);
-  }
-  const kalshiOnly = pick.price_source === 'kalshi_ml';
-  const kalshi = (!kalshiOnly) ? fmtAm(pick.kalshi_am) : null;
-  if (live || fair || kalshi) {
-    const oddsBits = [];
-    if (live) oddsBits.push(`Live ${live}${livePct != null && !Number.isNaN(livePct) ? ` (${livePct.toFixed(1)}%)` : ''}${kalshiOnly ? ' · Kalshi mid' : ''}`);
-    if (fair) oddsBits.push(`Fair ${fair}${fairPct != null && !Number.isNaN(fairPct) ? ` (${fairPct.toFixed(1)}%)` : ''}`);
-    if (kalshi) oddsBits.push(`Kalshi ${kalshi}`);
-    rows.push(`<div class="spec-row"><span class="spec-k">Market p</span><span class="spec-v">${oddsBits.join(' · ')}</span></div>`);
-  }
-  if (wp != null) {
-    rows.push(`<div class="spec-row"><span class="spec-k">Model WP</span><span class="spec-v">${Number(wp).toFixed(1)}%</span></div>`);
-  }
-  meta.forEach(m => {
-    rows.push(`<div class="spec-row"><span class="spec-k">${esc(m.k)}</span><span class="spec-v">${esc(m.v)}</span></div>`);
-  });
-  if (sp) rows.push(`<div class="spec-row"><span class="spec-k">SP</span><span class="spec-v">${esc(sp)}</span></div>`);
-  function microLine(m, label) {
-    if (!m || m.era == null) return '';
-    const bits = [`${label} ERA ${m.era}`];
-    if (m.fip != null) bits.push(`FIP ${m.fip}`);
-    if (m.ip != null) bits.push(`${m.ip} IP`);
-    const rates = [];
-    if (m.k9 != null) rates.push(`K9 ${m.k9}`);
-    if (m.bb9 != null) rates.push(`BB9 ${m.bb9}`);
-    if (m.hr9 != null) rates.push(`HR9 ${m.hr9}`);
-    if (m.whip != null) rates.push(`WHIP ${m.whip}`);
-    if (rates.length) bits.push(rates.join(' · '));
-    return bits.join(' · ');
-  }
-  const ma = microLine(pick.sp_away_micro, pick.sp_away || 'Away');
-  const mh = microLine(pick.sp_home_micro, pick.sp_home || 'Home');
-  if (ma) rows.push(`<div class="spec-row"><span class="spec-k">Away SP</span><span class="spec-v">${esc(ma)}</span></div>`);
-  if (mh) rows.push(`<div class="spec-row"><span class="spec-k">Home SP</span><span class="spec-v">${esc(mh)}</span></div>`);
-  if (facts.length) {
-    rows.push(`<div class="spec-facts">${facts.map(f => `<span class="fact-chip">${esc(f)}</span>`).join('')}</div>`);
-  }
-  if (blurb) rows.push(`<p class="spec-blurb">${esc(blurb)}</p>`);
-  if (!rows.length) return '';
-  return `<div class="spec-body">${rows.join('')}</div>`;
-}
-
-function ouTone(side) {
-  const s = String(side || '');
-  if (/under/i.test(s)) return 'under';
-  if (/over/i.test(s)) return 'over';
-  return '';
-}
-
-function metaStack(p) {
-  const items = [];
-  const mkt = String(p.market || p.bet_type || '').toUpperCase();
-  const side = String(p.side || p.bet || '');
-  const isTotal = /TOTAL|OU|FG_TOTAL|F5_TOTAL/.test(mkt) || /^(over|under)\b/i.test(side);
-  const hasSides = p.proj_away != null && p.proj_home != null;
-  const short = /under/i.test(side) ? 'Under' : (/over/i.test(side) ? 'Over' : '');
-  const wp = p.model_wp_pct != null ? p.model_wp_pct : p.cover_pct;
-
-  // TOTAL only: proj vs line. Spreads/ML: projected score only (no µ-margin chip).
-  if (isTotal && hasSides) {
-    const tot = Number(p.proj_away) + Number(p.proj_home);
-    const vs = p.line != null ? ` vs ${p.line}` : '';
-    items.push({
-      k: 'Proj',
-      v: `${Number(p.proj_away).toFixed(1)}–${Number(p.proj_home).toFixed(1)} (${tot.toFixed(1)})${vs}${short ? ' — ' + short : ''}`,
-      primary: true,
-    });
-  } else if (isTotal && p.proj_total != null && p.line != null) {
-    items.push({
-      k: 'Model',
-      v: `${Number(p.proj_total).toFixed(1)} vs ${p.line}${short ? ' — ' + short : ''}`,
-      primary: true,
-    });
-  } else if (hasSides) {
-    items.push({
-      k: 'Proj',
-      v: `${Number(p.proj_away).toFixed(1)}–${Number(p.proj_home).toFixed(1)}`,
-      primary: true,
-    });
-  }
-
-  if (wp != null) {
-    items.push({
-      k: 'WP',
-      v: `${Number(wp).toFixed(1)}%`,
-      primary: !(isTotal || hasSides),
-    });
-  }
-  return items;
-}
-
-function priceStrip(pick) {
-  const fair = fmtAm(pick.fair_am);
-  const live = liveAmOf(pick);
-  const livePct = livePctOf(pick);
-  const fairPct = fairPctOf(pick);
-  const kalshiOnly = pick.price_source === 'kalshi_ml';
-  const kalshi = (!kalshiOnly) ? fmtAm(pick.kalshi_am) : null;
-  // AM primary · % secondary. Kalshi-only: Live is Kalshi mid (no duplicate column).
-  const bits = [];
-  const liveSub = livePct != null && !Number.isNaN(livePct) ? `<span class="price-pct">${livePct.toFixed(1)}%</span>` : '';
-  const fairSub = fairPct != null && !Number.isNaN(fairPct) ? `<span class="price-pct">${fairPct.toFixed(1)}%</span>` : '';
-  bits.push(`<span class="price-live"><span class="price-k">Live${kalshiOnly ? ' · Kalshi' : ''}</span> ${live || '—'}${liveSub}</span>`);
-  bits.push(`<span class="price-fair"><span class="price-k">Fair</span> ${fair || '—'}${fairSub}</span>`);
-  if (kalshi) {
-    bits.push(`<span class="price-kalshi"><span class="price-k">Kalshi</span> ${kalshi}</span>`);
-  }
-  return `<div class="pick-prices" aria-label="Live and fair odds">${bits.join('<span class="price-sep" aria-hidden="true">·</span>')}</div>`;
-}
-
-function factsRow(pick, { skip = false } = {}) {
-  if (skip) return '';
-  const facts = Array.isArray(pick.facts) ? pick.facts.filter(Boolean) : [];
-  if (!facts.length) return '';
-  return `<div class="pick-facts">${facts.map(f => `<span class="fact-chip">${esc(f)}</span>`).join('')}</div>`;
 }
 
 function parseUtcDate(iso) {
@@ -413,12 +209,6 @@ function viewerYmd(d) {
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
   return `${y}-${m}-${day}`;
-}
-
-function pickViewerDate(pick) {
-  const d = parseUtcDate(pick.game_time_utc);
-  if (d) return viewerYmd(d);
-  return String(pick.signal_date || pick.game_date || '').slice(0, 10);
 }
 
 function fmtWhen(pick) {
@@ -444,92 +234,19 @@ function fmtWhen(pick) {
   return 'TBD';
 }
 
-function pickCard(pick, { hero = false } = {}) {
-  const league = pick.league ? String(pick.league) : '';
-  const meta = metaStack(pick);
-  const tone = ouTone(pick.side);
-  const cls = hero
-    ? `pick-card pick-card--pod${tone ? ' pick--' + tone : ''}`
-    : `pick-row pick-row--play${tone ? ' pick--' + tone : ''}`;
-  const metaHtml = meta.map(r =>
-    `<span class="meta-item"><span class="meta-k">${esc(r.k)}</span><span class="meta-v${r.primary ? '' : ' meta-v--secondary'}">${esc(r.v)}</span></span>`
-  ).join('');
-  const sp = [pick.sp_away, pick.sp_home].filter(Boolean).join(' vs ');
-  const when = fmtWhen(pick);
-  const blurb = String(pick.blurb || '').trim();
-  const facts = Array.isArray(pick.facts) ? pick.facts.filter(Boolean).slice(0, 4) : [];
-  return `
-  <article class="${cls}">
-    <div class="pick-header">
-      <span class="pick-kicker">${esc(league)}</span>
-      ${hero ? '<span class="pod-crown">POD</span>' : ''}
-      ${tone ? `<span class="ou-chip ou-chip--${tone}">${tone === 'over' ? 'Over' : 'Under'}</span>` : ''}
-    </div>
-    <div class="pick-side">${esc(pick.side) || '—'}</div>
-    ${priceStrip(pick)}
-    ${metaHtml ? `<div class="meta-row" aria-label="Model synopsis">${metaHtml}</div>` : ''}
-    ${pick.game ? `<div class="pick-game">${esc(pick.game)}${when ? ` <span class="pick-time">${esc(when)}</span>` : ''}</div>` : ''}
-    ${sp ? `<div class="pick-sp">SP ${esc(sp)}</div>` : ''}
-    ${!blurb && facts.length ? `<div class="pick-facts">${facts.map(f => `<span class="fact-chip">${esc(f)}</span>`).join('')}</div>` : ''}
-    ${blurb ? `<p class="pick-blurb">${esc(blurb)}</p>` : ''}
-  </article>`;
-}
-
-/** Plays + Watchlist = lean list + click-to-expand Specs (POD stays hero card). */
-function leanListItem(pick, { watch = false, later = false } = {}) {
-  const live = liveAmOf(pick);
-  const fair = fmtAm(pick.fair_am);
-  const livePct = livePctOf(pick);
-  const fairPct = fairPctOf(pick);
-  const kalshiOnly = pick.price_source === 'kalshi_ml';
-  const league = pick.league ? String(pick.league) : '';
-  const when = fmtWhen(pick);
-  const tone = ouTone(pick.side);
-  const bits = [];
-  if (league) bits.push(`<span class="watch-lg">${esc(league)}</span>`);
-  if (pick.game) bits.push(`<span class="watch-game">${esc(pick.game)}</span>`);
-  if (when) bits.push(`<span class="watch-time">${esc(when)}</span>`);
-  if (pick.proj_away != null && pick.proj_home != null) {
-    bits.push(`<span class="watch-proj">Proj ${Number(pick.proj_away).toFixed(1)}–${Number(pick.proj_home).toFixed(1)}</span>`);
-  } else if (pick.proj_total != null) {
-    bits.push(`<span class="watch-proj">Proj μ ${Number(pick.proj_total).toFixed(1)}</span>`);
-  }
-  const leanWp = fairPctOf(pick);
-  if (leanWp != null && !Number.isNaN(leanWp)) {
-    bits.push(`<span class="watch-wp">Fair ${leanWp.toFixed(1)}%</span>`);
-  }
-  const kalshi = (!kalshiOnly) ? fmtAm(pick.kalshi_am) : null;
-  const ctx = shortBlurb(pick.blurb);
-  const specs = specsPanel(pick);
-  const noLive = !live;
-  const liveLabel = kalshiOnly ? 'Live · Kalshi' : 'Live';
-  const livePctBit = livePct != null && !Number.isNaN(livePct) ? `<span class="watch-pct">${livePct.toFixed(1)}%</span>` : '';
-  const fairPctBit = fairPct != null && !Number.isNaN(fairPct) ? `<span class="watch-pct">${fairPct.toFixed(1)}%</span>` : '';
-  return `
-  <li class="watch-item${tone ? ' pick--' + tone : ''}${watch ? ' watch-item--teaser' : ''}${later ? ' watch-item--later' : ''}${noLive ? ' watch-item--nolive' : ''}">
-    <div class="watch-main">
-      <span class="watch-side">${esc(pick.side) || '—'}</span>
-      <span class="watch-odds" aria-label="Live and fair American odds"><span class="watch-live"><span class="watch-odds-k">${liveLabel}</span> ${live || '—'}${livePctBit}</span><span class="watch-fair"><span class="watch-odds-k">Fair</span> ${fair || '—'}${fairPctBit}</span>${kalshi ? `<span class="watch-kalshi"><span class="watch-odds-k">Kalshi</span> ${kalshi}</span>` : ''}</span>
-    </div>
-    ${bits.length ? `<div class="watch-sub">${bits.join('<span class="watch-dot" aria-hidden="true">·</span>')}</div>` : ''}
-    ${ctx ? `<p class="watch-ctx">${esc(ctx)}</p>` : ''}
-    ${specs ? `<details class="spec-drop"><summary>Specs</summary>${specs}</details>` : ''}
-  </li>`;
-}
-function watchListItem(pick, { later = false } = {}) { return leanListItem(pick, { watch: true, later }); }
-
 let slateMode = 'today'; // today | later
 let projLeague = 'ALL';
-function isLaterPick(p, today) {
-  // Viewer-local calendar date of first pitch when UTC known; else signal_date
-  const vd = pickViewerDate(p);
-  return !!(vd && today && vd > today);
+function scoreTypeLabel(raw) {
+  const k = String(raw || '').toUpperCase();
+  if (k === 'ML' || k === 'MONEYLINE' || k === 'WP') return 'WP';
+  if (k === 'TOTAL' || k === 'OU' || k === 'OVER' || k === 'UNDER') return 'TOTAL';
+  if (k === 'SPREAD' || k === 'RL' || k === 'RUNLINE') return 'RUN LINE';
+  return k;
 }
-
 function resultsListItem(r, key) {
   // Forecast tape only — no odds / units / signed PnL on the public site.
   const bet = String(r.bet || r.side || '').trim();
-  const mkt = String(r.market || '').toUpperCase();
+  const mkt = scoreTypeLabel(r.market);
   const model = (r.model_pct != null && r.model_pct !== '') ? Number(r.model_pct)
     : (r.model != null && r.model !== '' ? Number(r.model) : null);
   const modelTxt = (model != null && !Number.isNaN(model))
@@ -676,15 +393,18 @@ function projectionCard(p) {
   </article>`;
 }
 
+const WINTER_CORE = new Set(['LMP', 'LIDOM', 'LVBP', 'LBPRC', 'CUBA', 'ABL']);
+function winterCoreRows(rows) {
+  return (rows || []).filter(r => WINTER_CORE.has(String(r.league || '').toUpperCase()));
+}
 function slateProjectionRows() {
   const laterMode = slateMode === 'later';
-  const asOf = slipData && slipData.date ? String(slipData.date) : '';
-  let rows = (slipData && slipData.projections) || [];
+  const today = viewerYmd(new Date());
+  let rows = winterCoreRows((slipData && slipData.projections) || []);
   if (laterMode) {
-    rows = rows.filter(r => String(r.game_date || '') > asOf);
-  } else if (asOf) {
-    const same = rows.filter(r => String(r.game_date || '') === asOf);
-    rows = same.length ? same : rows;
+    rows = rows.filter(r => String(r.game_date || '') > today);
+  } else {
+    rows = rows.filter(r => String(r.game_date || '') === today);
   }
   return rows;
 }
@@ -718,15 +438,22 @@ function renderPicks() {
   if (note) {
     const base = (slipData && slipData.projections_note)
       || 'Win probability and score projection (run µ) for each matchup. Forecast view only.';
-    const pol = (slipData && slipData.policy) || {};
-    const hold = pol.lbprc_public_proj || (day1Data && day1Data.lbprc_public_proj) || '';
-    const holdBit = (hold && String(hold).includes('hold'))
-      ? ' LBPRC held until dual-SP + non-flat + denser KPIs.'
-      : '';
-    note.textContent = base + holdBit;
+    note.textContent = base;
   }
   if (!rows.length) {
-    host.innerHTML = '<div class="empty-panel"><strong>No projections</strong><span>Model slate will appear when matchups are scored.</span></div>';
+    const published = slipData && slipData.date ? String(slipData.date) : '';
+    const today = viewerYmd(new Date());
+    const laterMode = slateMode === 'later';
+    let title = laterMode ? 'No later projections' : 'No projections today';
+    let detail = laterMode
+      ? 'No upcoming matchups are scored on the published slate.'
+      : 'No matchups are scored for this local date.';
+    if (published && published !== today) {
+      detail += ` Published slate date is ${published}.`;
+    } else if (slipData && slipData.empty_message) {
+      detail = String(slipData.empty_message);
+    }
+    host.innerHTML = `<div class="empty-panel"><strong>${esc(title)}</strong><span>${esc(detail)}</span></div>`;
     return;
   }
   host.innerHTML = rows.map(projectionCard).join('');
@@ -737,28 +464,24 @@ function updateRecordBar(rec) {
   const pushes = rec.pushes ? `-${rec.pushes}` : '';
   set('bar-record', `${rec.wins || 0}-${rec.losses || 0}${pushes}`);
   const acc = rec.accuracy_pct != null ? Number(rec.accuracy_pct) : (rec.accuracy != null ? Number(rec.accuracy) * 100 : null);
-  set('bar-units', acc != null && !Number.isNaN(acc) ? `${acc.toFixed(1)}%` : '—');
+  set('bar-accuracy', acc != null && !Number.isNaN(acc) ? `${acc.toFixed(1)}%` : '—');
   set('bar-roi', rec.brier != null ? Number(rec.brier).toFixed(3) : '—');
-  set('bar-pod', rec.log_loss != null ? Number(rec.log_loss).toFixed(3) : '—');
+  set('bar-logloss', rec.log_loss != null ? Number(rec.log_loss).toFixed(3) : '—');
   set('bar-streak', rec.streak || '—');
   const scope = document.getElementById('record-scope');
   if (scope) {
     const src = rec.source || 'Winter CORE';
-    const pol = rec.metrics_policy || 'Brier + accuracy';
-    scope.textContent = `${src} · ${pol}`;
+    scope.textContent = `${src} · outcomes + Brier + log-loss + accuracy`;
   }
 }
 
 function updateDateBar(slip) {
   const dateEl = document.getElementById('slip-date');
   const metaEl = document.getElementById('slip-meta');
+  const today = viewerYmd(new Date());
   if (dateEl) {
-    if (slip.date) {
-      const d = new Date(slip.date + 'T12:00:00');
-      dateEl.textContent = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-    } else {
-      dateEl.textContent = 'No slip date';
-    }
+    const d = new Date(today + 'T12:00:00');
+    dateEl.textContent = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
   }
   if (metaEl) {
     let gen = '';
@@ -768,8 +491,9 @@ function updateDateBar(slip) {
         gen = `Published ${g.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} · `;
       } catch (e) { /* ignore */ }
     }
-    const n = (slip.projections || []).length;
-    metaEl.textContent = `${gen}${n} matchup projections · model only · no market lines`;
+    const nToday = winterCoreRows(slip.projections || []).filter(r => String(r.game_date || '') === today).length;
+    const stale = slip.date && String(slip.date) !== today ? `Slate dated ${slip.date} · ` : '';
+    metaEl.textContent = `${stale}${gen}${nToday} matchup projections today · model only · no market lines`;
   }
   document.title = 'EyeBlackIQ · Model projections';
 }
@@ -834,6 +558,14 @@ function rowsForSport(d, sport, leagueFilter) {
   else if (sport === 'winter') rows = blockRows(d.winter);
   else if (sport === 'ncaa') rows = blockRows(d.ncaa);
   else if (sport === 'milb') rows = blockRows(d.milb);
+  if (sport === 'winter') {
+    rows = rows.filter(r => {
+      const m = String(r.market || r.bucket || '').toUpperCase();
+      const tier = String(r.tier || 'CORE').toUpperCase();
+      if (tier && tier !== 'CORE') return false;
+      return m === 'ML' || m === 'WP' || m === 'MONEYLINE' || m === 'TOTAL' || m === 'OU' || m === 'OVER' || m === 'UNDER';
+    });
+  }
   if (leagueFilter) {
     const lf = String(leagueFilter).toUpperCase();
     rows = rows.filter(r => String(r.league || '').toUpperCase() === lf);
@@ -963,7 +695,7 @@ function renderBoardAndTiles(d, sport, leagueFilter, unitKey) {
       boardGlobal.innerHTML = `<span>${esc(rec)}</span> <span class="${(season.hr!=null && season.hr>=0.5)?'pos':'neg'}">${season.hr!=null?(Number(season.hr)*100).toFixed(1)+'%':''}</span>`;
     } else boardGlobal.textContent = '—';
   }
-  if (regionsHost && d.global && d.global.by_region) {
+  if (regionsHost && sport !== 'winter' && d.global && d.global.by_region) {
     const intl = d.global.by_region.INTL || d.intl && d.intl.slip_summary || {};
     const dom = d.global.by_region.DOMESTIC || d.domestic && d.domestic.slip_summary || {};
     regionsHost.innerHTML = `
@@ -998,9 +730,11 @@ function renderBoardAndTiles(d, sport, leagueFilter, unitKey) {
   if (boardCheck && leagues.length) {
     const sw = leagues.reduce((a, r) => a + Number(r.wins || 0), 0);
     const sl = leagues.reduce((a, r) => a + Number(r.losses || 0), 0);
+    const sp = leagues.reduce((a, r) => a + Number(r.pushes || 0), 0);
     const den = leagues.reduce((a, r) => a + Number(r.wins || 0) + Number(r.losses || 0), 0);
     const acc = den ? (100 * sw / den) : null;
-    boardCheck.textContent = acc != null ? `sum ${sw}-${sl} · ${acc.toFixed(1)}%` : `sum ${sw}-${sl}`;
+    const rec = `${sw}-${sl}` + (sp ? `-${sp}` : '');
+    boardCheck.textContent = acc != null ? `sum ${rec} · ${acc.toFixed(1)}%` : `sum ${rec}`;
   } else if (boardCheck) boardCheck.textContent = '—';
 }
 
@@ -1023,7 +757,7 @@ function renderLeagueStandings(d, sport, leagueFilter) {
     rows.map(r => {
       const hrN = r.hr != null ? (Number(r.hr) * 100) : null;
       const hr = hrN != null ? hrN.toFixed(0) + '%' : '—';
-      const n = Number(r.n || ((r.wins||0)+(r.losses||0)+(r.pushes||0)) || 0);
+      const n = Number((r.wins||0)+(r.losses||0) || r.n || 0);
       const cls = hrN != null && hrN >= 50 ? 'pos' : 'neg';
       const on = leagueFilter && String(leagueFilter).toUpperCase() === String(r.league || '').toUpperCase();
       return `<button type="button" class="lg-row lg-row--btn ${on?'active':''}" data-league="${esc(r.league || '')}">
@@ -1034,7 +768,7 @@ function renderLeagueStandings(d, sport, leagueFilter) {
         <span>${n || '—'}</span>
       </button>`;
     }).join('') +
-    `<div class="lg-row lg-row--total"><span>TOTAL</span><span></span><span>${sumW}-${sumL}${sumP?'-'+sumP:''}</span><span>${((sumW+sumL)?(100*sumW/(sumW+sumL)).toFixed(0)+'%':'')}</span><span>${sumW+sumL+sumP}</span></div>`;
+    `<div class="lg-row lg-row--total"><span>TOTAL</span><span></span><span>${sumW}-${sumL}${sumP?'-'+sumP:''}</span><span>${((sumW+sumL)?(100*sumW/(sumW+sumL)).toFixed(0)+'%':'')}</span><span>${sumW+sumL}</span></div>`;
 }
 
 function renderEquityCurve(_curve) {
@@ -1101,25 +835,35 @@ function syncTopRecordBar(show, recent, scopeLabel) {
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   const acc = show.hr != null ? (Number(show.hr) * 100) : null;
   set('bar-record', show.record || '—');
-  set('bar-units', acc != null ? `${acc.toFixed(1)}%` : '—');
-  set('bar-roi', '—');
-  set('bar-pod', recent.streak || '—');
-  set('bar-streak', recent.l10.record || '—');
-  const uel = document.getElementById('bar-units');
+  set('bar-accuracy', acc != null ? `${acc.toFixed(1)}%` : '—');
+  const scoreBlock = (() => {
+    const bs = (day1Data && day1Data.book_scores) || {};
+    const sp = String(resultsSport || 'winter').toLowerCase();
+    if (sp === 'winter' || sp === 'mlb' || sp === 'ncaa') return (bs.books || {})[sp] || null;
+    if (sp === 'intl') return (bs.books || {}).winter || null;
+    if (sp === 'domestic') return (bs.books || {}).mlb || null;
+    return bs.global || null;
+  })();
+  const brierVal = scoreBlock && scoreBlock.all ? scoreBlock.all.brier : null;
+  const llVal = scoreBlock && scoreBlock.all ? scoreBlock.all.log_loss : null;
+  set('bar-roi', brierVal != null ? Number(brierVal).toFixed(3) : '—');
+  set('bar-logloss', llVal != null ? Number(llVal).toFixed(3) : '—');
+  set('bar-streak', recent.streak || '—');
+  const uel = document.getElementById('bar-accuracy');
   const rel = document.getElementById('bar-roi');
   if (uel) uel.className = 'stat-value' + (acc != null && acc >= 50 ? ' positive' : (acc != null ? ' negative' : ''));
   if (rel) rel.className = 'stat-value';
   const labels = document.querySelectorAll('#record-bar-content .record-stat .stat-label');
-  if (labels && labels.length >= 5 && activeTab === 'RESULTS') {
+  if (labels && labels.length >= 5) {
     labels[0].textContent = 'Outcomes';
     labels[1].textContent = 'Accuracy';
     labels[2].textContent = 'Brier';
-    labels[3].textContent = 'Streak';
-    labels[4].textContent = 'L10';
+    labels[3].textContent = 'Log-loss';
+    labels[4].textContent = 'Streak';
   }
   const scope = document.getElementById('record-scope');
   if (scope) {
-    scope.textContent = `Results · ${scopeLabel} · WP record` +
+    scope.textContent = `Results · ${scopeLabel} · outcomes` +
       (acc != null ? ` · ${acc.toFixed(1)}%` : '');
   }
 }
@@ -1181,11 +925,7 @@ function renderScoreBuckets(d, sport) {
   const fmtLL = (x) => (x == null || Number.isNaN(Number(x))) ? '—' : Number(x).toFixed(3);
   const nOf = (b) => (b && (b.n_scored != null ? b.n_scored : b.n)) || 0;
   const label = (block.label || sp || 'all').toString().toUpperCase();
-  const skill = all.brier_skill_vs_market;
-  const skillBit = (skill != null && !Number.isNaN(Number(skill)))
-    ? ` · Skill vs mkt ${Number(skill) >= 0 ? '+' : ''}${Number(skill).toFixed(3)}`
-    : '';
-  cards.push(`<div class="score-bucket-card score-bucket-card--hero"><div class="k">${esc(label)} · all</div><div class="v">${fmtAcc(all.accuracy_pct)}</div><div class="s">Brier ${fmtBrier(all.brier)} · LogLoss ${fmtLL(all.log_loss)} · n ${nOf(all)}${skillBit}</div><div class="s">${esc(all.outcomes || '')}</div></div>`);
+  cards.push(`<div class="score-bucket-card score-bucket-card--hero"><div class="k">${esc(label)} · Brier cohort</div><div class="v">${fmtAcc(all.accuracy_pct)}</div><div class="s">Brier ${fmtBrier(all.brier)} · LogLoss ${fmtLL(all.log_loss)} · n ${nOf(all)}</div><div class="s">${esc(all.outcomes || '')}</div></div>`);
   for (const key of ['WP','TOTAL','PROP','SPREAD','OTHER']) {
     const b = buckets[key];
     if (!b) continue;
@@ -1194,7 +934,7 @@ function renderScoreBuckets(d, sport) {
   const mktOrder = Object.keys(markets).sort((a, b) => nOf(markets[b]) - nOf(markets[a]));
   const mktBits = mktOrder.map(k => {
     const x = markets[k] || {};
-    return `<span class="pill score-mkt-pill"><strong>${esc(k)}</strong> ${fmtAcc(x.accuracy_pct)} · Brier ${fmtBrier(x.brier)} · n ${nOf(x)}</span>`;
+    return `<span class="pill score-mkt-pill"><strong>${esc(scoreTypeLabel(k))}</strong> ${fmtAcc(x.accuracy_pct)} · Brier ${fmtBrier(x.brier)} · n ${nOf(x)}</span>`;
   }).join('');
   const lg = block.by_league || {};
   const winterOrder = ['LMP','LIDOM','LVBP','LBPRC','CUBA','ABL'];
@@ -1213,7 +953,7 @@ function renderScoreBuckets(d, sport) {
     return `<span class="pill score-lg-pill${thin}" title="${n < 10 ? 'Thin sample — interpret carefully' : ''}">${esc(k)} ${fmtAcc(x.accuracy_pct)} · Brier ${fmtBrier(x.brier)} · n ${n}${caveat}</span>`;
   }).filter(Boolean).join('');
   host.innerHTML = cards.join('')
-    + (mktBits ? `<div class="score-market-row"><div class="score-row-label">By market</div>${mktBits}</div>` : '')
+    + (mktBits ? `<div class="score-market-row"><div class="score-row-label">By score type</div>${mktBits}</div>` : '')
     + (lgBits ? `<div class="score-league-row"><div class="score-row-label">By league</div>${lgBits}</div>` : '');
 }
 
@@ -1221,13 +961,13 @@ function renderResults() {
   const d = day1Data;
   renderScoreBuckets(d, resultsSport);
   const list = document.getElementById('results-list');
-  const badge = document.getElementById('results-pod-badge');
+  const badge = document.getElementById('results-model-badge');
   const note = document.getElementById('results-note');
   if (!d) {
-    if (list) list.innerHTML = '<li class="empty-state">Day-1 JSON missing</li>';
+    if (list) list.innerHTML = '<li class="empty-state">Results unavailable</li>';
     return;
   }
-  if (badge) badge.textContent = d.pod_day || 'POD';
+  if (badge) badge.textContent = 'Model';
   const key = PNL_FLAT_KEY;
   const rows = rowsForSport(d, resultsSport, resultsLeague);
   const tally = tallyRows(rows, key);
@@ -1303,17 +1043,12 @@ function renderResults() {
   if (note) {
     const arch = (d[resultsSport] && d[resultsSport].status === 'ARCHIVE') ? 'ARCHIVE' : '';
     const fresh = (d.results_freshness && d.results_freshness.stale) ? (d.results_freshness.note || 'stale') : '';
-    const floor = d.edge_floor_label || '';
     const graded = (d.results_freshness && d.results_freshness.winter_graded_max) || '';
-    const align = resultsSport === 'global' ? 'Global=INTL+Domestic'
-      : (resultsSport === 'intl' ? 'INTL=non-American'
-        : (resultsSport === 'domestic' ? 'Domestic=MLB+NCAA+MiLB' : ''));
+    const staleGrade = graded && graded < viewerYmd(new Date()) ? `results through ${graded}` : '';
+    const align = '';
     const filt = resultsLeague ? `league=${resultsLeague}` : '';
-    const hold = d.lbprc_public_proj && String(d.lbprc_public_proj).includes('hold')
-      ? 'LBPRC public hold'
-      : '';
     const cohort = 'Brier cohort · CORE ∩ dual-SP ∩ non-flat';
-    note.textContent = [d.sp_policy, cohort, hold, graded ? `graded→${graded}` : '', align, filt, arch, fresh, 'probability scores'].filter(Boolean).join(' · ');
+    note.textContent = [cohort, staleGrade || (graded ? `graded through ${graded}` : ''), align, filt, arch, fresh, 'probability scores'].filter(Boolean).join(' · ');
   }
   if (!list) return;
   if (!rows.length) {
@@ -1324,7 +1059,7 @@ function renderResults() {
 }
 
 function cleanLandingUrl() {
-  // Home link always = Picks. Drop legacy #results / ?tab= so shared URLs don't reopen Results.
+  // Home link always = Projections. Drop legacy #results / ?tab= so shared URLs don't reopen Results.
   const u = new URL(location.href);
   const dirty = u.hash || u.searchParams.has('tab');
   if (!dirty) return;
@@ -1340,110 +1075,12 @@ function fmtPct(v) {
   return `${n.toFixed(1)}%`;
 }
 
-function marketOddsCard(row) {
-  const gap = row.live_fair_gap_pp;
-  const gapCls = gap == null ? '' : (Number(gap) >= 0 ? 'pos' : 'neg');
-  const gapTxt = gap == null ? '—' : `${Number(gap) >= 0 ? '+' : ''}${Number(gap).toFixed(1)} pp`;
-  const when = fmtWhen(row);
-  const kalshiOnly = row.price_source === 'kalshi_ml';
-  const liveAm = fmtAm(row.live_am != null ? row.live_am : row.book_am) || '—';
-  const fairAm = fmtAm(row.fair_am) || '—';
-  const livePct = row.live_pct != null ? row.live_pct
-    : (kalshiOnly ? row.kalshi_implied_pct : row.book_implied_pct);
-  const fairPct = row.fair_pct != null ? row.fair_pct : row.model_fair_pct;
-  const mkt = String(row.market || '').toUpperCase();
-  // Kalshi-only: Live already is Kalshi mid — 2-col Live/Fair (cleaner)
-  if (kalshiOnly) {
-    return `<article class="market-row market-row--kalshi-only">
-      <div class="market-head">
-        <span class="market-lg">${esc(row.league || '')}</span>
-        <span class="market-game">${esc(row.game || '')}</span>
-        <span class="market-side">${esc(row.side || row.market || '')}</span>
-      </div>
-      ${when ? `<div class="market-when">${esc(when)}</div>` : ''}
-      <div class="market-grid market-grid--2" aria-label="Live Kalshi mid vs Fair">
-        <div class="market-cell market-cell--live"><span class="mk">Live · Kalshi</span><span class="mv">${liveAm}</span><span class="ms">${fmtPct(livePct)}</span></div>
-        <div class="market-cell market-cell--fair"><span class="mk">Fair</span><span class="mv">${fairAm}</span><span class="ms">${fmtPct(fairPct)}</span></div>
-        <div class="market-cell"><span class="mk">Fair−Live</span><span class="mv ${gapCls}">${esc(gapTxt)}</span><span class="ms">model−market pp</span></div>
-      </div>
-      ${row.kalshi_note ? `<div class="market-src muted">${esc(row.kalshi_note)}</div>` : ''}
-      <div class="market-src muted">Source · Kalshi mid${row.kalshi_ticker ? ` · ${esc(row.kalshi_ticker)}` : ''}</div>
-    </article>`;
-  }
-  const showKalshi = mkt === 'ML' && (row.kalshi_am != null || row.kalshi_implied_pct != null);
-  return `<article class="market-row">
-    <div class="market-head">
-      <span class="market-lg">${esc(row.league || '')}</span>
-      <span class="market-game">${esc(row.game || '')}</span>
-      <span class="market-side">${esc(row.side || row.market || '')}</span>
-    </div>
-    ${when ? `<div class="market-when">${esc(when)}</div>` : ''}
-    <div class="market-grid${showKalshi ? '' : ' market-grid--2'}" aria-label="Live vs Fair odds">
-      <div class="market-cell market-cell--live"><span class="mk">Live</span><span class="mv">${liveAm}</span><span class="ms">${fmtPct(livePct)}</span></div>
-      <div class="market-cell market-cell--fair"><span class="mk">Fair</span><span class="mv">${fairAm}</span><span class="ms">${fmtPct(fairPct)}</span></div>
-      ${showKalshi ? `<div class="market-cell market-cell--kalshi"><span class="mk">Kalshi</span><span class="mv">${fmtAm(row.kalshi_am) || '—'}</span><span class="ms">${fmtPct(row.kalshi_implied_pct)}</span></div>` : ''}
-      <div class="market-cell"><span class="mk">Fair−Live</span><span class="mv ${gapCls}">${esc(gapTxt)}</span><span class="ms">model−market pp</span></div>
-    </div>
-    ${row.kalshi_note ? `<div class="market-src muted">${esc(row.kalshi_note)}</div>` : ''}
-    <div class="market-src muted">Source · ${esc(row.price_source || 'book')}${row.kalshi_ticker ? ` · ${esc(row.kalshi_ticker)}` : ''}</div>
-  </article>`;
-}
-
-function renderMarkets() {
-  const host = document.getElementById('markets-grid');
-  const note = document.getElementById('markets-note');
-  if (!host) return;
-  const allowed = new Set(['kalshi', 'polymarket']);
-  const raw = (slipData && Array.isArray(slipData.market_odds)) ? slipData.market_odds : [];
-  // Exchange platforms only — drop sportsbook / unparsed leftovers
-  const rows = raw.filter((r) => {
-    const ex = String((r && r.exchange) || '').toLowerCase();
-    const src = String((r && r.price_source) || '').toLowerCase();
-    const game = String((r && r.game) || '');
-    const hasLive = r && (r.live_am != null || r.live_pct != null);
-    const hasFair = r && (r.fair_am != null || r.fair_pct != null);
-    const parsed = game.includes(' @ ');
-    return (allowed.has(ex) || src === 'kalshi_ml' || src === 'polymarket')
-      && parsed && hasLive && hasFair;
-  });
-  if (note && slipData && slipData.market_odds_note) {
-    note.textContent = slipData.market_odds_note;
-  }
-  if (!rows.length) {
-    host.innerHTML = '<p class="empty-state">No exchange markets today. Kalshi / Polymarket GAME ML posts when Live mid and Fair WP both parse.</p>';
-    return;
-  }
-  host.innerHTML = rows.map(marketOddsCard).join('');
-}
-
 function loadFutures() {
   if (futuresData) return Promise.resolve(futuresData);
   return fetch('data/futures_board.json?t=' + Date.now())
     .then(r => r.ok ? r.json() : null)
     .then(d => { futuresData = d; return d; })
     .catch(() => null);
-}
-
-function futCents(v) {
-  if (v == null || v === '') return '—';
-  const n = Number(v);
-  if (Number.isNaN(n)) return '—';
-  return `${n.toFixed(1)}¢`;
-}
-function futAm(row) {
-  if (row.fair_am_text) return row.fair_am_text;
-  return fmtAm(row.fair_am) || '—';
-}
-function futLiveAm(row) {
-  if (row.live_am_text) return row.live_am_text;
-  return fmtAm(row.live_am) || '—';
-}
-function futGap(row) {
-  const g = row.fair_minus_live_mid_cents != null ? row.fair_minus_live_mid_cents : row.fair_minus_live_ask_cents;
-  if (g == null) return '—';
-  const n = Number(g);
-  if (Number.isNaN(n)) return '—';
-  return `${n >= 0 ? '+' : ''}${n.toFixed(1)}¢`;
 }
 
 function futuresTable(rows, { showDivision = false } = {}) {
@@ -1477,10 +1114,9 @@ function renderFutures() {
     }
     if (note) {
       const bits = [
-        d.note || '',
+        'Model simulation: win probability (%) and projected season wins. No market lines on this page.',
         d.as_of ? `as of ${d.as_of}` : '',
         d.n_paths ? `${d.n_paths.toLocaleString()} paths` : '',
-        d.checks && d.checks.live_ws_quoted != null ? `WS quotes ${d.checks.live_ws_quoted}` : '',
       ].filter(Boolean);
       note.textContent = bits.join(' · ');
     }
@@ -1510,26 +1146,24 @@ function renderFutures() {
 function showTab(tab, { fromUser = false } = {}) {
   if (tab === 'RESULTS') activeTab = 'RESULTS';
   else if (tab === 'FUTURES') activeTab = 'FUTURES';
-  else activeTab = 'PICKS';
+  else activeTab = 'PROJECTIONS';
   document.querySelectorAll('.nav-tab').forEach(b => {
     const on = b.dataset.tab === activeTab;
     b.classList.toggle('active', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
-  const picks = document.getElementById('picks-panel');
-  const markets = document.getElementById('markets-panel');
+  const picks = document.getElementById('projections-panel');
   const futures = document.getElementById('futures-panel');
   const results = document.getElementById('results-section');
   const slate = document.querySelector('.slate-bar');
   if (!fromUser) cleanLandingUrl();
   else if (location.hash || new URL(location.href).searchParams.has('tab')) cleanLandingUrl();
   if (slate) {
-    slate.hidden = activeTab !== 'PICKS';
-    slate.setAttribute('aria-hidden', activeTab !== 'PICKS' ? 'true' : 'false');
+    slate.hidden = activeTab !== 'PROJECTIONS';
+    slate.setAttribute('aria-hidden', activeTab !== 'PROJECTIONS' ? 'true' : 'false');
   }
   if (activeTab === 'RESULTS') {
     if (picks) picks.hidden = true;
-    if (markets) markets.hidden = true;
     if (futures) futures.hidden = true;
     if (results) results.hidden = false;
     loadDay1().then(renderResults).catch(() => {
@@ -1539,15 +1173,7 @@ function showTab(tab, { fromUser = false } = {}) {
   } else if (activeTab === 'FUTURES') {
     if (picks) picks.hidden = true;
     if (results) results.hidden = true;
-    if (markets) markets.hidden = true;
     if (futures) futures.hidden = false;
-    renderFutures();
-  } else {
-    if (picks) picks.hidden = false;
-    if (markets) markets.hidden = true;
-    if (futures) futures.hidden = true;
-    if (results) results.hidden = true;
-    // Restore Picks-mode record bar labels
     const labels = document.querySelectorAll('#record-bar-content .record-stat .stat-label');
     if (labels && labels.length >= 5) {
       labels[0].textContent = 'Outcomes';
@@ -1556,6 +1182,22 @@ function showTab(tab, { fromUser = false } = {}) {
       labels[3].textContent = 'Log-loss';
       labels[4].textContent = 'Streak';
     }
+    if (recordData) updateRecordBar(recordData);
+    renderFutures();
+  } else {
+    if (picks) picks.hidden = false;
+    if (futures) futures.hidden = true;
+    if (results) results.hidden = true;
+    // Restore Projections-mode record bar labels
+    const labels = document.querySelectorAll('#record-bar-content .record-stat .stat-label');
+    if (labels && labels.length >= 5) {
+      labels[0].textContent = 'Outcomes';
+      labels[1].textContent = 'Accuracy';
+      labels[2].textContent = 'Brier';
+      labels[3].textContent = 'Log-loss';
+      labels[4].textContent = 'Streak';
+    }
+    if (recordData) updateRecordBar(recordData);
     renderPicks();
   }
 }
@@ -1563,7 +1205,7 @@ function showTab(tab, { fromUser = false } = {}) {
 document.querySelectorAll('.nav-tab').forEach(btn => {
   btn.addEventListener('click', () => showTab(btn.dataset.tab, { fromUser: true }));
 });
-document.getElementById('footer-picks')?.addEventListener('click', () => showTab('PICKS', { fromUser: true }));
+document.getElementById('footer-projections')?.addEventListener('click', () => showTab('PROJECTIONS', { fromUser: true }));
 document.getElementById('footer-futures')?.addEventListener('click', () => showTab('FUTURES', { fromUser: true }));
 document.getElementById('footer-results')?.addEventListener('click', () => showTab('RESULTS', { fromUser: true }));
 document.querySelectorAll('#futures-board-tabs .chip').forEach(btn => {
@@ -1573,10 +1215,10 @@ document.querySelectorAll('#futures-board-tabs .chip').forEach(btn => {
   });
 });
 document.querySelector('.logo-block')?.addEventListener('click', (e) => {
-  // Logo always returns to Picks (same-page SPA)
+  // Logo always returns to Projections (same-page SPA)
   if (location.pathname === '/' || /index\.html$/i.test(location.pathname)) {
     e.preventDefault();
-    showTab('PICKS', { fromUser: true });
+    showTab('PROJECTIONS', { fromUser: true });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 });
@@ -1642,19 +1284,21 @@ document.querySelectorAll('.slate-chip[data-slate]').forEach(btn => {
 });
 
 Promise.all([
-  fetch('data/today_slip.json?t=' + Date.now()).then(r => r.ok ? r.json() : { date: '', recommended: [], pod: [] }).catch(() => ({ date: '', recommended: [], pod: [] })),
+  fetch('data/today_slip.json?t=' + Date.now()).then(r => r.ok ? r.json() : { date: '', projections: [] }).catch(() => ({ date: '', projections: [] })),
   fetch('data/record.json?t=' + Date.now()).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   fetch('data/day1_results_latest.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null),
 ]).then(([slip, record, day1]) => {
   slipData = slip;
+  recordData = record;
   if (day1) day1Data = day1;
   updateDateBar(slip);
   updateRecordBar(record);
-  // Cold load = Picks. Methodology may set sessionStorage eb_tab=RESULTS once.
-  let boot = 'PICKS';
+  // Cold load = Projections. Methodology may set sessionStorage eb_tab=RESULTS once.
+  let boot = 'PROJECTIONS';
   try {
-    if (sessionStorage.getItem('eb_tab') === 'RESULTS') {
-      boot = 'RESULTS';
+    const stored = sessionStorage.getItem('eb_tab');
+    if (stored === 'RESULTS' || stored === 'FUTURES') {
+      boot = stored;
       sessionStorage.removeItem('eb_tab');
     }
   } catch (e) { /* ignore */ }

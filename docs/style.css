@@ -1,5 +1,5 @@
-/* EyeBlackIQ — public site v4 (A-grade desk)
-   Red = nav/action · Gold = POD only · Green = PnL only · Neutrals everywhere else
+/* EyeBlackIQ — public site
+   Red = nav/action · Gold = model badge · Neutrals everywhere else
 */
 :root {
   --bg: #0a0a0a;
@@ -21,6 +21,7 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body {
   background:
@@ -108,7 +109,7 @@ header {
 .stat-value.negative { color: var(--loss); }
 .record-divider { width: 1px; height: 14px; background: var(--border); flex-shrink: 0; }
 
-/* Date — secondary to POD */
+/* Date */
 .date-bar {
   max-width: var(--max); margin: 0 auto; padding: 16px 20px 4px;
   display: flex; flex-direction: column; gap: 2px;
@@ -148,17 +149,15 @@ main { max-width: var(--max); margin: 0 auto; padding: 10px 20px 64px; }
   background: var(--surface2); color: var(--muted); border: 1px solid var(--border);
   border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 700;
 }
-.pod-badge {
+.model-badge {
   font-size: 10px; background: rgba(212, 175, 55, 0.12); color: var(--gold);
   border: 1px solid rgba(212, 175, 55, 0.35); padding: 2px 7px;
   font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 1px;
 }
 
-.pods-section { margin-bottom: 22px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
-.pod-row { display: flex; flex-direction: column; gap: 10px; }
 .picks-section { margin-top: 6px; }
 
-/* List presentation — denser Plays; Watchlist = true list */
+/* List presentation */
 .picks-list { display: flex; flex-direction: column; gap: 10px; }
 .teaser-section { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); }
 .picks-list--watch { gap: 0; }
@@ -282,7 +281,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 10px 20px 64px; }
 .results-list { margin-bottom: 8px; }
 .results-item .watch-side { font-size: 16px; }
 
-/* POD hero card */
+/* Projection card */
 .pick-card {
   background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--border);
   padding: 16px 16px 14px; animation: rise 0.24s ease-out;
@@ -475,13 +474,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 10px 20px 64px; }
   .score-bucket-grid { grid-template-columns: 1fr; }
 }
 
-.pick-card--pod {
-  border-color: rgba(212, 175, 55, 0.45); border-left: 3px solid var(--gold);
-  padding: 20px 18px 16px;
-  background: linear-gradient(180deg, rgba(212, 175, 55, 0.05), transparent 48%), var(--panel);
-}
-
-/* Play / Watch rows */
+/* Result rows */
 .pick-row {
   background: #161616; border: 1px solid #2a2a2a; border-left: 3px solid var(--red);
   padding: 14px 16px 12px; animation: rise 0.24s ease-out;
@@ -514,34 +507,23 @@ main { max-width: var(--max); margin: 0 auto; padding: 10px 20px 64px; }
   font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 11px;
   letter-spacing: 1.6px; text-transform: uppercase; color: var(--faint);
 }
-.pick-card--pod .pick-kicker { color: var(--gold); }
-.pod-crown {
-  font-size: 10px; color: #0a0a0a; background: var(--gold); font-weight: 700;
-  font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px; padding: 3px 8px;
-}
 .pick-side {
   font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 700;
   letter-spacing: 0.3px; line-height: 1.05; margin-bottom: 8px; color: var(--text);
 }
-.pick-card--pod .pick-side { font-size: 36px; }
-
 .pick-prices {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
   font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
   font-size: 22px; letter-spacing: 0.2px; margin-bottom: 4px;
 }
-.pick-card--pod .pick-prices { font-size: 26px; }
 .price-k {
   font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
   color: var(--faint); margin-right: 5px;
 }
-/* Live = action price; Fair = model; Kalshi = prediction market */
 .price-live { color: #fff; }
 .price-live .price-k { color: var(--red); }
 .price-fair { color: #e6e0d4; font-weight: 700; }
 .price-fair .price-k { color: #b0aaa0; margin-right: 4px; }
-.price-kalshi { color: #9ecbff; font-weight: 700; }
-.price-kalshi .price-k { color: #6aa8e8; margin-right: 4px; }
 .price-pct {
   margin-left: 6px; font-size: 0.62em; font-weight: 600; color: var(--muted);
   font-family: 'IBM Plex Mono', monospace; letter-spacing: 0;
@@ -591,10 +573,6 @@ main { max-width: var(--max); margin: 0 auto; padding: 10px 20px 64px; }
   font-size: 13.5px; line-height: 1.5; color: #d4cfc4; max-width: 68ch;
   font-weight: 400;
 }
-.pick-card--pod .pick-blurb {
-  font-size: 14.5px; line-height: 1.55; color: #e6e1d6; max-width: 72ch;
-}
-
 .empty-state { color: var(--faint); font-style: italic; padding: 14px 0; }
 .empty-panel {
   border: 1px dashed var(--border); padding: 32px 18px; text-align: center;
@@ -725,9 +703,7 @@ footer { background: var(--surface); border-top: 1px solid var(--border); paddin
   .record-stat { padding: 0 8px; }
   .stat-value { font-size: 13px; }
   .pick-side { font-size: 26px; }
-  .pick-card--pod .pick-side { font-size: 30px; }
   .pick-prices { font-size: 20px; }
-  .pick-card--pod .pick-prices { font-size: 22px; }
   .results-cards { grid-template-columns: 1fr 1fr; }
   .method-grid { grid-template-columns: 1fr; }
   .rc-bar-row { grid-template-columns: 52px 1fr 52px; }

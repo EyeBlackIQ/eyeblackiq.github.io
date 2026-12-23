@@ -1,97 +1,61 @@
-# EyeBlackIQ ⚾
+# EyeBlackIQ
 
-**NCAA baseball prediction model. We don't predict winners. We find where the market is wrong.**
+**Winter baseball model projections: win probability, projected runs, and probability scores.**
 
-[![Twitter Follow](https://img.shields.io/twitter/follow/EyeBlackIQ?style=social)](https://twitter.com/EyeBlackIQ)
+Public site: [eyeblackiq.com](https://eyeblackiq.com/)  
+Also reachable at [eyeblackiq.github.io](https://eyeblackiq.github.io/), which redirects to the canonical host.
 
----
+This repository publishes one public product: EyeBlackIQ.  
+POD is omitted from the public product.
 
-## What Is EyeBlackIQ?
-
-Eye black eliminates glare. It sharpens focus under pressure and lets you see what others can't.
-
-That's exactly what this model does.
-
-On any given day, 300+ NCAA baseball games are being played. The market sets lines on all of them — but the market isn't always right. EyeBlackIQ processes every available game, identifies mispricings, and posts the edges worth betting.
-
----
-
-## The Tier System
-
-Every pick is assigned a confidence tier:
-
-| Tier | Emoji | Meaning |
-|------|-------|---------|
-| **CONVICTION** | 🔥 | Maximum edge. Highest unit allocation. |
-| **VALUE** | 📈 | Clear edge. Solid expected value. |
-| **LEAN** | 👀 | Model sees something. Lighter touch. |
-
-**⭐ Pick of the Day** — The highest-EV play on the card. CONVICTION tier only. Tracked separately.
+Separate products, not published here:
+- 2027 Valuation Engine — offline roster desk
+- Sports Market Ops Desk — private settlement board
+- Baseball IQ — coaching decision lab
 
 ---
 
-## How The Model Works
+## What the public site shows
 
-The model evaluates each game across multiple weighted factors:
+- Daily matchup projections for winter baseball leagues
+- MLB futures as simulated title probability and projected season wins
+- Results as outcomes, accuracy, Brier, and log-loss
 
-- **Pitching metrics** — starter quality, recent performance, workload
-- **Schedule-adjusted ratings** — strength of schedule baked in, not ignored
-- **Line movement** — where sharp money is going and why
-- **Team form** — recent trends beyond season-long averages
-- **Ballpark context** — venue-specific adjustments for totals
-
-When all factors point to a mispricing in the market line, a pick is generated. When they don't — nothing is posted. Discipline is part of the model.
-
-The proprietary formula is not published. The record is.
+Public pages show projections and probability scores. Projections, Futures, and Results are views of this one product.
 
 ---
 
-## Transparency Commitment
-
-- ✅ All picks posted with **live market line at time of posting**
-- ✅ All results posted with **final score**
-- ✅ All losses posted with **same visibility as wins**
-- ✅ Full W/L/Push record updated **daily**
-- ✅ Net units and ROI published **every morning**
-- ✅ No phantom picks. No retroactive predictions.
-
-**The season never lies.**
-
----
-
-## Where To Follow
-
-| Platform | Link |
-|----------|------|
-| **Twitter/X** | [@EyeBlackIQ](https://twitter.com/EyeBlackIQ) |
-| **Telegram** | Coming soon |
-| **Discord** | Coming soon |
-| **Website** | [eyeblackiq.github.io](https://eyeblackiq.github.io/eyeblackiq) |
-
----
-
-## Repository Structure
+## Repository layout
 
 ```
-docs/                    ← GitHub Pages website (live)
-├── index.html           ← Today's slip
-├── results.html         ← Full results + running record
+docs/                    ← GitHub Pages site
+├── index.html           ← Projections, futures, results
 ├── methodology.html     ← How the model works
-├── style.css            ← Brand stylesheet
+├── style.css
 └── data/
-    ├── today_slip.json  ← Updated every morning
-    ├── results.json     ← Updated every evening
-    └── record.json      ← Season summary stats
+    ├── today_slip.json
+    ├── futures_board.json
+    ├── day1_results_latest.json
+    └── record.json
 ```
+
+GitHub Pages publishes the `docs/` folder. The canonical host in the HTML is `https://eyeblackiq.com/`.
+
+Daily publish writes the public slate, commits the public data files, and pushes `origin/main`:
+
+```
+powershell -File C:\EyeBlackIQ\kalshi-live-engine-protected\deploy\run_intl_daily.ps1
+```
+
+Pass `-NoPush` only when the run should stay local.
 
 ---
 
 ## Disclaimer
 
-EyeBlackIQ is for **entertainment purposes only**.  
-Gambling involves risk. Never bet more than you can afford to lose.  
-Market lines only — no picks are posted without a live line.
+EyeBlackIQ is informational only, for research and entertainment.  
+Not gambling advice. 18+ where required.
 
 ---
 
-*Data beats hype. — EyeBlackIQ, 2026*
+*© 2026 EyeBlackIQ*
