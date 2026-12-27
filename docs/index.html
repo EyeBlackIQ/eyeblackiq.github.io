@@ -945,7 +945,7 @@ function renderScoreBuckets(d, sport) {
     const x = lg[k];
     if (!x || !nOf(x)) {
       if (sp !== 'winter') return '';
-      return `<span class="pill score-lg-pill thin-n" title="No graded CORE rows"> ${esc(k)} · no graded CORE</span>`;
+      return `<span class="pill score-lg-pill thin-n" title="No graded projection rows"> ${esc(k)} · no graded games</span>`;
     }
     const n = nOf(x);
     const thin = n < 10 ? ' thin-n' : '';
@@ -1047,7 +1047,7 @@ function renderResults() {
     const staleGrade = graded && graded < viewerYmd(new Date()) ? `results through ${graded}` : '';
     const align = '';
     const filt = resultsLeague ? `league=${resultsLeague}` : '';
-    const cohort = 'Brier cohort · CORE ∩ dual-SP ∩ non-flat';
+    const cohort = 'Brier cohort · projection favorite';
     note.textContent = [cohort, staleGrade || (graded ? `graded through ${graded}` : ''), align, filt, arch, fresh, 'probability scores'].filter(Boolean).join(' · ');
   }
   if (!list) return;
