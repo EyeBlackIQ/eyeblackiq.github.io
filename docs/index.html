@@ -43,7 +43,7 @@
 </header>
 
 <div class="record-bar" aria-label="Model probability scores">
-  <div class="record-scope" id="record-scope">Winter CORE · probability scores</div>
+  <div class="record-scope" id="record-scope">Winter projections · probability scores</div>
   <div class="record-inner" id="record-bar-content">
     <div class="record-stat"><span class="stat-label">Outcomes</span><span class="stat-value" id="bar-record">—</span></div>
     <div class="record-divider" aria-hidden="true"></div>
@@ -393,7 +393,7 @@ function projectionCard(p) {
   </article>`;
 }
 
-const WINTER_CORE = new Set(['LMP', 'LIDOM', 'LVBP', 'LBPRC', 'CUBA', 'ABL']);
+const WINTER_CORE = new Set(['LMP', 'LIDOM', 'LVBP', 'ABL']);
 function winterCoreRows(rows) {
   return (rows || []).filter(r => WINTER_CORE.has(String(r.league || '').toUpperCase()));
 }
@@ -438,7 +438,8 @@ function renderPicks() {
   if (note) {
     const base = (slipData && slipData.projections_note)
       || 'Win probability and score projection (run µ) for each matchup. Forecast view only.';
-    note.textContent = base;
+    const coverage = (slipData && slipData.coverage_note) ? String(slipData.coverage_note) : '';
+    note.textContent = coverage ? `${base} ${coverage}` : base;
   }
   if (!rows.length) {
     const published = slipData && slipData.date ? String(slipData.date) : '';
@@ -470,7 +471,7 @@ function updateRecordBar(rec) {
   set('bar-streak', rec.streak || '—');
   const scope = document.getElementById('record-scope');
   if (scope) {
-    const src = rec.source || 'Winter CORE';
+    const src = rec.source || 'Winter projections';
     scope.textContent = `${src} · outcomes + Brier + log-loss + accuracy`;
   }
 }
@@ -937,9 +938,9 @@ function renderScoreBuckets(d, sport) {
     return `<span class="pill score-mkt-pill"><strong>${esc(scoreTypeLabel(k))}</strong> ${fmtAcc(x.accuracy_pct)} · Brier ${fmtBrier(x.brier)} · n ${nOf(x)}</span>`;
   }).join('');
   const lg = block.by_league || {};
-  const winterOrder = ['LMP','LIDOM','LVBP','LBPRC','CUBA','ABL'];
+  const winterOrder = ['LMP','LIDOM','LVBP','ABL'];
   const lgKeys = sp === 'winter'
-    ? winterOrder.filter(k => lg[k] || true)
+    ? winterOrder.filter(k => lg[k])
     : Object.keys(lg);
   const lgBits = lgKeys.map(k => {
     const x = lg[k];
