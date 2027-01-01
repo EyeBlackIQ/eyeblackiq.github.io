@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T23:27:06.784234+00:00",
+  "generated_at": "2027-01-01T06:04:46.649226+00:00",
   "source": "projection_grade",
   "identity": "gamePk",
   "winter": {
@@ -5282,14 +5282,14 @@
         "league": "ABL",
         "game": "Brisbane Bandits @ Sydney Blue Sox",
         "game_pk": 851225,
-        "reason": "no_same_day_card"
+        "reason": "no_saved_pregame_card"
       },
       {
         "date": "2026-12-31",
         "league": "ABL",
         "game": "Perth Heat @ Adelaide Giants",
         "game_pk": 851279,
-        "reason": "no_same_day_card"
+        "reason": "no_saved_pregame_card"
       }
     ],
     "meta": {
