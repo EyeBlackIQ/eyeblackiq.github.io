@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T06:04:46.649226+00:00",
+  "generated_at": "2027-01-02T01:24:26.838423+00:00",
   "source": "projection_grade",
   "identity": "gamePk",
   "winter": {
@@ -5290,6 +5290,20 @@
         "game": "Perth Heat @ Adelaide Giants",
         "game_pk": 851279,
         "reason": "no_saved_pregame_card"
+      },
+      {
+        "date": "2027-01-01",
+        "league": "ABL",
+        "game": "Brisbane Bandits @ Sydney Blue Sox",
+        "game_pk": 851224,
+        "reason": "no_saved_pregame_card"
+      },
+      {
+        "date": "2027-01-01",
+        "league": "ABL",
+        "game": "Perth Heat @ Adelaide Giants",
+        "game_pk": 851280,
+        "reason": "no_saved_pregame_card"
       }
     ],
     "meta": {
@@ -5314,7 +5328,7 @@
   },
   "results_freshness": {
     "stale": true,
-    "note": "missing projection card on 2026-12-31",
+    "note": "missing projection card on 2026-12-31, 2027-01-01",
     "winter_graded_max": "2026-12-30",
     "limit_days": 1
   },

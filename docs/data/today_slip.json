@@ -1,24 +1,10 @@
 {
   "date": "2027-01-01",
-  "generated": "2027-01-01T06:04:46.643331+00:00",
+  "generated": "2027-01-02T01:24:26.830105+00:00",
   "empty": true,
   "empty_message": "No open matchups scored for this slate.",
   "projections": [],
   "unscored": [
-    {
-      "league": "ABL",
-      "game_date": "2027-01-01",
-      "game": "Brisbane Bandits @ Sydney Blue Sox",
-      "reason": "no_saved_projection",
-      "game_time_utc": "2027-01-01T08:00:00Z"
-    },
-    {
-      "league": "ABL",
-      "game_date": "2027-01-01",
-      "game": "Perth Heat @ Adelaide Giants",
-      "reason": "no_saved_projection",
-      "game_time_utc": "2027-01-01T08:30:00Z"
-    },
     {
       "league": "ABL",
       "game_date": "2027-01-02",
@@ -32,6 +18,13 @@
       "game": "Perth Heat @ Adelaide Giants",
       "reason": "no_saved_projection",
       "game_time_utc": "2027-01-02T08:30:00Z"
+    },
+    {
+      "league": "LVBP",
+      "game_date": "2027-01-02",
+      "game": "Tiburones de La Guaira @ Leones del Caracas",
+      "reason": "no_saved_projection",
+      "game_time_utc": "2027-01-02T23:00:00Z"
     },
     {
       "league": "LVBP",
@@ -53,13 +46,6 @@
       "game": "Aguilas Cibaenas @ Tigres del Licey",
       "reason": "no_saved_projection",
       "game_time_utc": "2027-01-02T23:30:00Z"
-    },
-    {
-      "league": "LVBP",
-      "game_date": "2027-01-02",
-      "game": "Tiburones de La Guaira @ Leones del Caracas",
-      "reason": "no_saved_projection",
-      "game_time_utc": "2027-01-03T00:00:00Z"
     },
     {
       "league": "LMP",
@@ -188,7 +174,7 @@
       "game_time_utc": "2027-01-04T23:00:00Z"
     }
   ],
-  "coverage_note": "Scheduled with no saved projection: 2027-01-01 ABL Brisbane Bandits @ Sydney Blue Sox; 2027-01-01 ABL Perth Heat @ Adelaide Giants; 2027-01-02 ABL Brisbane Bandits @ Sydney Blue Sox; 2027-01-02 ABL Perth Heat @ Adelaide Giants; 2027-01-02 LVBP Tigres de Aragua @ Cardenales de Lara; 2027-01-02 LIDOM Leones del Escogido @ Estrellas Orientales; 2027-01-02 LIDOM Aguilas Cibaenas @ Tigres del Licey; 2027-01-02 LVBP Tiburones de La Guaira @ Leones del Caracas; 2027-01-02 LMP Venados Mazatlan @ Naranjeros Hermosillo; 2027-01-02 LMP Yaquis Obregon @ Caneros Los Mochis; 2027-01-02 LMP Aguilas Mexicali @ Algodoneros Guasave; 2027-01-02 LMP Charros Jalisco @ Tomateros Culiacan; 2027-01-03 ABL Brisbane Bandits @ Sydney Blue Sox; 2027-01-03 ABL Perth Heat @ Adelaide Giants; 2027-01-03 LIDOM Estrellas Orientales @ Aguilas Cibaenas; 2027-01-03 LIDOM Tigres del Licey @ Leones del Escogido; 2027-01-03 LVBP Aguilas del Zulia @ Leones del Caracas; 2027-01-03 LVBP Tiburones de La Guaira @ Tigres de Aragua; 2027-01-03 LMP Venados Mazatlan @ Naranjeros Hermosillo; 2027-01-03 LMP Yaquis Obregon @ Caneros Los Mochis; 2027-01-03 LMP Aguilas Mexicali @ Algodoneros Guasave; 2027-01-03 LMP Charros Jalisco @ Tomateros Culiacan; 2027-01-04 LIDOM Aguilas Cibaenas @ Estrellas Orientales; 2027-01-04 LIDOM Leones del Escogido @ Tigres del Licey; 2027-01-04 LVBP Tiburones de La Guaira @ Cardenales de Lara; 2027-01-04 LVBP Aguilas del Zulia @ Tigres de Aragua",
+  "coverage_note": "Scheduled with no saved projection: 2027-01-02 ABL Brisbane Bandits @ Sydney Blue Sox; 2027-01-02 ABL Perth Heat @ Adelaide Giants; 2027-01-02 LVBP Tiburones de La Guaira @ Leones del Caracas; 2027-01-02 LVBP Tigres de Aragua @ Cardenales de Lara; 2027-01-02 LIDOM Leones del Escogido @ Estrellas Orientales; 2027-01-02 LIDOM Aguilas Cibaenas @ Tigres del Licey; 2027-01-02 LMP Venados Mazatlan @ Naranjeros Hermosillo; 2027-01-02 LMP Yaquis Obregon @ Caneros Los Mochis; 2027-01-02 LMP Aguilas Mexicali @ Algodoneros Guasave; 2027-01-02 LMP Charros Jalisco @ Tomateros Culiacan; 2027-01-03 ABL Brisbane Bandits @ Sydney Blue Sox; 2027-01-03 ABL Perth Heat @ Adelaide Giants; 2027-01-03 LIDOM Estrellas Orientales @ Aguilas Cibaenas; 2027-01-03 LIDOM Tigres del Licey @ Leones del Escogido; 2027-01-03 LVBP Aguilas del Zulia @ Leones del Caracas; 2027-01-03 LVBP Tiburones de La Guaira @ Tigres de Aragua; 2027-01-03 LMP Venados Mazatlan @ Naranjeros Hermosillo; 2027-01-03 LMP Yaquis Obregon @ Caneros Los Mochis; 2027-01-03 LMP Aguilas Mexicali @ Algodoneros Guasave; 2027-01-03 LMP Charros Jalisco @ Tomateros Culiacan; 2027-01-04 LIDOM Aguilas Cibaenas @ Estrellas Orientales; 2027-01-04 LIDOM Leones del Escogido @ Tigres del Licey; 2027-01-04 LVBP Tiburones de La Guaira @ Cardenales de Lara; 2027-01-04 LVBP Aguilas del Zulia @ Tigres de Aragua",
   "projections_note": "Win probability and score projection (run µ) for each open matchup. Forecast view only.",
   "site_mode": "model_projections"
 }
